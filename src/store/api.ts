@@ -1,9 +1,14 @@
 import { user_token } from '@/helpers/constant';
 import axios from 'axios';
-import { useRouter } from 'vue-router';
 
- export const apiClient = axios.create({
-  baseURL: "http://localhost:5001/api/v1",
+const baseURL = import.meta.env.VITE_API_BASE_URL;
+
+if (!baseURL) {
+  throw new Error("VITE_API_BASE_URL is not configured");
+}
+
+export const apiClient = axios.create({
+  baseURL,
   timeout: 10000,
   headers: { 'Content-Type': 'application/json' }
 });
@@ -32,7 +37,7 @@ apiClient.interceptors.response.use(
         originalRequest._retry = true;
         try {
           localStorage.removeItem(user_token);
-          useRouter().push('/login')
+          window.location.assign('/login');
         } catch (error) {
           return Promise.reject(error)
         }

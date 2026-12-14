@@ -33,7 +33,7 @@
     </div>
     <FilterBar
       searchEndPoint="categories"
-      searchProperty="categoryName"
+      searchProperty="name"
       routeName="category_detail"
     >
       <CategoriesFilter />

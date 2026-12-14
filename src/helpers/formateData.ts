@@ -64,7 +64,7 @@ export const formatAlertMessage = (alert: any): AlertMessageType => {
       type,
       title: "Expiration proche",
       message:
-        `Le produit ${alert.SKU} au dépôt ${alert.warehouseName} ` +
+        `Le produit ${alert.SKU} au dépôt ${alert.name} ` +
         `arrive à expiration dans ${alert.nearestExpiryDate} jours. ` +
         `Stock actuel : ${alert.currentStock} unités. ` +
         `Réapprovisionnement recommandé : ${alert.suggestedRestockUnit} unités.`,
@@ -76,7 +76,7 @@ export const formatAlertMessage = (alert: any): AlertMessageType => {
       type,
       title: "Vente rapide",
       message:
-        `Le produit ${alert.SKU} au dépôt ${alert.warehouseName} ` +
+        `Le produit ${alert.SKU} au dépôt ${alert.name} ` +
         `présente une forte vitesse de vente. ` +
         `Stock actuel : ${alert.currentStock} unités. ` +
         `Réapprovisionnement recommandé : ${alert.suggestedRestockUnit} unités.`,
@@ -88,7 +88,7 @@ export const formatAlertMessage = (alert: any): AlertMessageType => {
       type,
       title: "Stock épuisé",
       message:
-        `Le produit ${alert.SKU} est épuisé au dépôt ${alert.warehouseName}. ` +
+        `Le produit ${alert.SKU} est épuisé au dépôt ${alert.name}. ` +
         `Un réapprovisionnement de ${alert.suggestedRestockUnit} unités est recommandé.`,
     };
   }
@@ -97,7 +97,7 @@ export const formatAlertMessage = (alert: any): AlertMessageType => {
     type,
     title: "Alerte stock",
     message:
-      `Le produit ${alert.SKU} au dépôt ${alert.warehouseName} ` +
+      `Le produit ${alert.SKU} au dépôt ${alert.name} ` +
       `nécessite une attention particulière. ` +
       `Stock actuel : ${alert.currentStock} unités.`,
   };

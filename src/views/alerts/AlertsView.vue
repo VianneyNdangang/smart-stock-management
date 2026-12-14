@@ -36,7 +36,7 @@
     </div>
     <FilterBar
       searchEndPoint="stock-alert/warehouse"
-      searchProperty="productName"
+      searchProperty="name"
       routeName="product_detail"
     >
     </FilterBar>

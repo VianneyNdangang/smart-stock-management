@@ -15,47 +15,37 @@
     >
       <DataSommary
         :title="t('warehouse.summary.total')"
-        :value="pagination?.total"
+        :value="warehouses?.length"
         state="primary"
         :icon="IconBuildingWarehouse"
       />
-      <DataSommary
-        title="Total Warehouses Level 1"
-        :value="warehouses?.length"
-        state="warning"
-      />
-      <DataSommary
-        title="Total Warehouses Level 2"
-        :value="warehouses?.filter((u: any) => u.level === 2)?.length"
-        state="warning"
-      />
-      <!-- <DataSommary title="Total Foot Workers" :value="Warehouses.filter((u: any)=>u.role === 'FootWorker').length" state="success" /> -->
     </div>
     <FilterBar
-      searchEndPoint="warehouse"
-      searchProperty="warehouseName"
+      searchEndPoint="warehouses"
+      searchProperty="name"
       routeName="warehouse_detail"
     />
     <div>
       <!-- <LoadingView v-if="" /> -->
       <div class="flex flex-col gap-3">
-        <div
-          v-if="warehouses?.length > 0"
-          class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full"
-        >
-          <div v-if="store.loading" v-for="i in 20" :key="i">
+        <div>
+          <Spiner v-if="store.loading" size="md" class="my-20"/>
+          <div
+            v-else-if="warehouses?.length > 0 && !store.loading"
+            class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full"
+          >
+            <WarehouseCard
+              v-for="warehouse in warehouses"
+              :warehouse="warehouse"
+            />
           </div>
-         <div v-for="warehouse in warehouses">
-          <WarehouseCard :warehouse="warehouse" />
-         </div>
+          <div v-else class="w-full my-20">
+            <EmptyState
+              title="No Warehouses found"
+              message="There are no Warehouses to display yet. Create a category to get started."
+            />
+          </div>
         </div>
-        <div v-else class="w-full">
-          <EmptyState
-            title="No Warehouses found"
-            message="There are no Warehouses to display yet. Create a category to get started."
-          />
-        </div>
-
       </div>
     </div>
   </div>
@@ -72,19 +62,18 @@ import { useI18n } from "vue-i18n";
 import { useWarehousesStore } from "@/store/warehouseStore";
 import WarehouseCard from "@/components/card/WarehouseCard.vue";
 import { useRSidebarStore } from "@/store/rSideBareStore";
+import Spiner from "@/components/spiner/Spiner.vue";
 
-const {t} = useI18n()
+const { t } = useI18n();
 
 const store = useWarehousesStore();
-const rSidebarStore = useRSidebarStore()
+const rSidebarStore = useRSidebarStore();
 const { warehouses } = storeToRefs(store);
-const {pagination } = storeToRefs(store)
 
 onMounted(async () => {
   await store.fetchWarehouses();
 });
-onUnmounted(()=>{
-  rSidebarStore.handleClose(  )
-})
-
+onUnmounted(() => {
+  rSidebarStore.handleClose();
+});
 </script>

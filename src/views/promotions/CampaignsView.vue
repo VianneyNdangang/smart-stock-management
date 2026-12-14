@@ -203,11 +203,11 @@ const header: TTableheaders[] = [
   },
   {
     textAlign: "left",
-    accessor: "createdAt",
-    name: () => t("campaigns.columns.createdAt"),
+    accessor: "created_at",
+    name: () => t("campaigns.columns.created_at"),
     render: (record: any) =>
       h(FormateDate, {
-        date: record.createdAt || "-",
+        date: record.created_at || "-",
       }),
     width: "auto",
   },

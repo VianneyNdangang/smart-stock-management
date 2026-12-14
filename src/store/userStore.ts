@@ -3,13 +3,13 @@ import { apiClient } from "@/store/api.ts";
 import { computed, ref } from "vue";
 import useFetchData from "@/hooks/request";
 
-export const useUserStore = defineStore("staff", () => {
+export const useUserStore = defineStore("users", () => {
   
    const page = ref(1);
-    const { data, fetchData, pagination, loading } = useFetchData({
-      limit: 20,
+    const { data, fetchData, pagination, loading, summary } = useFetchData({
+      limit: 10,
       page,
-      url: "staff",
+      url: "users/",
     });
   
     const users = computed(() => data.value);
@@ -23,9 +23,9 @@ export const useUserStore = defineStore("staff", () => {
 
   const createUser = async (newUser: any, id?: string) => {
     const data = {
-      firstName: newUser.firstName,
-      lastName: newUser.lastName,
-      userName: newUser.userName,
+      first_name: newUser.first_name,
+      last_name: newUser.last_name,
+      username: newUser.username,
       password: newUser.password,
       role: newUser.role,
       email: newUser.email,
@@ -38,13 +38,13 @@ export const useUserStore = defineStore("staff", () => {
     }
         await apiClient({
         method: id ? "PATCH" : "POST",
-        url: id ? `/staff/${id}` : `/staff`,
+        url: id ? `/users/${id}` : `/users`,
         data: data,
       });
   };
 
   const deleteUser = async (id: string) => {
-     return await apiClient.delete(`/staff/${id}`);
+     return await apiClient.delete(`/users/${id}`);
   };
 
   return {
@@ -54,5 +54,6 @@ export const useUserStore = defineStore("staff", () => {
     createUser,
     deleteUser,
     pagination,
+    summary
   };
 });

@@ -109,7 +109,7 @@ import VueIcon from "@kalimahapps/vue-icons/VueIcon";
 
 const showPassword = ref(false);
 
-const model = defineModel<string | File>();
+const model = defineModel<string | number | File>();
 
 const props = defineProps<{
   label?: string;

@@ -12,8 +12,8 @@
             >
               <img
                 :src="selectedImage || '/images/glotelho.webp'"
-                :alt="product?.productName"
-                class="w-full md:w-150 h-auto object-cover"
+                :alt="product?.name"
+                class="w-full md:w-150 h-full object-cover"
               />
             </div>
 
@@ -23,9 +23,9 @@
               class="flex gap-3 mt-4 overflow-x-auto"
             >
               <img
-                v-for="(image, index) in product.images"
-                :alt="`image ` + index"
-                :key="index"
+                v-for="(image, imageIndex) in product?.variants[index]?.images"
+                :alt="`image ` + imageIndex"
+                :key="imageIndex"
                 :src="image"
                 class="w-12 h-12 rounded-lg border border-(--border) object-cover cursor-pointer hover:border-(--warning) transition"
                 @click="selectedImage = image"
@@ -38,19 +38,19 @@
             <div class="flex flex-col gap-3">
               <div class="flex items-center justify-between mb-3">
                 <h1 class="text-3xl font-bold mt-3 text-(--text-primary)">
-                  {{ product?.productName }}
+                  {{ product?.name }}
                 </h1>
                 <Badge
-                  :type="product?.perishable ? 'warning' : 'success'"
+                  :type="product?.is_perishable ? 'warning' : 'success'"
                   :message="
-                    product?.perishable ? 'Perishable' : 'Non Perishable'
+                    product?.is_perishable ? 'Perishable' : 'Non Perishable'
                   "
                 />
               </div>
-
-              <div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div class=" col-span-1 md:col-span-3">
                 <div class="grid grid-cols-2 mb-1">
-                  <h1 class="text-lp font-semibold text-(--text-secondary)">
+                  <h1 class="text-lp font-semibold text-(--text-muted)">
                     {{ "Variant" }}
                   </h1>
                   <div class="">
@@ -62,24 +62,22 @@
                   <div class="flex justify-between items-center gap-2">
                     <p class="text-(--text-muted)">SKU</p>
                     <span>
-                      {{ product?.items[index]?.SKU || "-" }}
+                      {{ product?.variants[index]?.sku || "-" }}
                     </span>
                   </div>
                   <div>
                     <p class="text-(--text-muted)">Attribute</p>
                     <Separator />
                     <div class="flex flex-col gap-2 mt-1 pl-5">
-                      <div class="flex justify-between items-center text-sm gap-2">
-                        <p class="text-(--text-muted)">Colour</p>
-                        <span>
-                          {{ product?.items[index]?.attribute.colour || "-" }}
-                        </span>
-                      </div>
-                      <div class="flex justify-between items-center text-sm gap-2">
-                        <p class="text-(--text-muted)">Dimensions</p>
+                      <div v-for="(value, key) in product?.variants[index]?.attributes" :key="key" class="flex justify-between items-center text-sm gap-2">
+                        <p class="text-(--text-muted)">
+                          {{
+                            value.attribute || "-"
+                          }}
+                        </p>
                         <span>
                           {{
-                            product?.items[index]?.attribute.dimensions || "-"
+                            value.value || "-"
                           }}
                         </span>
                       </div>
@@ -87,41 +85,39 @@
                   </div>
                   <div class="flex justify-between items-center gap-2">
                     <p class="text-(--text-muted)">Price</p>
-                    <FormatePrice :price="product?.items[index].price" />
+                    <FormatePrice :price="product?.variants[index]?.price" />
                   </div>
                   <div class="flex justify-between items-center gap-2">
                     <p class="text-(--text-muted)">Unit</p>
                     <span>
-                      {{ product?.skuBreakdown[index]?.units || "-" }}
+                      {{ product?.variants[index]?.units || "-" }}
                     </span>
                   </div>
                 </div>
-              </div>
-            </div>
-            <Separator />
-            <div class="flex flex-col justify-end gap-3 h-full w-full">
-              <div class="rounded border border-(--border) p-3 max-h-40">
-                <p class="text-sm text-(--text-secondary)">Description</p>
+                <div class="rounded border border-(--border) p-3 max-h-40">
+                <p class="text-sm text-(--text-muted)">Description</p>
                 <p class="text-(--text-secondary) mt-2">
                   {{ product?.description || "No description available." }}
                 </p>
               </div>
+              </div>
+              <div class="rounded border border-(--border) p-3">
+                  <p class="text-sm text-(--text-muted)">Categories</p>
+                  <div class="flex flex-col gap-2 mt-2">
+                  <p v-for="category in product?.categories" class=" text-xs border-b ">
+                    {{ category?.name || "-" }}
+                  </p>
+                  </div>
+                </div>
+                </div>
+            </div>
+            <Separator />
+            <div class="flex flex-col justify-end gap-3 h-full w-full">
+              
 
-              <div class="grid grid-cols-4 gap-3">
-                <div class="rounded border border-(--border) p-3">
-                  <p class="text-sm text-(--text-secondary)">Category</p>
-                  <p class="font-medium">
-                    {{ product?.category?.categoryName || "-" }}
-                  </p>
-                </div>
-                <div class="rounded border border-(--border) p-3">
-                  <p class="text-sm text-(--text-secondary)">Brand</p>
-                  <p class="font-medium">
-                    {{ product?.brand?.productBrandName || "-" }}
-                  </p>
-                </div>
-                <div class="rounded border border-(--border) p-3 max-h-40">
-                  <p class="text-sm text-(--text-secondary)">Specifications</p>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <div class="rounded border border-(--border) p-3 max-h-40 col-span-2 md:col-span-1">
+                  <p class="text-sm text-(--text-muted)">Specifications</p>
                   <p class="text-(--text-secondary) mt-2">
                     {{
                       product?.specification || "No specification available."
@@ -129,8 +125,15 @@
                   </p>
                 </div>
                 <div class="rounded border border-(--border) p-3">
-                  <p class="text-sm text-(--text-secondary)">Created</p>
-                  <FormateDate :date="product?.items[0]?.createdAt" />
+                  <p class="text-sm text-(--text-muted)">Brand</p>
+                  <p class="font-medium">
+                    {{ product?.brand?.productBrandName || "-" }}
+                  </p>
+                </div>
+                
+                <div class="rounded border border-(--border) p-3">
+                  <p class="text-sm text-(--text-muted)">Created</p>
+                  <FormateDate :date="product?.variants[0]?.created_at" />
                 </div>
               </div>
             </div>
@@ -205,7 +208,6 @@
         </div>
       </Card>
     </section>
-
     <section class="flex flex-col md:flex-row gap-3">
       <Card>
         <div class="flex h-100 md:h-100">
@@ -241,7 +243,7 @@ import {
   type AlertMessageType,
 } from "@/helpers/formateData";
 import { apiClient } from "@/store/api";
-import { computed, ref, unref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
 /** ---Declarations--- */
@@ -253,7 +255,7 @@ const product = ref();
 const stocks = ref([]);
 const index = ref<number>(0);
 const productAttributeId = computed(() => {
-  return product.value?.items[index.value]?.id;
+  return product.value?.variants[index.value]?.id;
 });
 const salesGraph = ref<any[]>([]);
 const selectedImage = ref<string>("");
@@ -262,10 +264,10 @@ const messages = ref<AlertMessageType[]>([]);
 
 const options = computed<{ label: string; value: number }[]>(() => {
   const data = [] as { label: string; value: number }[];
-  product.value?.items.forEach((element: any) => {
+  product.value?.variants.forEach((element: any) => {
     data.push({
-      label: element.SKU,
-      value: product.value?.items.indexOf(element),
+      label: element.name,
+      value: product.value?.variants.indexOf(element),
     });
   });
   return data;
@@ -279,31 +281,14 @@ const salesLoading = ref(false);
 const loadProduct = async (id: string) => {
   loading.value = true;
   try {
-    const productResponse = await apiClient.get(`/products/${id}`);
+    const productResponse = await apiClient.get(`/products/${id}/`);
     product.value = productResponse.data;
     const stockResponse = await apiClient.get(`/stock/product/${id}`);
     stocks.value = stockResponse.data;
-
-    // getAttribute();
-    //  = salesResponse.data;
-
-    selectedImage.value = product.value?.images?.[0] || "";
+    selectedImage.value = product.value?.variants[index.value]?.images[0] || "";
   } catch (error: any) {
   } finally {
     loading.value = false;
-  }
-};
-
-const handleGetSales = async () => {
-  salesLoading.value = true;
-  try {
-    salesGraph.value = (
-      await apiClient.get(`products/${unref(productAttributeId)}/get-graph`)
-    ).data;
-  } catch (error) {
-    console.error(error);
-  } finally {
-    salesLoading.value = false;
   }
 };
 
@@ -322,9 +307,9 @@ const handleAnalyst = async () => {
 /**  Events*/
 watch(
   () => route.params.id,
-  async (newId) => {
-    if (!newId) return;
-    await loadProduct(newId as string);
+  async (newid) => {
+    if (!newid) return;
+    await loadProduct(newid as string);
   },
   {
     immediate: true,
@@ -334,7 +319,7 @@ watch(
 watch(
   () => productAttributeId.value,
   () => {
-    handleGetSales();
+    // handleGetSales();
   },
   { immediate: true },
 );
@@ -344,7 +329,7 @@ const stockByWarehouseData = computed(() => {
     values: [] as number[],
   };
   stocks.value?.forEach((element: any) => {
-    data.labels.push(element.warehouseName);
+    data.labels.push(element.name);
     data.values.push(element.totalUnits);
   });
   return data;
@@ -368,9 +353,9 @@ const salesByWarehouseData = computed(() => {
     values: [] as number[],
   };
   for (let i = 0; i < salesGraph.value?.length; i++) {
-    const index = data.labels.indexOf(salesGraph.value[i]?.warehouseName);
+    const index = data.labels.indexOf(salesGraph.value[i]?.name);
     if (index === -1) {
-      data.labels.push(salesGraph.value[i]?.warehouseName);
+      data.labels.push(salesGraph.value[i]?.name);
       data.values.push(salesGraph.value[i]?.totalQuantity);
     } else {
       const quantity = Number(salesGraph.value[i].totalQuantity) || 0;

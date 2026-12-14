@@ -1,23 +1,4 @@
 import { type RouteRecordRaw } from "vue-router";
-import DashboardView from "@/views/dashboard/DashboardView.vue";
-import UsersView from "@/views/users/UsersView.vue";
-import NotFoundView from "@/views/security/NotFoundView.vue";
-import ProductsView from "@/views/products/ProductsView.vue";
-import CategoriesView from "@/views/categories/CategoriesView.vue";
-import LoginView from "@/views/security/LoginView.vue";
-import ComponentsView from "@/views/componentsDoc/ComponentsView.vue";
-import AlertsView from "@/views/alerts/AlertsView.vue";
-import SalesView from "@/views/sales/SalesView.vue";
-import ProductDetail from "@/views/products/ProductDetail.vue";
-import StockEntriesView from "@/views/stock/StockEntriesView.vue";
-import CampaignsView from "@/views/promotions/CampaignsView.vue";
-import CategoryDetail from "@/views/categories/CategoryDetail.vue";
-import ForbiddenView from "@/views/security/ForbiddenView.vue";
-import BatchesDetail from "@/views/stock/BatchesDetail.vue";
-import WarehouseView from "@/views/stock/warehouse/WarehouseView.vue";
-import WarehouseDetailView from "@/views/stock/warehouse/WarehouseDetailView.vue";
-import SaleDetailView from "@/views/sales/SaleDetailView.vue";
-import CampaignDetailView from "@/views/promotions/CampaignDetailView.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -28,7 +9,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "components",
         name: "components",
-        component: ComponentsView,
+        component: () => import("@/views/componentsDoc/ComponentsView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager", "FootWorker"],
@@ -37,7 +18,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "",
         name: "dashboard",
-        component: DashboardView,
+        component: () => import("@/views/dashboard/DashboardView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -46,7 +27,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "users",
         name: "users",
-        component: UsersView,
+        component: () => import("@/views/users/UsersView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -55,7 +36,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "alerts",
         name: "alerts",
-        component: AlertsView,
+        component: () => import("@/views/alerts/AlertsView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -64,7 +45,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "sales",
         name: "sales",
-        component: SalesView,
+        component: () => import("@/views/sales/SalesView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -73,7 +54,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "sale-detail/:id",
         name: "sale_detail",
-        component: SaleDetailView,
+        component: () => import("@/views/sales/SaleDetailView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -82,7 +63,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "stock-entries",
         name: "stock_entries",
-        component: StockEntriesView,
+        component: () => import("@/views/stock/StockEntriesView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager", "FootWorker"],
@@ -91,7 +72,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "stock-detail/:id",
         name: "stock_detail",
-        component: BatchesDetail,
+        component: () => import("@/views/stock/BatchesDetail.vue"),
          meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager", "FootWorker"],
@@ -100,7 +81,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "warehouse",
         name: "warehouse",
-        component: WarehouseView,
+        component: () => import("@/views/stock/warehouse/WarehouseView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -109,7 +90,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "warehouse-detail/:id",
         name: "warehouse_detail",
-        component: WarehouseDetailView,
+        component: () => import("@/views/stock/warehouse/WarehouseDetailView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -118,7 +99,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "operation-entries",
         name: "operation_entries",
-        component: UsersView,
+        component: () => import("@/views/users/UsersView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager", "FootWorker"],
@@ -127,7 +108,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "operation-exits",
         name: "operation_exits",
-        component: UsersView,
+        component: () => import("@/views/users/UsersView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager", "FootWorker"],
@@ -145,16 +126,16 @@ const routes: RouteRecordRaw[] = [
       {
         path: "categories",
         name: "categories",
-        component: CategoriesView,
+        component: () => import("@/views/categories/CategoriesView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
         },
       },
       {
-        path: "category-dateil/:id",
+        path: "category-detail/:id",
         name: "category_detail",
-        component: CategoryDetail,
+        component: () => import("@/views/categories/CategoryDetail.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -163,7 +144,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "products",
         name: "products",
-        component: ProductsView,
+        component: () => import("@/views/products/ProductsView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager", "FootWorker"],
@@ -172,7 +153,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "campaigns",
         name: "campaigns",
-        component: CampaignsView,
+        component: () => import("@/views/promotions/CampaignsView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -181,7 +162,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "campaign-detail/:id",
         name: "campaign_detail",
-        component: CampaignDetailView,
+        component: () => import("@/views/promotions/CampaignDetailView.vue"),
         meta: {
           requiresAuth: true,
           roles: ["admin", "CategoryManager"],
@@ -190,7 +171,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: "transits",
         name: "transits",
-        component: CampaignsView,
+        component: () => import("@/views/promotions/CampaignsView.vue"),
         meta: {
           requiresAuth: true,
           roles:  ["admin","CategoryManager"],
@@ -199,7 +180,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: `product-detail/:id`,
         name: "product_detail",
-        component: ProductDetail,
+        component: () => import("@/views/products/ProductDetail.vue"),
         meta: {
           requiresAuth: true,
           roles:  ["admin","CategoryManager", "FootWorker"],
@@ -210,19 +191,19 @@ const routes: RouteRecordRaw[] = [
   {
     path: "/login",
     name: "login",
-    component: LoginView,
+    component: () => import("@/views/security/LoginView.vue"),
     meta: { hideNavigation: true },
   },
   {
     path: "/:pathMatch(.*)*",
     name: "NotFound",
-    component: NotFoundView,
+    component: () => import("@/views/security/NotFoundView.vue"),
     meta: { hideNavigation: true },
   },
   {
     path: "/403",
     name: "forbidden",
-    component: ForbiddenView,
+    component: () => import("@/views/security/ForbiddenView.vue"),
     meta: { hideNavigation: true },
   },
 ];

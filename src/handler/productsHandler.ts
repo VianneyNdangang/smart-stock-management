@@ -5,7 +5,7 @@ const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/web
 
 export const createProductSchema = z.object({
   perishable: z.boolean(),
-  productName: z.string().min(1, "Le nom du produit est requis"),
+  name: z.string().min(1, "Le nom du produit est requis"),
   description: z.string().min(1, "La description de la categorie est requise"),
   specification: z.string(),
   categoryId: z.string().min(1,'La categorie est requise'),
@@ -34,9 +34,9 @@ export const createProductSchema = z.object({
 ;
 
 export const filterProductSchema = z.object({
-  perishable:  z.string().optional(),
-  productName: z.string().optional(),
-  isActif: z.string().optional(),
+  is_perishable:  z.string().optional(),
+  name: z.string().optional(),
+  is_active: z.string().optional(),
   limit: z.number().optional(),
   outOfStock:  z.string().optional(),
 });

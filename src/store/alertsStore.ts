@@ -33,7 +33,7 @@ export const useAlertsStore = defineStore("alerts", () => {
 
   // const filterAlerts = (values: any) => {
     // const filterData = {
-    //   productName: values.productName || undefined,
+    //   name: values.name || undefined,
 
     //   perishable:
     //     values?.perishable === "perishable"
@@ -42,10 +42,10 @@ export const useAlertsStore = defineStore("alerts", () => {
     //         ? false
     //         : undefined,
 
-    //   isActif:
-    //     values?.isActif === "actif"
+    //   is_active:
+    //     values?.is_active === "actif"
     //       ? true
-    //       : values?.isActif === "inactive"
+    //       : values?.is_active === "inactive"
     //         ? false
     //         : undefined,
     // };

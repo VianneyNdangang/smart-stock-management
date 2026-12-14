@@ -39,9 +39,9 @@
     "language": "Language"
   },
   "form": {
-    "firstName": "First Name",
-    "lastName": "Last Name",
-    "userName": "User Name",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "username": "User Name",
     "email": "Email",
     "phone": "Phone number",
     "password": "Password",
@@ -99,7 +99,7 @@
     "createdSuccess": "Product {name} created successfully",
     "modifiedSuccess": "Product {name} modified successfully",
     "form": {
-      "productName": "Product Name",
+      "name": "Product Name",
       "categoryLevel1": "Category Level 1",
       "specification": "Specification",
       "description": "Description",
@@ -110,13 +110,13 @@
       "modifyButton": "Modify"
     },
     "columns": {
-      "productName": "Product Name",
-      "units": "Units",
+      "name": "Product Name",
+      "type": "Type",
       "brand": "Brand name",
       "category": "Category",
-      "variant": "Variant",
+      "variant": "Variants",
       "progress": "Progress",
-      "createdAt": "Created At",
+      "created_at": "Created At",
       "creator": "Created by",
       "actions": "Actions"
     }
@@ -125,7 +125,7 @@
     "products": "Products",
     "stock": "Stock",
     "status": "Status",
-    "createdAt": "Created at"
+    "created_at": "Created at"
   },
   "campaigns": {
     "subtitle": "Manage your campaign catalog, pricing, and inventory information.",
@@ -136,7 +136,7 @@
       "nonActive": "Non Active campaigns"
     },
     "columns": {
-      "createdAt": "Created At",
+      "created_at": "Created At",
       "campaignName": "Campaign Name",
       "type": "Type",
       "endDate": "Ending date",
@@ -152,13 +152,13 @@
     },
     "columns": {
       "batchName": "Batch Name",
-      "productName": "Products",
+      "name": "Products",
       "units": "Units",
       "price": "Price",
       "stockValue": "Value of stock",
       "barcode": "Barcode",
       "progress": "Progress",
-      "createdAt": "Created At",
+      "created_at": "Created At",
       "expiredDate": "Expiration date",
       "actions": "Actions"
     }
@@ -173,7 +173,7 @@
     },
     "columns": {
       "number": "Sale No.",
-      "warehouseName": "Warehouse",
+      "name": "Warehouse",
       "status": {
         "title": "Status",
         "pending": "Pending",
@@ -183,7 +183,7 @@
         "all": "All"
       },
       "createby": "Created by",
-      "createdAt": "Created at",
+      "created_at": "Created at",
       "actions": "Actions"
     }
   },
@@ -199,7 +199,7 @@
     "createdSuccess": "Warehouse {name} created successfully",
     "modifiedSuccess": "Warehouse {name} modified successfully",
     "form": {
-      "warehouseName": "Warehouse Name",
+      "name": "Warehouse Name",
       "location": "Location",
       "address": "Address",
       "city": "City",
@@ -228,9 +228,9 @@
       "footWorkers": "Foot Workers"
     },
     "columns": {
-      "userName": "User Name",
-      "firstName": "First Name",
-      "lastName": "Last Name",
+      "username": "User Name",
+      "first_name": "First Name",
+      "last_name": "Last Name",
       "email": "E-mail",
       "role": "Role",
       "phone": "Phone",

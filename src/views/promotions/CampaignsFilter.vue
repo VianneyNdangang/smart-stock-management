@@ -7,7 +7,7 @@
       >
         <Select
           v-model="status"
-          name="isActif"
+          name="is_active"
           label="Status"
           placeholder="Sélectionnez un rôle"
           :options="[

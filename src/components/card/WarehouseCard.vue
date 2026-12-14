@@ -22,9 +22,9 @@
         <div class="min-w-0">
           <h3
             class="truncate font-semibold text-(--text-primary)"
-            :title="warehouse?.warehouseName"
+            :title="warehouse?.name"
           >
-            {{ warehouse?.warehouseName }}
+            {{ warehouse?.name }}
           </h3>
 
           <div
@@ -32,7 +32,7 @@
           >
             <IconMapPin size="14" />
             <span class="truncate">
-              {{ warehouse?.position }}
+              {{ warehouse?.location }}
             </span>
           </div>
         </div>
@@ -66,16 +66,16 @@
       </div>
 
       <div class="mt-3 flex items-center gap-3">
-        <Profile h="9" :name="warehouse?.creator?.userName" />
+        <Profile h="9" :name="warehouse?.creator?.username" />
 
         <div class="min-w-0">
           <p class="text-xs text-(--text-muted)">Created by</p>
 
           <p
             class="truncate text-sm font-medium text-(--text-primary)"
-            :title="warehouse?.creator?.userName"
+            :title="warehouse?.creator?.username"
           >
-            {{ warehouse?.creator?.userName }}
+            {{ warehouse?.creator?.username }}
           </p>
         </div>
       </div>
@@ -87,7 +87,7 @@
         <span>Created</span>
         <FormateDate
           class="text-(--text-primary)"
-          :date="warehouse?.createdAt"
+          :date="warehouse?.created_at"
         />
       </div>
     </div>
@@ -109,12 +109,12 @@ import Profile from "../profile/Profile.vue";
 const router = useRouter();
 interface Warehouse {
   id: string;
-  warehouseName: string;
-  position: string;
+  name: string;
+  location: string;
   region: string;
-  createdAt: string;
+  created_at: string;
   creator: {
-    userName: string;
+    username: string;
     id: string;
   };
 }

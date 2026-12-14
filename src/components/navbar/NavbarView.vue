@@ -25,7 +25,7 @@
               {{ t("navbar.greeting.afternoon") }}
             </p>
             <p v-else>{{ t("navbar.greeting.evening") }}</p>
-            <p class="text-(--secondary) mx-1">{{ connectedUser?.userName }}</p>
+            <p class="text-(--secondary) mx-1">{{ connectedUser?.username }}</p>
             !
           </h1>
           <p class="class text-xs font-semibold text-(--secondary)">
@@ -36,7 +36,7 @@
         <div class="hidden md:flex w-full md:w-150">
           <SearchBare
             endpoint="products"
-            property="productName"
+            property="name"
             routeName="product_detail"
           />
         </div>
@@ -47,7 +47,7 @@
           <MobileSearchBare/>
           <ThemeButton /> 
           <LanguageToggle />
-          <IconDotsVertical class=" flex md:hidden px-1 py-0.5 border rounded h-8"/>
+          <IconDotsVertical class=" flex md:hidden px-1 py-0.5 border rounded h-8" @click="isMenuMobile = true"/>
         </div>
 
        
@@ -77,10 +77,10 @@
               <Profile
                 :src="connectedUser?.profileUrl"
                 h="10"
-                :name="connectedUser?.userName"
+                :name="connectedUser?.username"
               />
               <div class="hidden md:flex flex-col justify-center items-start">
-                <p class="text-sm font-semibold text-(--secondary)">{{ connectedUser?.userName }}</p>
+                <p class="text-sm font-semibold text-(--secondary)">{{ connectedUser?.username }}</p>
                <p class="text-xs font-semibold text-(--text-secondary)">{{ connectedUser?.role }}</p>
               </div>
               
@@ -142,22 +142,22 @@
         <Profile
           :src="connectedUser?.profileUrl"
           h="16"
-          :name="connectedUser?.userName"
+          :name="connectedUser?.username"
         />
-        <p class="font-semibold text-lg">{{ connectedUser?.userName }}</p>
+        <p class="font-semibold text-lg">{{ connectedUser?.username }}</p>
         <p class="text-sm text-(--secondary)">{{ connectedUser?.email }}</p>
       </div>
 
       <div class="pt-4 border-t border-(--border) flex-1">
         <dl class="grid grid-cols-2 gap-3 text-sm">
-          <dt class="text-(--secondary)">{{ t("form.firstName") }}</dt>
+          <dt class="text-(--secondary)">{{ t("form.first_name") }}</dt>
           <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.firstName || "-" }}
+            {{ connectedUser?.first_name || "-" }}
           </dd>
 
-          <dt class="text-(--secondary)">{{ t("form.lastName") }}</dt>
+          <dt class="text-(--secondary)">{{ t("form.last_name") }}</dt>
           <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.lastName || "-" }}
+            {{ connectedUser?.last_name || "-" }}
           </dd>
 
           <dt class="text-(--secondary)">{{ t("form.email") }}</dt>
@@ -204,6 +204,9 @@
     </div>
   </Drawer>
   <UpdateProfile :isOpen="isUpdate" @close="isUpdate = false" />
+  <MenuComponent :isOpen="isMenuMobile" @close="isMenuMobile = false">
+    <p>{{ connectedUser?.username }}</p>
+  </MenuComponent>
 </template>
 <script setup lang="ts">
 import { useUiStore } from "@/store/uiStore";
@@ -214,7 +217,6 @@ import {
   IconDotsVertical,
   IconLogout2,
   IconMenu2,
-  IconSearch,
   IconTransitionLeftFilled,
   IconTransitionRightFilled,
 } from "@tabler/icons-vue";
@@ -235,10 +237,12 @@ import Tooltip from "../tooltip/Tooltip.vue";
 import LanguageToggle from "./LanguageToggle.vue";
 import { connectSocket, socket } from "@/helpers/socket.ts";
 import MobileSearchBare from "../search/MobileSearchBare.vue";
+import MenuComponent from "../menu/MenuComponent.vue";
 
 const store = useProfileStore();
 const uiStore = useUiStore();
 const isMenu = ref(false);
+const isMenuMobile = ref(false);
 const isProfile = ref(false);
 const isUpdate = ref(false);
 const router = useRouter();

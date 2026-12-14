@@ -103,8 +103,8 @@ const header: TTableheaders[] = [
   },
   {
     textAlign: "left",
-    accessor: "productName",
-    name: () => t("stock.columns.productName"),
+    accessor: "name",
+    name: () => t("stock.columns.name"),
     render: (record: any) =>
       h(Badge, {
         type: "primary",
@@ -167,17 +167,17 @@ const header: TTableheaders[] = [
   // },
   {
     textAlign: "left",
-    accessor: "createdAt",
-    name: () => t("stock.columns.createdAt"),
+    accessor: "created_at",
+    name: () => t("stock.columns.created_at"),
     render: (record: any) =>
       h(FormateDate, {
-        date: record.createdAt,
+        date: record.created_at,
       }),
     width: "15%",
   },
   // {
   //   textAlign: "left",
-  //   accessor: "createdAt",
+  //   accessor: "created_at",
   //   name: () => t('stock.columns.expiredDate'),
   //   render: (record: any) =>
   //     h(FormateDate, {

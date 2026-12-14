@@ -186,9 +186,9 @@
       <div class="flex items-center md:flex-row flex-col gap-3 h-30">
         <Combobox
           endpoint="products"
-          optionLabel="productName"
-          optionValue="productName"
-          name="productName"
+          optionLabel="name"
+          optionValue="name"
+          name="name"
           label="Product name"
           placeholder="Select a product name"
         />
@@ -309,7 +309,7 @@
     <Card>
       <div class="flex flex-col gap-3">
         <ProgressBar :percentage="20" />
-        <MultiSelect v-model="selectedWarehouses" url="products" placeholder="Search warehouses..." optionLabel="productName" optionValue="id"/>
+        <MultiSelect v-model="selectedWarehouses" url="products" placeholder="Search warehouses..." optionLabel="name" optionValue="id"/>
       </div>
       <p>{{selectedWarehouses}}</p>
     </Card>

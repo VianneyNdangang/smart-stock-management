@@ -11,33 +11,33 @@
         }
       "
       :new="newProduct"
-      :loading="productStore.loading"
+      :loading="loading"
     />
     <div
       class="flex justify-center md:justify-end items-center flex-col md:flex-row gap-3"
     >
       <DataSommary
         :title="t('products.summary.total')"
-        :value="pagination?.totalProducts"
+        :value="pagination?.total"
         state="primary"
         :icon="IconAnalyze"
       />
       <DataSommary
         :title="t('products.summary.nonPerishable')"
-        :value="(pagination?.totalProducts ?? 0) - (pagination?.totalPerishables ?? 0)"
+        :value="summary?.total_non_perishable_products"
         state="success"
         :icon="IconPackageImport"
       />
       <DataSommary
         :title="t('products.summary.perishable')"
-        :value="pagination?.totalPerishables"
+        :value="summary?.total_perishable_products"
         state="warning"
         :icon="IconFlask"
       />
     </div>
     <FilterBar
       searchEndPoint="products"
-      searchProperty="productName"
+      searchProperty="name"
       routeName="product_detail"
     >
       <ProductsFilter />
@@ -49,7 +49,7 @@
           :records="products"
           :headers="header"
           :total="pagination?.total"
-          :loading="productStore.loading"
+          :loading="loading"
           :totalPages="pagination?.totalPages"
           :page="pagination?.page"
           :hasNext="pagination?.hasNext"
@@ -72,29 +72,6 @@
       }
     "
   />
-  <!-- <DeleteData
-    :loading="isLoading"
-    message="Cette action supprimera définitivement cet utilisateur ainsi que les données qui lui sont associées. Cette opération est irréversible. Voulez-vous continuer ?"
-    title="Supprission de produit"
-    :isOpen="isDeleteData"
-    @close="
-      () => {
-        isDeleteData = false;
-        selectedProduct = null;
-      }
-    "
-    :action="() => handleDelete"
-  /> -->
-  <!-- <RightSideBare>
-    <div class="flex flex-col justify-center items-center">
-      <h1 class="text-lg text-(--text-primary)">
-        {{ selectedProduct?.productName }}
-      </h1>
-      <div class="border rounded border-(--border)">
-        <img src="#" class="h-50 w-50" />
-      </div>
-    </div>
-  </RightSideBare> -->
 </template>
 <script setup lang="ts">
 import { ref, onMounted, h } from "vue";
@@ -122,12 +99,9 @@ const router = useRouter();
 
 onMounted(async () => {
   await productStore.fetchProducts();
-  isLoading.value = productStore.loading;
 });
 
-const { products } = storeToRefs(productStore);
-const { pagination } = storeToRefs(productStore);
-const isLoading = ref<boolean>(false);
+const { products, pagination, summary, loading} = storeToRefs(productStore);
 const selectedProduct = ref();
 
 const isCreateProduct = ref(false);
@@ -151,19 +125,19 @@ const header = computed<TTableheaders[]>(()=>{
 return [
   {
     textAlign: "left",
-    accessor: "productName",
-    name: () => t('products.columns.productName'),
+    accessor: "name",
+    name: () => t('products.columns.name'),
     render: (record: any) =>
       h("div", { class: "flex justify-start gap-2 items-center w-full whitespace-nowrap" }, [
         h(ProductProfile, {
-          src: record.images[0],
+          src: record.image,
         }),
         h(
           "p",
           {
             class: "text-(--text-primary) text-md font-bold",
           },
-          record?.productName ? record?.productName : "-",
+          record?.name ? record?.name : "-",
         ),
       ]),
     width: "20%",
@@ -171,12 +145,12 @@ return [
   {
    textAlign: "left",
    accessor: "units",
-  name: () => t('products.columns.units'),
+  name: () => t('products.columns.variant'),
     render: (record: any) =>
       h(
         Badge,{
           type:'primary',
-          message: record?.units || '-',
+          message: record?.variants?.length || '-',
         }
       ),
     width: "auto",
@@ -194,17 +168,17 @@ return [
     accessor: "catedoryName",
     name: () => t('products.columns.category'),
     render: (record: any) =>
-      record?.category?.categoryName ? record?.category?.categoryName : "-",
+      record?.category?.name ? record?.category?.name : "-",
     width: "auto",
   },
   {
     textAlign: "left",
-    accessor: "perishable",
-    name: () => t('products.columns.variant'),
+    accessor: "is_perishable",
+    name: () => t('products.columns.type'),
     render: (record: any) =>
       h(Badge, {
-        type: record?.perishable ? "warning" : "success",
-        message: record?.perishable ? "Perishable" : "Non Perishable",
+        type: record?.is_perishable ? "warning" : "success",
+        message: record?.is_perishable ? "Perishable" : "Non Perishable",
       }),
     width: "auto",
   },
@@ -212,16 +186,16 @@ return [
     textAlign: "left",
     accessor: "creator",
     name: () => t('products.columns.creator'),
-    render: (record: any) => h("p",{class: 'text-(--text-secondary)'},record.creator?.userName? record.creator?.userName: "-") ,
+    render: (record: any) => h("p",{class: 'text-(--text-secondary)'},record.created_by.username? record.created_by.username: "-") ,
     width: "auto",
   },
   {
     textAlign: "left",
-    accessor: "createdAt",
-    name: () => t('products.columns.createdAt'),
+    accessor: "created_at",
+    name: () => t('products.columns.created_at'),
     render: (record: any) =>
       h(FormateDate, {
-        date: record?.createdAt || "-",
+        date: record?.created_at || "-",
       }),
     width: "auto",
   },
@@ -252,26 +226,4 @@ return [
 ];
 });
 
-// const handleDelete = async () => {
-//   isLoading.value = true;
-//   try {
-//     await productStore.deleteProducts(selectedProduct.value.id);
-//     isDeleteData.value = false;
-//     toast.show(
-//       "Opperation effectuer",
-//       "success",
-//       "Le produit " + selectedProduct.value.productName + " a ete supprime",
-//     );
-//   } catch (error) {
-//     toast.show(
-//       "Echec de l'opperation",
-//       "danger",
-//       "Le produit " +
-//         selectedProduct.value.productName +
-//         " n'a pas ete supprime",
-//     );
-//   } finally {
-//     isLoading.value = false;
-//   }
-// };
 </script>

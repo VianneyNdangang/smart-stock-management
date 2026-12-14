@@ -127,16 +127,16 @@ const header: TTableheaders[] = [
   },
   {
     textAlign: "left",
-    accessor: "warehouseName",
-    name: () => t("sales.columns.warehouseName"),
+    accessor: "name",
+    name: () => t("sales.columns.name"),
     render: (record: any) =>
       h(
         "p",
         {
           class: "text-(--text-secondary) font-semibold whitespace-nowrap",
         },
-        record?.warehouse?.warehouseName
-          ? record?.warehouse?.warehouseName
+        record?.warehouse?.name
+          ? record?.warehouse?.name
           : "-",
       ),
     width: "10%",
@@ -183,7 +183,7 @@ const header: TTableheaders[] = [
     accessor: "",
     name: () => t("sales.columns.createby"),
     render: (record: any) =>
-      record?.creator ? record?.creator?.userName : "-",
+      record?.creator ? record?.creator?.username : "-",
     width: "12%",
   },
   // {
@@ -199,7 +199,7 @@ const header: TTableheaders[] = [
   // },
   // {
   //   textAlign: "left",
-  //   accessor: "createdAt",
+  //   accessor: "created_at",
   //   name: () => t('stock.columns.expiredDate'),
   //   render: (record: any) =>
   //     h(FormateDate, {
@@ -209,11 +209,11 @@ const header: TTableheaders[] = [
   // },
   {
     textAlign: "left",
-    accessor: "createdAt",
-    name: () => t("sales.columns.createdAt"),
+    accessor: "created_at",
+    name: () => t("sales.columns.created_at"),
     render: (record: any) =>
       h(FormateDate, {
-        date: record.createdAt,
+        date: record.created_at,
       }),
     width: "10%",
   },
@@ -221,9 +221,9 @@ const header: TTableheaders[] = [
   //           "id": "6a7eff59c23477ff03d00ff7",
   //           "warehouseId": "6a7eff06c23477ff03cb950e",
   //           "status": "pending",
-  //           "createdAt": "2026-08-14T05:33:00.710Z",
+  //           "created_at": "2026-08-14T05:33:00.710Z",
   //           "creator": {
-  //               "userName": "mylene_wiza47",
+  //               "username": "mylene_wiza47",
   //               "id": "6a7eff06c23477ff03cb91b5"
   //           }
   //       },

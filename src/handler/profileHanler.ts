@@ -2,15 +2,15 @@ import z from "zod";
 
 export const updateProfileSchema= z
   .object({
-    firstName: z
+    first_name: z
       .string()
       .min(1, "Le prénom est requis"),
 
-    lastName: z
+    last_name: z
       .string()
       .min(1, "Le nom est requis"),
 
-    userName: z
+    username: z
       .string()
       .min(1, "Le nom utilisateur est requis"),
 

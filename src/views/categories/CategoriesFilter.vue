@@ -7,7 +7,7 @@
         class="flex flex-col md:flex-row justify-center md:justify-start items-center w-full pr-0 md:pr-6 gap-3"
       >
         <Select
-          v-model="isActif"
+          v-model="is_active"
           name="status"
           label="Status"
           placeholder="Sélectionnez un rôle"
@@ -20,10 +20,10 @@
         <Input type="text" name="level" label="Level" v-model="level" />
         <Combobox
           endpoint="products"
-          optionLabel="productName"
+          optionLabel="name"
           optionValue="id"
           v-model="productId"
-          name="productName"
+          name="name"
           label="Product name"
           placeholder="Select a product name"
         />
@@ -78,13 +78,13 @@ const { pagination } = storeToRefs(store);
 const { defineField, handleSubmit } = useForm({
   validationSchema: toTypedSchema(filterCategorySchema),
   initialValues: {
-    isActif: "all" ,
+    is_active: "all" ,
     productId: "",
     level: "",
     limit: pagination.value.limit,
   },
 });
-const [isActif] = defineField("isActif");
+const [is_active] = defineField("is_active");
 const [productId] = defineField("productId");
 const [level] = defineField("level");
 const [limit] = defineField("limit");

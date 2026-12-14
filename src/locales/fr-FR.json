@@ -39,9 +39,9 @@
     "language": "Langue"
   },
   "form": {
-    "firstName": "Prénom",
-    "lastName": "Nom",
-    "userName": "Nom d'utilisateur",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "username": "Nom d'utilisateur",
     "email": "Email",
     "phone": "Téléphone",
     "password": "Mot de passe",
@@ -99,7 +99,7 @@
     "createdSuccess": "Le produit {name} a été créé avec succès",
     "modifiedSuccess": "Le produit {name} a été modifié avec succès",
     "form": {
-      "productName": "Nom du produit",
+      "name": "Nom du produit",
       "categoryLevel1": "Catégorie niveau 1",
       "specification": "Spécification",
       "description": "Description",
@@ -110,13 +110,13 @@
       "modifyButton": "Modifier"
     },
     "columns": {
-      "productName": "Nom du produit",
-      "units": "Unités",
+      "name": "Nom du produit",
+      "type": "Type",
       "brand": "Marque",
       "category": "Catégorie",
-      "variant": "Variante",
+      "variant": "Variantes",
       "progress": "Progression",
-      "createdAt": "Créé le",
+      "created_at": "Créé le",
       "creator": "Créé par",
       "actions": "Actions"
     }
@@ -125,7 +125,7 @@
     "products": "Produits",
     "stock": "Stock",
     "status": "Statut",
-    "createdAt": "Créé le"
+    "created_at": "Créé le"
   },
   "campaigns": {
     "subtitle": "Gérez votre catalogue de campagnes, tarifs et informations de stock.",
@@ -136,7 +136,7 @@
       "nonActive": "Campagnes inactives"
     },
     "columns": {
-      "createdAt": "Créé le",
+      "created_at": "Créé le",
       "campaignName": "Nom de la campagne",
       "type": "Type",
       "endDate": "Date de fin",
@@ -152,13 +152,13 @@
     },
     "columns": {
       "batchName": "Nom du lot",
-      "productName": "Produits",
+      "name": "Produits",
       "units": "Unités",
       "price": "Prix",
       "stockValue": "Valeur du stock",
       "barcode": "Code-barres",
       "progress": "Progression",
-      "createdAt": "Créé le",
+      "created_at": "Créé le",
       "expiredDate": "Date d'expiration",
       "actions": "Actions"
     }
@@ -173,7 +173,7 @@
     },
     "columns": {
       "number": "N° de vente",
-      "warehouseName": "Entrepôt",
+      "name": "Entrepôt",
       "status": {
         "title": "Statut",
         "pending": "En attente",
@@ -183,7 +183,7 @@
         "all": "Tout"
       },
       "createby": "Créée par",
-      "createdAt": "Date de création",
+      "created_at": "Date de création",
       "actions": "Actions"
     }
   },
@@ -199,7 +199,7 @@
     "createdSuccess": "L'entrepôt {name} a été créé avec succès",
     "modifiedSuccess": "L'entrepôt {name} a été modifié avec succès",
     "form": {
-      "warehouseName": "Nom de l'entrepôt",
+      "name": "Nom de l'entrepôt",
       "location": "Emplacement",
       "address": "Adresse",
       "city": "Ville",
@@ -228,9 +228,9 @@
       "footWorkers": "Ouvriers"
     },
     "columns": {
-      "userName": "Nom d'utilisateur",
-      "firstName": "Prénom",
-      "lastName": "Nom",
+      "username": "Nom d'utilisateur",
+      "first_name": "Prénom",
+      "last_name": "Nom",
       "email": "E-mail",
       "role": "Rôle",
       "phone": "Téléphone",

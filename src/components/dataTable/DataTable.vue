@@ -60,7 +60,7 @@
         />
       </div>
       <div v-else class="w-full flex justify-center flex-col overflow-auto">
-        <div class="w-full" :style="{ height: props.maxH ? `${props.maxH}px` : '100%' }">
+        <div class="w-full" :style="{ height: maxH ? `${maxH}px` : '100%' }">
           <table class="min-w-full table-auto w-full">
             <thead class=" sticky text-(--text-secondary) z-20">
               <tr>
@@ -141,10 +141,7 @@ const props = withDefaults(defineProps<TDatatableProps>(), {
 import { computed, ref, isVNode } from "vue";
 import { useI18n } from 'vue-i18n'
 import Card from "../card/Card.vue";
-// import Button from "../button/Button.vue";
 import EmptyState from "../empty/EmptyState.vue";
-// import Input from "../input/Input.vue";
-// import { IconSearch, IconTrash } from "@tabler/icons-vue";
 import Checkbox from "../checkbox/Checkbox.vue";
 import type { TDatatableProps } from "./type.ts";
 import Pagination from "../pagination/Pagination.vue";
@@ -179,12 +176,6 @@ const toggleRecord = (id: string) => {
   }
 };
 
-//  const alerts = computed(() => data.value);
-
-// const isFilter = ref(false);
-// const handleChange = () => {
-//   isFilter.value = !isFilter.value;
-// };
 const filter = ref("");
 
 const { t, te } = useI18n();

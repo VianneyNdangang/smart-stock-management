@@ -8,7 +8,7 @@ export const useproductStore = defineStore("products", () => {
   const limit = ref(20);
   const page = ref(1);
 
-  const { data, fetchData, pagination, loading } = useFetchData({
+  const { data, fetchData, pagination, loading, summary } = useFetchData({
     limit,
     page,
     url: "products",
@@ -31,19 +31,19 @@ export const useproductStore = defineStore("products", () => {
 
   const filterProducts = (values: any) => {
     const filterData = {
-      productName: values.productName || undefined,
+      name: values.name || undefined,
 
-      perishable:
-        values?.perishable === "perishable"
+      is_perishable:
+        values?.is_perishable === "perishable"
           ? true
-          : values?.perishable === "nonperishable"
+          : values?.is_perishable === "nonperishable"
             ? false
             : undefined,
 
-      isActif:
-        values?.isActif === "actif"
+      is_active:
+        values?.is_active === "active"
           ? true
-          : values?.isActif === "inactive"
+          : values?.is_active === "inactive"
             ? false
             : undefined,
     };
@@ -83,5 +83,6 @@ export const useproductStore = defineStore("products", () => {
     createProducts,
     deleteProducts,
     pagination,
+    summary,
   };
 });

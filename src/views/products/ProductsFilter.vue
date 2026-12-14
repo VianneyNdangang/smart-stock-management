@@ -7,21 +7,21 @@
         class="flex flex-col md:flex-row justify-center md:justify-start items-center w-full pr-0 md:pr-6 gap-3"
       >
         <Select
-          v-model="isActif"
-          name="isActif"
+          v-model="is_active"
+          name="is_active"
           label="Status"
-          placeholder="Sélectionnez un rôle"
+          placeholder="Sélectionnez un status"
           :options="[
             { label: 'All', value: 'all' },
-            { label: 'Actif', value: 'actif' },
+            { label: 'Actif', value: 'active' },
             { label: 'Inactive', value: 'inactive' },
           ]"
         />
         <Select
-          v-model="perishable"
-          name="perishable"
+          v-model="is_perishable"
+          name="is_perishable"
           label="Type"
-          placeholder="Sélectionnez un rôle"
+          placeholder="Sélectionnez un type"
           :options="[
             { label: 'All', value: 'all' },
             { label: 'perishable', value: 'perishable' },
@@ -30,10 +30,10 @@
         />
         <!-- <Combobox
           endpoint="products"
-          optionLabel="productName"
-          optionValue="productName"
-          v-model="productName"
-          name="productName"
+          optionLabel="name"
+          optionValue="name"
+          v-model="name"
+          name="name"
           label="Product name"
           placeholder="Select a product name"
         /> -->
@@ -86,15 +86,15 @@ const { pagination } = storeToRefs(store);
 const { defineField, handleSubmit } = useForm({
   validationSchema: toTypedSchema(filterProductSchema),
   initialValues: {
-    isActif: "all" ,
-    productName: "",
-    perishable: "all",
+    is_active: "all" ,
+    name: "",
+    is_perishable: "all",
     limit: pagination.value.limit,
   },
 });
-const [isActif] = defineField("isActif");
-// const [productName] = defineField("productName");
-const [perishable] = defineField("perishable");
+const [is_active] = defineField("is_active");
+// const [name] = defineField("name");
+const [is_perishable] = defineField("is_perishable");
 const [limit] = defineField("limit");
 
 const loading = ref(false);

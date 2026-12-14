@@ -94,7 +94,7 @@ const header = computed<TTableheaders[]>(() => {
     {
       textAlign: "left",
       accessor: "batchName",
-      name: () => t("stock.columns.productName"),
+      name: () => t("stock.columns.name"),
       render: (record: any) =>
         h(
           "p",
@@ -167,17 +167,17 @@ const header = computed<TTableheaders[]>(() => {
     },
     {
       textAlign: "left",
-      accessor: "createdAt",
-      name: () => t("stock.columns.createdAt"),
+      accessor: "created_at",
+      name: () => t("stock.columns.created_at"),
       render: (record: any) =>
         h(FormateDate, {
-          date: record.createdAt,
+          date: record.created_at,
         }),
       width: "auto",
     },
     {
       textAlign: "left",
-      accessor: "createdAt",
+      accessor: "created_at",
       name: () => t("stock.columns.expiredDate"),
       render: (record: any) =>
         h(FormateDate, {

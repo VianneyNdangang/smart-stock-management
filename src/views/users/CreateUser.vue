@@ -16,30 +16,30 @@
                   class="flex flex-col md:flex-row justify-center items-center gap-0 md:gap-2"
                 >
                   <Input
-                    :placeholder="t('form.userName')"
+                    :placeholder="t('form.username')"
                     type="text"
-                    name="firstName"
-                    :label="t('form.firstName')"
-                    v-model="firstName"
-                    :error="errors.firstName"
+                    name="first_name"
+                    :label="t('form.first_name')"
+                    v-model="first_name"
+                    :error="errors.first_name"
                   />
                   <Input
-                    :placeholder="t('form.userName')"
+                    :placeholder="t('form.username')"
                     type="text"
-                    name="lastName"
-                    :label="t('form.lastName')"
-                    v-model="lastName"
-                    :error="errors.lastName"
+                    name="last_name"
+                    :label="t('form.last_name')"
+                    v-model="last_name"
+                    :error="errors.last_name"
                   />
                 </div>
                 <div>
                   <Input
-                    :placeholder="t('form.userName')"
+                    :placeholder="t('form.username')"
                     type="text"
-                    name="userName"
-                    :label="t('form.userName')"
-                    v-model="userName"
-                    :error="errors.userName"
+                    name="username"
+                    :label="t('form.username')"
+                    v-model="username"
+                    :error="errors.username"
                   />
                 </div>
               </section>
@@ -174,9 +174,9 @@ const props = defineProps<{
 const { defineField, errors, handleSubmit, resetForm } = useForm({
   validationSchema: toTypedSchema(createUserSchema),
   initialValues: {
-    userName: props.user ? props.user?.userName : "",
-    firstName: props.user ? props.user?.firstName : "",
-    lastName: props.user ? props.user?.lastName : "",
+    username: props.user ? props.user?.username : "",
+    first_name: props.user ? props.user?.first_name : "",
+    last_name: props.user ? props.user?.last_name : "",
     email: props.user ? props.user?.email : "",
     phone: props.user ? props.user?.phone : "",
     //  image: props.user? props.user.image : "",
@@ -191,9 +191,9 @@ const emit = defineEmits<{
 }>();
 const store = useUserStore();
 
-const [userName] = defineField("userName");
-const [firstName] = defineField("firstName");
-const [lastName] = defineField("lastName");
+const [username] = defineField("username");
+const [first_name] = defineField("first_name");
+const [last_name] = defineField("last_name");
 const [email] = defineField("email");
 const [phone] = defineField("phone");
 // const [image] = defineField("image");
@@ -212,13 +212,13 @@ const onSubmit = handleSubmit(async (values) => {
       toast.show(
         "Operation effectuée avec succes",
         "success",
-        "L'utilisateur " + props.user.userName + " a ete modifié avec succes",
+        "L'utilisateur " + props.user.username + " a ete modifié avec succes",
       );
     } else {
       toast.show(
         "Operation effectuée avec succes",
         "success",
-        "L'utilisateur " + values.userName + " a ete créé avec succes",
+        "L'utilisateur " + values.username + " a ete créé avec succes",
       );
     }
   } catch (error) {

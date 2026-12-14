@@ -89,9 +89,9 @@
 
               <p
                 class="mt-1 truncate text-sm font-medium text-(--text-primary)"
-                :title="alert.warehouseName"
+                :title="alert.name"
               >
-                {{ alert.warehouseName }}
+                {{ alert.name }}
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ interface Alert {
   currentStock: number;
   suggestedRestockUnit: number;
   nearestExpiryDate: number;
-  warehouseName: string;
+  name: string;
   priorityReasons: string[];
   priorityScore: number;
   trend?: string;

@@ -15,10 +15,10 @@
                   <Input
                     placeholder=""
                     type="text"
-                    name="productName"
-                    :label="t('products.form.productName')"
-                    v-model="productName"
-                    :error="errors.productName"
+                    name="name"
+                    :label="t('products.form.name')"
+                    v-model="name"
+                    :error="errors.name"
                   />
                   <Combobox
                     endpoint="brands"
@@ -32,7 +32,7 @@
                   />
                   <Combobox
                     endpoint="categories"
-                    optionLabel="categoryName"
+                    optionLabel="name"
                     optionValue="id"
                     v-model="categoryId"
                     name="categoryId"
@@ -149,7 +149,7 @@ const emit = defineEmits<{
 const { defineField, errors, handleSubmit, resetForm } = useForm({
   validationSchema: toTypedSchema(createProductSchema),
   initialValues: {
-    productName: props.product ? props.product?.productName : "",
+    name: props.product ? props.product?.name : "",
     description: props.product ? props.product?.description : "",
     specification: props.product ? props.product?.specification : "",
     perishable: props.product ? props.product?.perishable : false,
@@ -160,7 +160,7 @@ const { defineField, errors, handleSubmit, resetForm } = useForm({
 });
 const store = useproductStore();
 
-const [productName] = defineField("productName");
+const [name] = defineField("name");
 const [description] = defineField("description");
 const [specification] = defineField("specification");
 const [perishable] = defineField("perishable");
@@ -179,13 +179,13 @@ const onSubmit = handleSubmit(async (values) => {
     resetForm();
     if (props.product.id) {
       toast.show(
-        t("products.modifiedSuccess", { name: props.product.productName }),
+        t("products.modifiedSuccess", { name: props.product.name }),
         "success",
         "",
       );
     } else {
       toast.show(
-        t("products.createdSuccess", { name: values.productName }),
+        t("products.createdSuccess", { name: values.name }),
         "success",
         "",
       );

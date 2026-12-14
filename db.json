@@ -1,8 +1,8 @@
 {
   "staff": [
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
       "password": "emilyspass",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -10,9 +10,9 @@
       "id": "HDRwHgy1N90"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "12345",
       "role": "manager",
       "email": "ndangangvianney@gmail.com",
@@ -20,9 +20,9 @@
       "id": "8gnynk5ujPw"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "012345",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -30,9 +30,9 @@
       "id": "XzdvvuEhNsQ"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "1012345",
       "role": "manager",
       "email": "ndangangvianney@gmail.com",
@@ -40,9 +40,9 @@
       "id": "rUgVkJUkoHQ"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "123654",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -50,9 +50,9 @@
       "id": "BcWt5aUqvWU"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "01234",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -60,9 +60,9 @@
       "id": "zbp8ZshYtS0"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "012345",
       "role": "manager",
       "email": "ndangangvianney@gmail.com",
@@ -70,9 +70,9 @@
       "id": "VuOUdyE4XUU"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "123654",
       "role": "manager",
       "email": "ndangangvianney@gmail.com",
@@ -80,9 +80,9 @@
       "id": "pbYkzsw3cx0"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "123654",
       "role": "manager",
       "email": "ndangangvianney@gmail.com",
@@ -90,9 +90,9 @@
       "id": "hy5uosYP-qc"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "123654",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -100,9 +100,9 @@
       "id": "os2SCVRXrnA"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "123654",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -110,9 +110,9 @@
       "id": "gKG3lYnfsV4"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "emilys",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "emilys",
       "password": "123654",
       "role": "manager",
       "email": "ndangangvianney@gmail.com",
@@ -120,9 +120,9 @@
       "id": "HnM--M5rejE"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "vanney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "vanney",
       "password": "12345678",
       "role": "CategoryManager",
       "email": "ndangangvianney@gmail.com",
@@ -130,9 +130,9 @@
       "id": "f_giFoEXxnI"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "vanney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "vanney",
       "password": "012345678",
       "role": "FootWorker",
       "email": "vanney@gmail.com",
@@ -140,9 +140,9 @@
       "id": "a9iwWZLCAw8"
     },
     {
-      "firstName": "Vianney",
-      "lastName": "Ndangang",
-      "userName": "Vianney",
+      "first_name": "Vianney",
+      "last_name": "Ndangang",
+      "username": "Vianney",
       "password": "emilyspass",
       "role": "admin",
       "email": "ndangangvianney@gmail.com",
@@ -150,9 +150,9 @@
       "id": "l8-uWIGseXg"
     },
     {
-      "firstName": "pezoh",
-      "lastName": "Ndangang",
-      "userName": "vanney",
+      "first_name": "pezoh",
+      "last_name": "Ndangang",
+      "username": "vanney",
       "password": "00000000",
       "role": "CategoryManager",
       "email": "ndangangvianney@gmail.com",

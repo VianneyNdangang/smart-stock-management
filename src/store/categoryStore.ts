@@ -27,10 +27,10 @@ export const usecategoriesStore = defineStore("categories", () => {
     const data = {
       productId: values.productId,
       level: values.level === ''? undefined :Number(values.level),
-      isActif:
-        values.isActif === "actif"
+      is_active:
+        values.is_active === "actif"
           ? true
-          : values.isActif === "inactive"
+          : values.is_active === "inactive"
             ? false
             : undefined,
     };
@@ -82,8 +82,7 @@ export const useCategoriyProductsStore = defineStore("categorieProducts", () => 
     limit,
     page,
     url,
-    filters,
-    keys: 'products'
+    filters
   });
 
   const products = computed(() => data.value);
@@ -92,7 +91,7 @@ export const useCategoriyProductsStore = defineStore("categorieProducts", () => 
     if (newPage) {
       page.value = newPage;
     }if(id){
-      url.value = `categories/${id}`
+      url.value = `categories/${id}/products/`
     }
     await fetchData();
   };
@@ -102,10 +101,10 @@ export const useCategoriyProductsStore = defineStore("categorieProducts", () => 
   //   const data = {
   //     productId: values.productId,
   //     level: values.level === ''? undefined :Number(values.level),
-  //     isActif:
-  //       values.isActif === "actif"
+  //     is_active:
+  //       values.is_active === "actif"
   //         ? true
-  //         : values.isActif === "inactive"
+  //         : values.is_active === "inactive"
   //           ? false
   //           : undefined,
   //   };

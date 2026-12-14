@@ -21,30 +21,30 @@
                   class="flex flex-col md:flex-row justify-center items-center gap-0 md:gap-2"
                 >
                   <Input
-                    :placeholder="t('form.userName')"
+                    :placeholder="t('form.username')"
                     type="text"
-                    name="firstName"
-                    :label="t('form.firstName')"
-                    v-model="firstName"
-                    :error="errors.firstName"
+                    name="first_name"
+                    :label="t('form.first_name')"
+                    v-model="first_name"
+                    :error="errors.first_name"
                   />
                   <Input
-                    :placeholder="t('form.userName')"
+                    :placeholder="t('form.username')"
                     type="text"
-                    name="lastName"
-                    :label="t('form.lastName')"
-                    v-model="lastName"
-                    :error="errors.lastName"
+                    name="last_name"
+                    :label="t('form.last_name')"
+                    v-model="last_name"
+                    :error="errors.last_name"
                   />
                 </div>
                 <div>
                   <Input
-                    :placeholder="t('form.userName')"
+                    :placeholder="t('form.username')"
                     type="text"
-                    name="userName"
-                    :label="t('form.userName')"
-                    v-model="userName"
-                    :error="errors.userName"
+                    name="username"
+                    :label="t('form.username')"
+                    v-model="username"
+                    :error="errors.username"
                   />
                 </div>
               </section>
@@ -169,9 +169,9 @@ watch(
     if (!user) return;
     resetForm({
       values: {
-        userName: user.userName,
-        firstName: user.firstName,
-        lastName: user.lastName,
+        username: user.username,
+        first_name: user.first_name,
+        last_name: user.last_name,
         email: user.email,
         phone: user.phone,
       },
@@ -180,9 +180,9 @@ watch(
   { immediate: true },
 );
 
-const [userName] = defineField("userName");
-const [firstName] = defineField("firstName");
-const [lastName] = defineField("lastName");
+const [username] = defineField("username");
+const [first_name] = defineField("first_name");
+const [last_name] = defineField("last_name");
 const [email] = defineField("email");
 const [phone] = defineField("phone");
 // const [image] = defineField("image");
@@ -192,7 +192,7 @@ const loading = ref(false);
 const onSubmit = handleSubmit(async (values) => {
   loading.value = true;
   try {
-    const response = await apiClient.patch(`/profile`, values);
+    const response = await apiClient.patch(`/users/me/`, values);
     connectedUser.value = response.data;
     emit("close");
     toast.show(

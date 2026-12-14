@@ -91,10 +91,10 @@ const [email] = defineField("email");
 const [password] = defineField("password");
 const loading = ref(false);
 
-const onSubmit = handleSubmit((values) => {
+const onSubmit = handleSubmit(async (values) => {
   loading.value = true;
   try {
-    log.loginUser(values);
+    await log.loginUser(values);
   } catch (error) {
   } finally {
     loading.value = false;

@@ -4,8 +4,8 @@ import { ref } from "vue";
 import { deleteToken, SaveToken } from "@/handler/securityHandler";
 import { useRouter } from "vue-router";
 import { useToastStore } from "./toastStore";
-import type { AxiosResponse } from "axios";
-import { connectSocket } from "@/helpers/socket";
+// import type { AxiosResponse } from "axios";
+// import { connectSocket } from "@/helpers/socket";
 
 export const useProfileStore = defineStore("profile", () => {
   const connectedUser = ref<any>(null);
@@ -15,9 +15,9 @@ export const useProfileStore = defineStore("profile", () => {
 
   const fetchProfile = async () => {
     try {
-      const items: AxiosResponse = await apiClient({
+      const items = await apiClient({
         method: "GET",
-        url: `/profile`,
+        url: `/users/me/`,
       }).then((response) => response.data);
       connectedUser.value = items;
     } finally {
@@ -27,21 +27,31 @@ export const useProfileStore = defineStore("profile", () => {
   const loginUser = async (credentials: any) => {
     loading.value = true;
     try {
-      const response = await apiClient.post("/auth/login", credentials);
-      const accessToken = response?.data.accessToken;
-      const refreshToken = response.data?.refreshTocken;
-      SaveToken(accessToken || refreshToken);
-      router.push("/");
+      const response = await apiClient.post("/auth/", credentials);
+      const accessToken = response?.data?.access_token;
+      const refreshToken = response?.data?.refresh_token;
+
+      if (accessToken) {
+        SaveToken(accessToken);
+      } else if (refreshToken) {
+        SaveToken(refreshToken);
+      }
+
+      connectedUser.value = response?.data?.user ?? null;
+      await router.push("/");
       // connectSocket()
-    } catch (error) {
-      toast.show(
-        "Connexion Echouée",
-        "danger",
-        "Une erreur s'est produite lors de la connexion",
-      );
+    } catch (error: any) {
+      const message =
+        error?.response?.data?.detail ||
+        error?.response?.data?.message ||
+        "Une erreur s'est produite lors de la connexion";
+
+      toast.show("Connexion Echouée", "danger", message);
+    } finally {
+      loading.value = false;
     }
-    loading.value = false;
   };
+
   const logoutUser = () => {
     deleteToken();
     router.push("/login");

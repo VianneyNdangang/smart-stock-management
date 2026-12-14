@@ -24,7 +24,7 @@ const authStore = useProfileStore();
       path: "/components",
       icon: IconStack3Filled,
       name: "components",
-      allow: ["admin","CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN","CategoryManager"].includes(role),
       children: [],
     },
     {
@@ -32,7 +32,7 @@ const authStore = useProfileStore();
       path: "/",
       icon: IconDashboard,
       name: "dashboard",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager"].includes(role),
       children: [],
     },
     {
@@ -40,7 +40,7 @@ const authStore = useProfileStore();
       path: "/users",
       icon: IconUsers,
       name: "users",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager"].includes(role),
       children: [],
     },
     {
@@ -48,7 +48,7 @@ const authStore = useProfileStore();
       path: "/alerts",
       icon: IconAlertCircle,
       name: "alerts",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [],
     },
     {
@@ -56,7 +56,7 @@ const authStore = useProfileStore();
       path: "/sales",
       icon: IconShoppingCart,
       name: "sales",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [],
     },
     {
@@ -64,21 +64,21 @@ const authStore = useProfileStore();
       path: "",
       icon: IconStack2,
       name: "stock",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [
         {
           label: "menu.stock_entries",
           path: "/stock-entries",
           icon: IconStackPush,
           name: "stock_entries",
-          allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+          allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
         },
         {
           label: "menu.warehouse",
           path: "/warehouse",
           icon: IconBuildingWarehouse,
           name: "warehouse",
-          allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+          allow: ["ADMIN", "CategoryManager"].includes(role),
         },
       ],
     },
@@ -87,21 +87,21 @@ const authStore = useProfileStore();
     //   path: "",
     //   icon: IconClipboardList,
     //   name: "operations",
-    //   allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+    //   allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
     //   children: [
     //     {
     //       label: "menu.operation_entries",
     //       path: "/operation-entries",
     //       icon: IconFileImport,
     //       name: "operation_entries",
-    //       allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+    //       allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
     //     },
     //     {
     //       label: "menu.operation_exits",
     //       path: "/operation-exits",
     //       icon: IconFileExport,
     //       name: "operation_exits",
-    //       allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+    //       allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
     //     },
     //   ],
     // },
@@ -110,7 +110,7 @@ const authStore = useProfileStore();
       path: "/categories",
       icon: IconFolders,
       name: "categories",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [],
     },
     {
@@ -118,7 +118,7 @@ const authStore = useProfileStore();
       path: "/products",
       icon: IconPackage,
       name: "products",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [],
     },
     {
@@ -126,7 +126,7 @@ const authStore = useProfileStore();
       path: "/campaigns",
       icon: IconSpeakerphone,
       name: "campaigns",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [],
     },
     {
@@ -134,7 +134,7 @@ const authStore = useProfileStore();
       path: "/transits",
       icon: IconTruckDelivery,
       name: "transits",
-      allow: ["admin", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
       children: [],
     },
     // {

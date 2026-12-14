@@ -12,7 +12,6 @@ export type TPagination = {
   total?: number;
   hasNext?: boolean;
   hasPrev?: boolean;
-  totalPerishables?: number;
   url?: Ref<string> | string;
 };
 
@@ -24,7 +23,6 @@ export type TPaginationState = {
   total?: number;
   hasNext?: boolean;
   hasPrev?: boolean;
-  totalPerishables?: number;
   totalProducts?: number;
 };
 
@@ -37,6 +35,8 @@ const useFetchData = (props: TPagination) => {
     limit: unref(props.limit),
     url: unref(props.url),
   });
+
+  const summary = ref<any>()
 
   const fetchData = async () => {
     try {
@@ -51,7 +51,7 @@ const useFetchData = (props: TPagination) => {
       const params = {
         page: pageParam,
         limit: limitParam,
-        filter: JSON.stringify(search),
+        ...search,
       };
 
       const response: AxiosResponse = await apiClient({
@@ -64,6 +64,7 @@ const useFetchData = (props: TPagination) => {
         ? response.data[props.keys]
         : response.data;
       data.value = responseData.items;
+      summary.value = responseData.summary
 
       pagination.value = {
         ...pagination.value,
@@ -73,8 +74,6 @@ const useFetchData = (props: TPagination) => {
         hasNext: responseData.hasNext,
         hasPrev: responseData.hasPrev,
         total: responseData.total,
-        totalPerishables: responseData.totalPerishables,
-        totalProducts: response.data.totalProducts,
       };
     } finally {
       loading.value = false;
@@ -90,6 +89,7 @@ const useFetchData = (props: TPagination) => {
     data,
     loading,
     pagination,
+    summary,
   };
 };
 

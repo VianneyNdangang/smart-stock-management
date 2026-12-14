@@ -2,7 +2,7 @@
   <div
     @click="
       () => {
-        router.push({ name: 'category_detail', params: { id: category.id } });
+        router.push({ name: 'category_detail', params: {id: category?.id } });
       }
     "
     class="group relative w-full overflow-hidden rounded-(--radius) border border-(--border) bg-(--card) p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
@@ -16,7 +16,7 @@
             <IconCategory size="23" stroke="1.7" />
           </div>
           <div class="flex text-md font-bold items-center">
-            {{ category.categoryName }}
+            {{ category.name }}
           </div>
         </div>
         <Badge :message="`Level ` + category.level" type="success" />
@@ -34,7 +34,7 @@
         </div>
         <div>
           <p class="text-(--text-muted)">{{ t("card.status") }}</p>
-          <p class="font-semibold">{{ category.status || "-" }}</p>
+          <p class="font-semibold">{{ category.is_active? "Active" : "-" }}</p>
         </div>
       </div>
 
@@ -43,8 +43,8 @@
           class="flex justify-center items-center gap-2 text-sm text-(--text-muted)"
         >
           <IconCalendar size="14" />
-          <p class="text-(--text-muted)">{{ t("card.createdAt") }}:</p>
-          <FormateDate :date="category.createdAt" />
+          <p class="text-(--text-muted)">{{ t("card.created_at") }}:</p>
+          <FormateDate :date="category.created_at" />
         </div>
 
         <div class="flex justify-center items-center gap-2">

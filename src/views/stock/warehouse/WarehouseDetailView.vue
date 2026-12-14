@@ -1,13 +1,13 @@
 <template>
   <BackButton />
   <div class="flex flex-col xl:flex-row gap-3">
-    <div
-      class="flex flex-col gap-3 w-full"
-      :class="rSidebarStore.isSidebar ? `pl-20` : ``"
-    >
+    <div class="flex flex-col gap-3 w-full">
+        <LoadingView v-if="loading"/>
       <div
+      v-else
         class="group relative w-full overflow-hidden rounded-(--radius) border border-(--border) bg-(--card) p-3"
       >
+        
         <!-- Header -->
         <div class="flex items-start justify-between gap-3">
           <div class="flex min-w-0 items-center gap-3">
@@ -20,9 +20,9 @@
             <div class="min-w-0">
               <h3
                 class="truncate font-semibold text-(--text-primary)"
-                :title="warehouse?.warehouseName"
+                :title="warehouse?.name"
               >
-                {{ warehouse?.warehouseName }}
+                {{ warehouse?.name }}
               </h3>
 
               <div
@@ -30,22 +30,22 @@
               >
                 <IconMapPin size="14" />
                 <span class="truncate">
-                  {{ warehouse?.position }}
+                  {{ warehouse?.location }}
                 </span>
               </div>
             </div>
           </div>
           <div class="mt-3 flex items-center gap-3">
-            <Profile h="9" :name="warehouse?.creator?.userName" />
+            <Profile h="9" :name="warehouse?.creator?.username" />
 
             <div class="min-w-0">
               <p class="text-xs text-(--text-muted)">Created by</p>
 
               <p
                 class="truncate text-sm font-medium text-(--text-primary)"
-                :title="warehouse?.creator?.userName"
+                :title="warehouse?.creator?.username"
               >
-                {{ warehouse?.creator?.userName }}
+                {{ warehouse?.creator?.username }}
               </p>
             </div>
           </div>
@@ -80,12 +80,19 @@
               <span>Created</span>
               <FormateDate
                 class="text-(--text-primary)"
-                :date="warehouse?.createdAt"
+                :date="warehouse?.created_at"
               />
             </div>
           </div>
         </div>
       </div>
+      <FilterBar
+      searchEndPoint="products"
+      searchProperty="name"
+      routeName="product_detail"
+    >
+      <ProductsFilter />
+    </FilterBar>
       <DataTable
         :title="t('menu.products')"
         :records="stocks"
@@ -107,7 +114,8 @@
           <p
             class="truncate font-semibold text-(--text-secondary) flex gap-2 py-3"
           >
-            <IconBell stroke="1.5" class="text-(--text-muted)"/> <span>Alerts</span>
+            <IconBell stroke="1.5" class="text-(--text-muted)" />
+            <span>Alerts</span>
           </p>
           <div class="h-140 overflow-scroll scrollbar-none p-1 bg-(--surface)">
             <div v-if="alerts.length > 0" class="flex flex-col gap-2 max-h-170">
@@ -151,7 +159,7 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
-import { computed, h, onMounted, onUnmounted, ref } from "vue";
+import { computed, h, onMounted, ref } from "vue";
 // import { useToastStore } from "@/store/toastStore";
 import { apiClient } from "@/store/api";
 import DataTable from "@/components/dataTable/DataTable.vue";
@@ -169,7 +177,6 @@ import Badge from "@/components/badge/Badge.vue";
 import type { TTableheaders } from "@/components/dataTable/type";
 // import useFetchData from "@/hooks/request";
 import Profile from "@/components/profile/Profile.vue";
-import { useRSidebarStore } from "@/store/rSideBareStore";
 import { useAlertsStore } from "@/store/alertsStore";
 import { storeToRefs } from "pinia";
 import AlertDetail from "./AlertDetail.vue";
@@ -177,22 +184,24 @@ import { useWarehouseStockStore } from "@/store/warehouseStore.ts";
 import Card from "@/components/card/Card.vue";
 import BackButton from "@/components/backbutton/BackButton.vue";
 import EmptyState from "@/components/empty/EmptyState.vue";
-import Spiner from "@/components/spiner/Spiner.vue";
 import {
   formatAlertMessage,
   type AlertMessageType,
 } from "@/helpers/formateData.ts";
 import AlertMessage from "@/components/alertMessages/AlertMessage.vue";
+import Spiner from "@/components/spiner/Spiner.vue";
+import LoadingView from "@/components/molecules/LoadingView.vue";
+import FilterBar from "@/components/filterBar/FilterBar.vue";
+import ProductsFilter from "@/views/products/ProductsFilter.vue";
 // import ProductProfile from '@/components/profile/ProductProfile.vue';
 
 const stockStore = useWarehouseStockStore();
 const { t } = useI18n();
 const route = useRoute();
 const warehouseId = route.params.id as string;
-const rSidebarStore = useRSidebarStore();
 const router = useRouter();
 const warehouse = ref();
-// const toast = useToastStore();
+const loading = ref(false)
 const alertStore = useAlertsStore();
 // const stocks = computed(() => {return stockStore.stocks})
 
@@ -209,19 +218,23 @@ const formattedAlerts = computed<AlertMessageType[]>(() => {
 
 const handleChangecategory = async (id: string) => {
   try {
-    const items = (await apiClient.get(`/warehouse/${id}`)).data;
+    const items = (await apiClient.get(`/warehouses/${id}`)).data;
     warehouse.value = items;
-  } catch (error) {}
+  } catch (error) {console.error(error)}
 };
+
 onMounted(async () => {
-  handleChangecategory(warehouseId);
+  loading.value = true
+  try {
+     handleChangecategory(warehouseId);
   alertStore.fetchAlerts(undefined, warehouseId);
   stockStore.fetchWarehouseStock(warehouseId);
-  console.log("stocksstocksstocks", stocks);
+  } catch (error) {
+    console.error(error)
+  }finally{loading.value = false}
+ 
 });
-onUnmounted(() => {
-  rSidebarStore.handleClose();
-});
+
 const handlePageChange = async (page: number) => {
   await alertStore.fetchAlerts(page, warehouseId);
 };
@@ -234,8 +247,8 @@ const header = computed<TTableheaders[]>(() => {
   return [
     {
       textAlign: "left",
-      accessor: "productName",
-      name: () => t("products.columns.productName"),
+      accessor: "name",
+      name: () => t("products.columns.name"),
 
       render: (record: any) =>
         h(
@@ -250,7 +263,7 @@ const header = computed<TTableheaders[]>(() => {
               {
                 class: "text-(--text-primary) text-md font-bold",
               },
-              record?.productName || "-",
+              record?.name || "-",
             ),
 
             h(
@@ -297,7 +310,7 @@ const header = computed<TTableheaders[]>(() => {
       name: () => t("products.columns.category"),
 
       render: (record: any) =>
-        record?.category?.categoryName ? record.category.categoryName : "-",
+        record?.category?.name ? record.category.name : "-",
 
       width: "auto",
     },
@@ -318,12 +331,12 @@ const header = computed<TTableheaders[]>(() => {
 
     {
       textAlign: "left",
-      accessor: "createdAt",
-      name: () => t("products.columns.createdAt"),
+      accessor: "created_at",
+      name: () => t("products.columns.created_at"),
 
       render: (record: any) =>
         h(FormateDate, {
-          date: record?.createdAt || "-",
+          date: record?.created_at || "-",
         }),
 
       width: "auto",
@@ -335,7 +348,7 @@ const header = computed<TTableheaders[]>(() => {
     //   name: () => t("products.columns.creator"),
 
     //   render: (record: any) =>
-    //     record?.creator?.userName ? record.creator.userName : "-",
+    //     record?.creator?.username ? record.creator.username : "-",
 
     //   width: "auto",
     // },

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const createCategorySchema = z.object({
   isLevel2: z.boolean(),
-  categoryName: z.string().min(1, "Le nom de la categorie est requis"),
+  name: z.string().min(1, "Le nom de la categorie est requis"),
   description: z.string().min(1, "La description de la categorie est requise"),
   parentId: z.string().optional(),
 }).superRefine((data, ctx) => {
@@ -18,6 +18,6 @@ ctx.addIssue({
 export const filterCategorySchema = z.object({
   level:  z.string().optional(),
   productId: z.string().optional(),
-  isActif: z.string().optional(),
+  is_active: z.string().optional(),
   limit: z.number().optional(),
 });

@@ -8,7 +8,7 @@
       >
           <SearchBare
             endpoint="products"
-            property="productName"
+            property="name"
             routeName="product_detail"
           />
           </div>

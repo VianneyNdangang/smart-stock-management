@@ -115,16 +115,12 @@ const createChart = () => {
 
         tooltip: {
           enabled: true,
-
           backgroundColor:
             getCssVariable("--surface") || "#ffffff",
-
           titleColor:
             getCssVariable("--text-primary") || "#111111",
-
           bodyColor:
             getCssVariable("--text-secondary") || "#666666",
-
           borderColor:
             getCssVariable("--border") || "#e5e5e5",
 
@@ -138,13 +134,10 @@ const createChart = () => {
 
           titleFont: {
             size: 12,
-
             weight: "bold",
           },
-
           bodyFont: {
             size: 13,
-
             weight: "normal",
           },
 
@@ -209,7 +202,6 @@ const createChart = () => {
 
               weight: "normal",
             },
-
             padding: 8,
           },
         },

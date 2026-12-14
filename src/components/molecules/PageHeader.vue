@@ -24,6 +24,7 @@
         variant="primary"
         :icon="props.new?.icon"
         :click="props.new?.action"
+        :responsif="true"
         w="52"
       />
       <Button

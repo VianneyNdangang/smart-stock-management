@@ -20,7 +20,7 @@
                         label="Ajouter un produit"
                         :click="
                           () => {
-                            push({ name: '', units: 1 });
+                            push({ productId: '', units: 1 });
                           }
                         "
                       />
@@ -49,7 +49,7 @@
                     name="typeId"
                     label="Campaign type"
                     placeholder="Select a campaign type"
-                    :error="errors.TypeId"
+                    :error="errors.typeId"
                   />
                   <div
                     class="w-full max-h-50 overflow-scroll scrollbar-none p-1 border rounded"
@@ -61,7 +61,7 @@
                     >
                       <Combobox
                         endpoint="products"
-                        optionLabel="productName"
+                        optionLabel="name"
                         optionValue="id"
                         v-model="field.value.productId"
                         name="productId"
@@ -170,7 +170,7 @@ const { defineField, errors, handleSubmit, resetForm } = useForm<CampaignForm>({
 const store = useCampaignsStore();
 const [campaignName] = defineField("campaignName");
 const [typeId] = defineField("typeId");
-const { fields, push, remove } = useFieldArray("products");
+const { fields, push, remove } = useFieldArray<Product>("products");
 
 const loading = ref(false);
 const toast = useToastStore();

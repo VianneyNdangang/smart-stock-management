@@ -7,13 +7,15 @@
       :new="newUser"
       :loading="userStore.loading"
     />
-    
-    <div class="flex justify-center md:justify-end items-center flex-col md:flex-row gap-3">
-      <DataSommary :title="t('users.summary.total')" :value="users?.length" state="primary" :icon="IconUsers"/>
-      <DataSommary :title="t('users.summary.active')" :value="users?.filter((u: any)=>u.role === 'FootWorker').length" state="success" :icon="IconUserCheck"/>
-      <DataSommary :title="t('users.summary.administrators')" :value="users?.filter((u: any)=>u.role === 'admin').length" state="warning" :icon="IconSettings" />
-      <DataSommary :title="t('users.summary.categoryManagers')" :value="users?.filter((u: any)=>u.role === 'CategoryManager').length" state="warning" :icon="IconUserCog"/>
-      <DataSommary :title="t('users.summary.footWorkers')" :value="users?.filter((u: any)=>u.role === 'FootWorker').length" state="warning" :icon="IconWalk"/>
+    <div class="overflow-x-scroll">
+    <div v-if="summary" class="flex justify-center md:justify-end items-center flex-col md:flex-row gap-3">
+      <DataSommary :title="t('users.summary.total')" :value="pagination.total" state="primary" :icon="IconUsers"/>
+      <DataSommary :title="t('users.summary.admin')" :value="summary.total_admin" state="warning" :icon="IconSettings" />
+      <DataSommary :title="t('users.summary.categoryManagers')" :value="summary.total_category_manager" state="warning" :icon="IconUserCog"/>
+      <DataSommary :title="t('users.summary.footWorkers')" :value="summary.total_foot_worker" state="warning" :icon="IconWalk"/>
+      <DataSommary :title="t('users.summary.active')" :value="summary.total_active" state="success" :icon="IconSettings" />
+      <DataSommary :title="t('users.summary.inactive')" :value="summary.total_inactive" state="danger" :icon="IconSettings" />
+    </div>
     </div>
     <div>
       <div class="flex">
@@ -54,7 +56,7 @@
 import { ref, onMounted, h } from "vue";
 import { useUserStore } from "@/store/userStore";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import { IconEdit, IconSettings, IconTrash, IconUserCheck, IconUserCog, IconUserPlus, IconUsers, IconWalk } from "@tabler/icons-vue";
+import { IconEdit, IconSettings, IconTrash, IconUserCog, IconUserPlus, IconUsers, IconWalk } from "@tabler/icons-vue";
 import DataTable from "@/components/dataTable/DataTable.vue";
 import CreateUser from "./CreateUser.vue";
 import Badge from "@/components/badge/Badge.vue";
@@ -79,35 +81,35 @@ const newUser = {
 const header: TTableheaders[] = [
   {
     textAlign: "left",
-    accessor: "userName",
-    name: () => t('users.columns.userName'),
+    accessor: "username",
+    name: () => t('users.columns.username'),
     render: (record: any) => 
       h("div", { class: "flex justify-start gap-2 items-center" }, [
         h(Profile, {
           src: record.profileUrl,
-          name: record?.userName,
+          name: record?.username,
           h: "10"
           ,
         }),
         h("p", {
           class: "text-(--text-primary) text-md font-bold",
         },
-      (record?.userName ? record?.userName : "-")),
+      (record?.username ? record?.username : "-")),
       ]),
     width: "20%",
   },
   {
     textAlign: "left",
-    accessor: "firstName",
-    name: () => t('users.columns.firstName'),
-    render: (record: any) => (record?.firstName ? record?.firstName : "-"),
+    accessor: "first_name",
+    name: () => t('users.columns.first_name'),
+    render: (record: any) => (record?.first_name ? record?.first_name : "-"),
     width: "auto",
   },
   {
     textAlign: "left",
-    accessor: "lastName",
-    name: () => t('users.columns.lastName'),
-    render: (record: any) => (record?.lastName ? record?.lastName : "-"),
+    accessor: "last_name",
+    name: () => t('users.columns.last_name'),
+    render: (record: any) => (record?.last_name ? record?.last_name : "-"),
     width: "auto",
   },
   {
@@ -166,8 +168,7 @@ const header: TTableheaders[] = [
 ];
 const selectedUser = ref();
 const userStore = useUserStore();
-const { users } = storeToRefs(userStore);
-const {pagination} = storeToRefs(userStore)
+const { users, pagination, summary } = storeToRefs(userStore);
 
 const handlePageChange = async (page: number) => {
   await userStore.fetchUsers(page);

@@ -9,7 +9,7 @@ export const useStockStore = defineStore("stock", () => {
     const { data, fetchData, pagination, loading } = useFetchData({
       limit: 50,
       page,
-      url: "batch",
+      url: "batches/",
     });
   
     const batches = computed(() => data.value);
@@ -25,14 +25,14 @@ export const useStockStore = defineStore("stock", () => {
 
         return await apiClient({
         method: id? 'PATCH' : 'POST',
-        url: id ? `/batch/${id}` : `/batch`,
+        url: id ? `/batches/${id}` : `/batches`,
         data: newBatche,
       })
 
   };
 
   const deletestock = async(id:string)=>{
-       return await apiClient.delete(`/batch/${id}`)   
+       return await apiClient.delete(`/batches/${id}`)   
   }
 
   return {

@@ -20,7 +20,7 @@
         />
         <Combobox
           endpoint="staff"
-          optionLabel="userName"
+          optionLabel="username"
           optionValue="userId"
           v-model="creator"
           name="creator"

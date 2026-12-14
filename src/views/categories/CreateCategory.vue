@@ -27,7 +27,7 @@
                 <div class="flex flex-col justify-center items-center gap-2">
                   <Combobox
                     endpoint="categories"
-                    optionLabel="categoryName"
+                    optionLabel="name"
                     optionValue="id"
                     v-model="parentId"
                     name="parentId"
@@ -38,10 +38,10 @@
                   <Input
                     placeholder="Category Name"
                     type="text"
-                    name="categoryName"
+                    name="name"
                     label="category Name"
-                    v-model="categoryName"
-                    :error="errors.categoryName"
+                    v-model="name"
+                    :error="errors.name"
                   />
                   <Textarea
                     placeholder="Description"
@@ -110,14 +110,14 @@ const emit = defineEmits<{
 const { defineField, errors, handleSubmit, resetForm } = useForm({
   validationSchema: toTypedSchema(createCategorySchema),
   initialValues: {
-    categoryName: props.category ? props.category.categoryName : "",
+    name: props.category ? props.category.name : "",
     description: props.category ? props.category.description : "",
     parentId: props.category?.level === 2 ? props.category.parentId : "",
     isLevel2: false,
   },
 });
 const store = usecategoriesStore();
-const [categoryName] = defineField("categoryName");
+const [name] = defineField("name");
 const [description] = defineField("description");
 const [parentId] = defineField("parentId");
 const [isLevel2] = defineField("isLevel2");
@@ -130,13 +130,13 @@ const onSubmit = handleSubmit(async (values) => {
   try {
     if (values.isLevel2) {
       data.value = {
-        categoryName: values.categoryName,
+        name: values.name,
         description: values.description,
         parentId: values.parentId,
       };
     } else {
       data.value = {
-        categoryName: values.categoryName,
+        name: values.name,
         description: values.description,
       };
     }
@@ -147,7 +147,7 @@ const onSubmit = handleSubmit(async (values) => {
     toast.show(
       "Operation effectuée avec succes",
       "success",
-      "La categorie " + data.value.categoryName + " a ete créé avec succes",
+      "La categorie " + data.value.name + " a ete créé avec succes",
     );
   } catch (error) {
     toast.show(

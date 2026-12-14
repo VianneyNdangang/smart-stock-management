@@ -2,7 +2,11 @@ import { io } from "socket.io-client";
 import { user_token } from "./constant";
 import { useProfileStore } from "@/store/profilStore";
 
-const SERVER_URL = "http://localhost:5001";
+const SERVER_URL = import.meta.env.VITE_SOCKET_URL;
+
+if (!SERVER_URL) {
+  throw new Error("VITE_SOCKET_URL is not configured");
+}
 
 
 // 1. Initialisation de l'instance sans connexion automatique

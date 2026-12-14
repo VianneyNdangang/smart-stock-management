@@ -39,7 +39,7 @@
           </p>
 
           <p class="font-semibold text-(--text-primary)">
-            {{ sale?.seller?.userName || "-" }}
+            {{ sale?.seller?.username || "-" }}
           </p>
         </div>
 
@@ -48,7 +48,7 @@
             Date
           </p>
 
-          <FormateDate :date="sale?.createdAt" />
+          <FormateDate :date="sale?.created_at" />
         </div>
 
         <div class="rounded border border-(--border) p-3">
@@ -99,7 +99,7 @@
                 <td class="px-4 py-3">
                   <div>
                     <p class="font-medium text-(--text-primary)">
-                      {{ item.product?.productName || "-" }}
+                      {{ item.product?.name || "-" }}
                     </p>
 
                     <p class="text-xs text-(--text-secondary)">
@@ -204,21 +204,21 @@ interface SaleItem {
   unitPrice: number;
   productAttribute: any;
   product?: {
-    productName?: string;
+    name?: string;
     SKU?: string;
   };
 }
 
 interface SaleType {
   reference?: string;
-  createdAt?: string;
+  created_at?: string;
   status?: string;
   discount?: number;
   customer?: {
     name?: string;
   };
   seller?: {
-    userName?: string;
+    username?: string;
   };
   paymentMethod?: string;
   items?: SaleItem[];
