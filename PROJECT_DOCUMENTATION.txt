@@ -1,0 +1,1111 @@
+SMART STOCK MANAGEMENT - DOCUMENTATION TECHNIQUE COMPLETE
+============================================================
+
+1. IDENTIFICATION DU PROJET
+---------------------------
+Nom du paquet npm: exercice-vue
+Type: application web privee
+Version: 0.0.0
+Repository GitHub actuel: https://github.com/VianneyNdangang/smart-stock-management.git
+Framework: Vue.js 3
+Langage: TypeScript
+Build tool: Vite 8
+Gestionnaire de paquets: npm
+Style: Tailwind CSS 4
+Architecture: SPA (Single Page Application)
+Mode d'entree: src/main.ts
+Point HTML: index.html
+Sortie de production: dist/
+
+2. OBJECTIF
+-----------
+Smart Stock Management est une application frontend de gestion operationnelle du stock. Elle centralise la gestion des produits, des categories, des variantes, des utilisateurs, des ventes, des campagnes promotionnelles, des entrepots, des lots, des alertes, des tableaux de bord et des notifications temps reel.
+
+Les roles applicatifs observes dans le code sont:
+- admin
+- CategoryManager
+- FootWorker
+
+Le frontend verifie les roles pour afficher le menu et rediriger les routes protegees, mais les autorisations definitives doivent egalement etre appliquees par l'API backend.
+
+3. TECHNOLOGIES PRINCIPALES
+---------------------------
+Vue 3.5.39:
+- Composition API
+- composants monofichiers (.vue)
+- script setup
+- computed, ref, watch, lifecycle hooks
+- RouterView
+
+TypeScript 6.0.2:
+- verification vue-tsc
+- alias @/
+- types propres aux composants, stores et schemas
+- verification noUnusedLocals, noUnusedParameters et noFallthroughCasesInSwitch
+
+Vite 8.1.1:
+- serveur de developpement
+- compilation de production
+- alias source
+- plugin Vue
+- plugin Tailwind CSS
+- lazy loading des pages
+- generation de chunks par route et par librairie
+
+Tailwind CSS 4.3.2:
+- plugin @tailwindcss/vite
+- styles utilitaires
+- theme CSS personnalise dans src/style.css
+
+Vue Router 5.1.0:
+- createWebHistory
+- routes protegees
+- meta.requiresAuth
+- meta.roles
+- meta.hideNavigation
+- lazy loading dynamique
+- page 403
+- page NotFound
+- redirection de login
+
+Pinia 3.0.4:
+- stores par domaine
+- storeToRefs
+- execution composee avec refs et computed
+
+Axios 1.18.1:
+- client HTTP unique
+- baseURL configurable
+- timeout 10 secondes
+- jeton Bearer automatique
+- interception des reponses 401
+- redirection vers /login apres expiration
+
+VeeValidate 4.15.1:
+- formulaires
+- champs reactifs
+- tableaux dynamiques
+- erreurs par champ
+- validation lors de la soumission
+
+Zod 3.25.76:
+- schemas de validation
+- integration avec @vee-validate/zod
+
+vue-i18n 11.4.8:
+- langue par defaut: fr-FR
+- langue de secours: en-GB
+- fichiers en-GB.json et fr-FR.json
+- mode Composition API legacy=false
+
+Chart.js 4.5.1:
+- graphique en barres
+- graphique circulaire
+- courbes
+- composants enregistrés directement dans les vues graphiques
+
+vue-chartjs 5.3.3:
+- integration Vue disponible dans le projet
+
+Socket.IO Client 4.8.3:
+- transport polling puis websocket
+- connexion explicite avec autoConnect=false
+- authentification Bearer dans les en-tetes
+- notifications temps reel
+
+jsbarcode 3.12.3:
+- generation de codes-barres
+
+motion-v 2.3.0:
+- animations disponibles pour l'interface
+
+@tabler/icons-vue 3.44.0:
+- principaux pictogrammes SVG de l'interface
+
+@kalimahapps/vue-icons 1.9.6:
+- icones supplementaires
+
+json-server 1.0.0-beta.15:
+- serveur JSON local facultatif sur le port 3001
+
+@vue/tsconfig 0.9.1:
+- configuration TypeScript Vue DOM
+
+vue-tsc 3.3.5:
+- validation des fichiers Vue avec TypeScript
+
+4. DEPENDANCES DU package.json
+------------------------------
+Dependencies:
+- @kalimahapps/vue-icons
+- @tabler/icons-vue
+- @tailwindcss/vite
+- @vee-validate/zod
+- axios
+- chart.js
+- jsbarcode
+- motion-v
+- pinia
+- socket.io-client
+- tailwindcss
+- vee-validate
+- vue
+- vue-chartjs
+- vue-i18n
+- vue-router
+- zod
+
+DevDependencies:
+- @types/node
+- @vitejs/plugin-vue
+- @vue/tsconfig
+- json-server
+- typescript
+- vite
+- vue-tsc
+
+5. SCRIPTS npm
+--------------
+npm run dev
+- lance le serveur Vite de developpement
+
+npm run build
+- execute vue-tsc -b
+- compile l'application avec vite build
+- genere le dossier dist/
+
+npm run preview
+- sert localement le dossier dist/ avec Vite Preview
+
+npm run server
+- lance json-server --watch db.json --port 3001
+
+6. VARIABLES D'ENVIRONNEMENT
+----------------------------
+VITE_API_BASE_URL
+- URL de base de l'API REST
+- exemple local: http://127.0.0.1:8000/api/v1
+- utilisee dans src/store/api.ts
+- obligatoire au demarrage
+
+VITE_SOCKET_URL
+- URL du serveur Socket.IO
+- exemple local: http://localhost:5001
+- utilisee dans src/helpers/socket.ts
+- obligatoire pour l'initialisation Socket.IO
+
+Variables versionnees:
+- .env.example fournit les noms et exemples de valeurs
+
+Variables locales:
+- .env.local contient les valeurs locales locales
+- ce fichier doit rester hors du depot Git
+- .gitignore contient *.local
+
+7. POINTS D'ENTREE ET CONFIGURATION
+-----------------------------------
+index.html:
+- HTML hote
+- meta viewport
+- favicon/logo
+- chargement src/main.ts
+- description SEO de base
+
+src/main.ts:
+- creation de l'application Vue
+- import global src/style.css
+- installation de Pinia
+- installation du routeur
+- installation de vue-i18n
+- montage sur #app
+
+src/App.vue:
+- applique le theme au montage
+- affiche le layout principal
+- affiche le conteneur global de toasts
+
+vite.config.ts:
+- plugin Vue
+- plugin Tailwind
+- alias @ vers src/
+
+tsconfig.app.json:
+- configuration TypeScript application
+- analyse src/**/*.ts, src/**/*.tsx et src/**/*.vue
+- tsBuildInfo dans node_modules/.tmp/
+- paths @/* vers src/*
+- strictes noUnusedLocals et noUnusedParameters
+
+shims-vue.d.ts:
+- declarations TypeScript pour les composants Vue
+
+src/style.css:
+- styles globaux
+- variables CSS du theme
+- directives Tailwind
+
+8. ARCHITECTURE ROUTEUR
+-----------------------
+Fichier: src/router/midleWare.ts
+
+Le routeur utilise createWebHistory et les routes exportees depuis routes.ts.
+
+Garde avant navigation:
+- active l'etat LoadingView
+- lit le token dans localStorage
+- redirige une session connectee hors de /login vers /dashboard
+- interdit les routes requiresAuth sans token
+- charge /users/me si necessaire pour obtenir le role
+- compare le role charge aux meta.roles
+- redirige vers forbidden lorsque le role n'est pas autorise
+
+Garde apres navigation:
+- stoppe LoadingView
+
+Garde en cas d'erreur:
+- stoppe LoadingView
+
+Fichier: src/router/routes.ts
+Toutes les vues sont chargees dynamiquement avec import(). Les routes principales sont:
+
+/ ou /dashboard:
+- tableau de bord
+- roles admin, CategoryManager
+
+/users:
+- gestion des utilisateurs
+- roles admin, CategoryManager
+
+/alerts:
+- alertes de stock
+- roles admin, CategoryManager
+
+/sales:
+- liste des ventes
+- roles admin, CategoryManager
+
+/sale-detail/:id:
+- detail d'une vente
+- roles admin, CategoryManager
+
+/stock-entries:
+- entrees de stock
+- roles admin, CategoryManager, FootWorker
+
+/stock-detail/:id:
+- lots et detail de batch
+- roles admin, CategoryManager, FootWorker
+
+/warehouse:
+- liste des entrepots
+- roles admin, CategoryManager
+
+/warehouse-detail/:id:
+- detail d'un entrepot
+- roles admin, CategoryManager
+
+/operation-entries:
+- actuellement reliee a UsersView
+
+/operation-exits:
+- actuellement reliee a UsersView
+
+/categories:
+- categories
+- roles admin, CategoryManager
+
+/category-detail/:id:
+- detail de categorie
+- roles admin, CategoryManager
+
+/products:
+- produits
+- roles admin, CategoryManager, FootWorker
+
+/product-detail/:id:
+- detail produit, variantes, images et analyses
+- roles admin, CategoryManager, FootWorker
+
+/campaigns:
+- campagnes promotionnelles
+- roles admin, CategoryManager
+
+/campaign-detail/:id:
+- detail de campagne
+- roles admin, CategoryManager
+
+/transits:
+- actuellement reliee a CampaignsView
+- roles admin, CategoryManager
+
+/components:
+- page documentaire des composants
+- roles admin, CategoryManager, FootWorker
+
+/login:
+- connexion
+- navigation masquee
+
+/403:
+- acces interdit
+- navigation masquee
+
+/:pathMatch(.*)*:
+- page 404
+- navigation masquee
+
+Fichier: src/router/menu.ts:
+- MenuList calcule selon connectedUser.role
+- groupes principaux dashboard, utilisateurs, alertes, ventes, stock, categories, produits, campagnes et transits
+- role compare apres conversion en minuscules
+
+Fichier: src/router/protected.ts:
+- ancienne logique ou structure de garde conservee comme reference historique
+
+9. API ET COMMUNICATION
+-----------------------
+Fichier src/store/api.ts:
+- axios.create
+- baseURL importee de VITE_API_BASE_URL
+- timeout 10 secondes
+- Content-Type application/json
+- lecture du token avec localStorage
+- envoi Authorization: Bearer <token>
+- erreur 401: suppression du token et redirection /login
+
+Fichier src/helpers/socket.ts:
+- URL importee de VITE_SOCKET_URL
+- io avec autoConnect=false
+- transports polling puis websocket
+- connectSocket ajoute un Bearer header et connecte selon le role
+- roles autorisant l'envoi du header: admin, CategoryManager
+
+Fichier src/hooks/request.ts:
+- hook useFetchData
+- gestion data, loading, pagination, summary
+- page, limit, url, filters, keys
+- calcul des parametres de recherche
+- appel axios sur un endpoint
+- extraction responseData.items ou d'une cle configurable
+- met a jour totalPages, hasNext, hasPrev, total
+
+10. AUTHENTIFICATION
+--------------------
+Fichier src/handler/securityHandler.ts:
+- SaveToken
+- deleteToken
+- loginSchema Zod
+- email valide
+- mot de passe minimum huit caracteres
+
+Fichier src/store/profilStore.ts:
+- connectedUser
+- loading
+- fetchProfile sur /users/me/
+- loginUser sur /auth/
+- stockage access_token ou refresh_token
+- redirection apres connexion
+- logout avec suppression du token
+
+Fichier src/views/security/LoginView.vue:
+- formulaire de connexion
+- validation Zod
+- internationalisation
+- etat de chargement
+- animation de connexion
+
+Fichier src/views/security/LoginAnimation.vue:
+- animation visuelle de login
+
+Fichier src/views/security/ForbiddenView.vue:
+- affichage de l'interdiction d'acces
+
+Fichier src/views/security/NotFoundView.vue:
+- affichage de la route inexistante
+
+11. STORES PINIA
+----------------
+src/store/api.ts
+- client HTTP Axios partage
+
+src/store/alertsStore.ts
+- donnees et actions d'alertes
+
+src/store/batchesStore.ts
+- batches produits et pagination
+
+src/store/campaignsStore.ts
+- campagnes et filtres
+
+src/store/categoryStore.ts
+- categories et categories liees aux produits
+
+src/store/loadingStore.ts
+- etat global de chargement du routeur
+
+src/store/productsStore.ts
+- produits, filtres et operations produits
+
+src/store/profilStore.ts
+- utilisateur connecte, login, profil et logout
+
+src/store/rSideBareStore.ts
+- droite side bar
+
+src/store/salesSotre.ts
+- ventes et donnees commerciales
+
+src/store/stockStore.ts
+- entrees, sorties et donnees stock
+
+src/store/themeStore.ts
+- theme clair/sombre
+- application du theme au chargement
+
+src/store/toastStore.ts
+- notifications internes
+
+src/store/uiStore.ts
+- ouvertures, sidebars et etats UI globaux
+
+src/store/userStore.ts
+- utilisateurs et operations administratives
+
+src/store/warehouseStore.ts
+- entrepots, alertes, filtres et stocks
+
+12. HANDLERS ET VALIDATION
+--------------------------
+src/handler/securityHandler.ts:
+- authentification
+
+src/handler/campaignHandler.ts:
+- schemas des campagnes
+
+src/handler/categoriesHandler.ts:
+- schemas et formatage des categories
+
+src/handler/productsHandler.ts:
+- schemas et formatage des produits
+
+src/handler/profileHanler.ts:
+- schemas du profil
+
+src/handler/salesHandler.ts:
+- formatage ou schemas des ventes
+
+src/handler/usersHandler.ts:
+- schemas utilisateurs
+- validation du role
+
+src/components/dataTable/handler.ts:
+- aides du tableau de donnees
+
+src/components/dataTable/type.ts:
+- types du tableau de donnees
+
+13. VUES ET FONCTIONNALITES
+---------------------------
+src/views/dashboard/DashboardView.vue:
+- tableau de bord
+- donnees resumees
+- graphiques et indicateurs
+
+src/views/alerts/AlertsView.vue:
+- alertes de stock
+- socket peak-sale-candidates
+- cartes d'alerte
+
+src/views/categories/CategoriesView.vue:
+- liste des categories
+- filtres
+- creation
+- actions d'edition et suppression
+
+src/views/categories/CategoriesFilter.vue:
+- filtres des categories
+
+src/views/categories/CategoryDetail.vue:
+- produits ou informations associees a une categorie
+
+src/views/categories/CreateCategory.vue:
+- creation et modification de categorie
+
+src/views/products/ProductsView.vue:
+- liste paginee des produits
+- filtres
+- resume du stock
+- profils et actions
+
+src/views/products/ProductsFilter.vue:
+- filtres produits
+
+src/views/products/CreateProduct.vue:
+- creation et modification
+- nom, categorie, prix, description et variantes
+
+src/views/products/ProductDetail.vue:
+- informations detaillees
+- images
+- variantes
+- stock
+- graphiques
+- analyses et alertes
+
+src/views/users/UsersView.vue:
+- utilisateurs
+- roles
+- creation, modification et suppression
+
+src/views/users/CreateUser.vue:
+- formulaire utilisateur
+- role admin, CategoryManager ou FootWorker
+
+src/views/sales/SalesView.vue:
+- liste des ventes
+- informations produit ou client
+
+src/views/sales/SalesFilter.vue:
+- filtres des ventes
+
+src/views/sales/SaleDetailView.vue:
+- detail d'une vente
+
+src/views/promotions/CampaignsView.vue:
+- liste des campagnes
+
+src/views/promotions/CampaignsFilter.vue:
+- filtres des campagnes
+
+src/views/promotions/CreateCampaign.vue:
+- creation de campagne
+- campagnes type
+- produits et quantites
+
+src/views/promotions/CampaignDetailView.vue:
+- detail d'une campagne
+
+src/views/stock/StockEntriesView.vue:
+- mouvement d'entree de stock
+
+src/views/stock/BatchesDetail.vue:
+- lot, quantite, produit et entrepot
+
+src/views/stock/warehouse/WarehouseView.vue:
+- liste des entrepots
+
+src/views/stock/warehouse/WarehouseDetailView.vue:
+- detail d'un entrepot
+- lots et alertes
+
+src/views/stock/warehouse/AlertDetail.vue:
+- detail d'une alerte d'entrepot
+
+src/views/delateData/DeleteData.vue:
+- modale generique de suppression
+
+src/views/componentsDoc/ComponentsView.vue:
+- documentation visuelle des composants
+
+14. COMPOSANTS REUTILISABLES
+---------------------------
+alertMessages:
+- AlertCarousel.vue
+- AlertMessage.vue
+
+backbutton:
+- BackButton.vue
+
+badge:
+- Badge.vue
+
+barCode:
+- BarCode.vue
+
+breadCrumb:
+- BreadCrumb.vue
+
+button:
+- Button.vue
+
+card:
+- AlertCard.vue
+- Card.vue
+- CategoryCard.vue
+- WarehouseCard.vue
+
+charts:
+- BarChart.vue
+- DoughnutChart.vue
+- LineChart.vue
+
+checkbox:
+- Checkbox.vue
+
+combobox:
+- Combobox.vue
+
+dataSommary:
+- DataSommary.vue
+
+dataTable:
+- DataTable.vue
+- handler.ts
+- type.ts
+
+drawer:
+- Drawer.vue
+
+empty:
+- EmptyState.vue
+
+filterBar:
+- FilterBar.vue
+
+formateDate:
+- FormateDate.vue
+
+formatePrice:
+- FormatePrice.vue
+
+input:
+- Input.vue
+- InputGroup.vue
+
+menu:
+- MenuComponent.vue
+- MenuLabel.vue
+
+molecules:
+- LoadingView.vue
+- Modal.vue
+- PageHeader.vue
+
+multiSelect:
+- MultiSelect.vue
+
+navbar:
+- LanguageToggle.vue
+- NavbarView.vue
+
+pagination:
+- Pagination.vue
+- type.ts
+
+profile:
+- ProductProfile.vue
+- Profile.vue
+- updateProfile.vue
+- UpdatePwd.vue
+
+progressbar:
+- ProgressBar.vue
+
+scrollButton:
+- ScrollButton.vue
+
+search:
+- MobileSearchBare.vue
+- SearchBare.vue
+
+select:
+- Select.vue
+
+separator:
+- Separator.vue
+
+sideBar:
+- RightSideBare.vue
+- SidebarView.vue
+
+skeleton:
+- CategoryCardSkeleton.vue
+- DetailSaleSkeleton.vue
+- ProductsTableSkeleton.vue
+- UsersTableSkeleton.vue
+
+spiner:
+- Spiner.vue
+
+switch:
+- Switch.vue
+
+texterea:
+- Textarea.vue
+
+theme:
+- ThemeButton.vue
+
+toast:
+- Toast.vue
+- ToastContainer.vue
+
+tooltip:
+- Tooltip.vue
+
+15. HELPERS
+-----------
+src/helpers/constant.ts:
+- constantes, notamment la cle du token utilisateur
+
+src/helpers/formateData.ts:
+- formatage des donnees
+
+src/helpers/utils.ts:
+- utilitaires generaux et construction des filtres
+
+src/helpers/socket.ts:
+- initialisation et connexion Socket.IO
+
+16. INTERNATIONALISATION
+------------------------
+src/locales/fr-FR.json:
+- traduction francaise
+
+src/locales/en-GB.json:
+- traduction anglaise
+
+Etat: gestion i18n active, langue par defaut francaise.
+
+17. ASSETS PUBLICS
+------------------
+public/_redirects:
+- /* /index.html 200
+- utilise pour les routes SPA des plateformes compatibles
+
+public/robots.txt:
+- directives pour les robots
+
+public/Moving-Trolley-With-Man.svg:
+- illustration publique
+
+public/images/glotelho.webp:
+- image produit ou branding
+
+public/images/glotelho-e-commerce-logo-white-220x60.png:
+- logo blanc
+
+public/images/images.jpg:
+- image de login ou branding
+
+public/images/logo.jpg:
+- logo principal
+
+src/assets:
+- hero.png
+- vite.svg
+- vue.svg
+
+18. DONNEES LOCALES
+-------------------
+db.json:
+- donnees JSON locales
+- utilisees potentiellement par json-server
+
+19. CONFIGURATION GIT
+---------------------
+.origin:
+- https://github.com/VianneyNdangang/smart-stock-management.git
+
+upstream:
+- https://github.com/YoruCashmere/Stock-Management-System.git
+
+branche principale: main
+
+Fichiers Git ignores:
+- node_modules/
+- dist/
+- dist-ssr/
+- *.local
+- logs
+- fichiers IDE
+- fichiers temporaires de build
+
+20. DECOUPAGE DE COMPILATION
+----------------------------
+Les vues utilisent le lazy loading afin de creer des chunks separes.
+
+Bundle initial observe:
+- environ 160 kB minifies
+- environ 49,86 kB gzip
+
+Chart.js:
+- chunk separe LineChart autour de 195 kB minifies
+- environ 67,47 kB gzip
+
+Styles:
+- environ 42,73 kB minifies
+- environ 8,41 kB gzip
+
+21. INSTALLATION
+----------------
+Requirements:
+- Node.js 22 recommande
+- npm
+- API REST
+- serveur Socket.IO facultatif
+
+Commandes:
+1. npm install
+2. creer .env.local
+3. npm run dev
+
+Exemple .env.local:
+VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1
+VITE_SOCKET_URL=http://localhost:5001
+
+22. COMPILATION
+---------------
+npm run build
+
+La commande:
+- execute vue-tsc -b
+- compile avec Vite
+- produit dist/
+
+Validation observee:
+- TypeScript sans erreur
+- build Vite valide
+- avertissement non bloquant possible dans une annotation pure de @vueuse/core
+
+23. PREVISUALISATION
+--------------------
+npm run preview
+
+Serveur local par defaut:
+- http://localhost:4173
+- Vite peut selectionner un autre port si celui-ci est occupe
+
+Reponse SPA:
+- /login renvoie index.html avec HTTP 200
+
+24. DEPLOIEMENT
+---------------
+1. Configurer VITE_API_BASE_URL sur l'URL publique HTTPS de l'API.
+2. Configurer VITE_SOCKET_URL sur l'URL publique du serveur Socket.IO.
+3. Executer npm run build.
+4. Publier le contenu de dist/.
+5. Activer la reecriture SPA vers index.html.
+6. Autoriser les domaines API, Socket.IO, CORS et les headers Authorization.
+7. Configurer les certificats HTTPS.
+
+Hébergeurs:
+- Netlify: public/_redirects est disponible
+- Vercel: reconfigurer les rewrites pour index.html
+- Apache: configurer RewriteRule vers index.html
+- Nginx: try_files $uri $uri/ /index.html
+
+25. SECURITE
+------------
+- token JWT stocke dans localStorage
+- Authorization Bearer ajoute automatiquement
+- 401 supprime le token et redirige vers login
+- garde de route verifie token et role
+- routes frontend chargees dynamiquement
+- aucun secret backend ne doit etre stocke dans les variables VITE_
+- les variables VITE_ sont incluses dans le bundle navigateur
+- ne jamais stocker une cle privee ou un mot de passe dans VITE_
+- les autorisations reelles doivent rester imposees par l'API
+
+26. THEMES
+----------
+- themeStore applique le theme selectionne
+- ThemeButton permet le basculement
+- ThemeButton utilise les icones lune et soleil
+- les variables CSS sont centralisees dans src/style.css
+
+27. STOCKAGE LOCAL
+------------------
+Elemenets observes:
+- token utilisateur
+- preferences de theme eventuelles
+
+Cle du token:
+- definie dans src/helpers/constant.ts
+
+28. STRUCTURE COMPLETE DU REPERTOIRE SRC
+----------------------------------------
+src/App.vue
+src/main.ts
+src/shims-vue.d.ts
+src/style.css
+
+src/assets/hero.png
+src/assets/vite.svg
+src/assets/vue.svg
+
+src/components/alertMessages/AlertCarousel.vue
+src/components/alertMessages/AlertMessage.vue
+src/components/backbutton/BackButton.vue
+src/components/badge/Badge.vue
+src/components/barCode/BarCode.vue
+src/components/breadCrumb/BreadCrumb.vue
+src/components/button/Button.vue
+src/components/card/AlertCard.vue
+src/components/card/Card.vue
+src/components/card/CategoryCard.vue
+src/components/card/WarehouseCard.vue
+src/components/charts/BarChart.vue
+src/components/charts/DoughnutChart.vue
+src/components/charts/LineChart.vue
+src/components/checkbox/Checkbox.vue
+src/components/combobox/Combobox.vue
+src/components/dataSommary/DataSommary.vue
+src/components/dataTable/DataTable.vue
+src/components/dataTable/handler.ts
+src/components/dataTable/type.ts
+src/components/drawer/Drawer.vue
+src/components/empty/EmptyState.vue
+src/components/filterBar/FilterBar.vue
+src/components/formateDate/FormateDate.vue
+src/components/formatePrice/FormatePrice.vue
+src/components/input/Input.vue
+src/components/input/InputGroup.vue
+src/components/menu/MenuComponent.vue
+src/components/menu/MenuLabel.vue
+src/components/molecules/LoadingView.vue
+src/components/molecules/Modal.vue
+src/components/molecules/PageHeader.vue
+src/components/multiSelect/MultiSelect.vue
+src/components/navbar/LanguageToggle.vue
+src/components/navbar/NavbarView.vue
+src/components/pagination/Pagination.vue
+src/components/pagination/type.ts
+src/components/profile/ProductProfile.vue
+src/components/profile/Profile.vue
+src/components/profile/updateProfile.vue
+src/components/profile/UpdatePwd.vue
+src/components/progressbar/ProgressBar.vue
+src/components/scrollButton/ScrollButton.vue
+src/components/search/MobileSearchBare.vue
+src/components/search/SearchBare.vue
+src/components/select/Select.vue
+src/components/separator/Separator.vue
+src/components/sideBar/RightSideBare.vue
+src/components/sideBar/SidebarView.vue
+src/components/skeleton/CategoryCardSkeleton.vue
+src/components/skeleton/DetailSaleSkeleton.vue
+src/components/skeleton/ProductsTableSkeleton.vue
+src/components/skeleton/UsersTableSkeleton.vue
+src/components/spiner/Spiner.vue
+src/components/switch/Switch.vue
+src/components/texterea/Textarea.vue
+src/components/theme/ThemeButton.vue
+src/components/toast/Toast.vue
+src/components/toast/ToastContainer.vue
+src/components/tooltip/Tooltip.vue
+
+src/handler/campaignHandler.ts
+src/handler/categoriesHandler.ts
+src/handler/productsHandler.ts
+src/handler/profileHanler.ts
+src/handler/salesHandler.ts
+src/handler/securityHandler.ts
+src/handler/usersHandler.ts
+
+src/helpers/constant.ts
+src/helpers/formateData.ts
+src/helpers/socket.ts
+src/helpers/utils.ts
+
+src/hooks/request.ts
+
+src/layourts/AuthLayourt.vue
+src/layourts/MainLayourt.vue
+
+src/locales/en-GB.json
+src/locales/fr-FR.json
+
+src/router/menu.ts
+src/router/midleWare.ts
+src/router/protected.ts
+src/router/routes.ts
+
+src/store/alertsStore.ts
+src/store/api.ts
+src/store/batchesStore.ts
+src/store/campaignsStore.ts
+src/store/categoryStore.ts
+src/store/loadingStore.ts
+src/store/productsStore.ts
+src/store/profilStore.ts
+src/store/rSideBareStore.ts
+src/store/salesSotre.ts
+src/store/stockStore.ts
+src/store/themeStore.ts
+src/store/toastStore.ts
+src/store/uiStore.ts
+src/store/userStore.ts
+src/store/warehouseStore.ts
+
+src/views/alerts/AlertsView.vue
+src/views/categories/CategoriesFilter.vue
+src/views/categories/CategoriesView.vue
+src/views/categories/CategoryDetail.vue
+src/views/categories/CreateCategory.vue
+src/views/componentsDoc/ComponentsView.vue
+src/views/dashboard/DashboardView.vue
+src/views/delateData/DeleteData.vue
+src/views/products/CreateProduct.vue
+src/views/products/ProductDetail.vue
+src/views/products/ProductsFilter.vue
+src/views/products/ProductsView.vue
+src/views/promotions/CampaignDetailView.vue
+src/views/promotions/CampaignsFilter.vue
+src/views/promotions/CampaignsView.vue
+src/views/promotions/CreateCampaign.vue
+src/views/sales/SaleDetailView.vue
+src/views/sales/SalesFilter.vue
+src/views/sales/SalesView.vue
+src/views/security/ForbiddenView.vue
+src/views/security/LoginAnimation.vue
+src/views/security/LoginView.vue
+src/views/security/NotFoundView.vue
+src/views/stock/BatchesDetail.vue
+src/views/stock/StockEntriesView.vue
+src/views/stock/warehouse/AlertDetail.vue
+src/views/stock/warehouse/WarehouseDetailView.vue
+src/views/stock/warehouse/WarehouseView.vue
+src/views/users/CreateUser.vue
+src/views/users/UsersView.vue
+
+29. INVENTAIRE RACINE
+--------------------
+.env.example
+.env.local
+.gitignore
+README.md
+PROJECT_DOCUMENTATION.txt
+db.json
+index.html
+package.json
+package-lock.json
+public/
+src/
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+
+30. LIMITES ET POINTS DE SURVEILLANCE
+-------------------------------------
+- operation-entries et operation-exits utilisent actuellement UsersView
+- settings est commente dans les routes
+- transits utilise actuellement CampaignsView
+- les roles doivent etre valides cote API
+- les variables VITE_ sont publiques dans le navigateur
+- le JSON local db.json ne remplace pas une vraie API pour la production
+- une connexion Socket.IO indisponible ne doit pas empecher le reste de l'application
+- les chunks principaux doivent etre verifies apres chaque ajout massif de bibliotheques
+
+31. ETAT ATTENDU DE LA QUALITE
+------------------------------
+- npm run build doit reussir
+- aucune adresse HTTP locale ne doit etre codée dans le code source applicatif
+- les variables d'environnement doivent etre configurees dans l'environnement d'hebergement
+- public/_redirects doit rester disponible pour les routes SPA
+- les erreurs 401 doivent rediriger vers login
+- les pages protegees doivent verifier les roles
+- les vues doivent rester chargees paresseusement
+
+Fin de la documentation technique.

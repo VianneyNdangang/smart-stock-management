@@ -64,7 +64,7 @@ const authStore = useProfileStore();
       path: "",
       icon: IconStack2,
       name: "stock",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [
         {
           label: "menu.stock_entries",
