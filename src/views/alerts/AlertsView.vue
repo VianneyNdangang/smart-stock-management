@@ -94,8 +94,6 @@ onMounted(async () => {
   socket.on("peak-sale-candidates", (data) => {
   // alertes.value = data;
   alertes.value = data
-
-  console.log("peak-sale-candidates :", data);
 });
 });
 

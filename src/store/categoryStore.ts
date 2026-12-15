@@ -97,7 +97,6 @@ export const useCategoriyProductsStore = defineStore("categorieProducts", () => 
   };
 
   // const filterCategoryProducts = (values: any) => {
-  //   // console.log("valuesvaluesvaluesvalues", values);
   //   const data = {
   //     productId: values.productId,
   //     level: values.level === ''? undefined :Number(values.level),

@@ -1,9 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
 import routes from "./routes";
 import { user_token } from "@/helpers/constant";
-import { socket } from "@/helpers/socket";
 import { useLoadingStore } from "@/store/loadingStore";
-// import { useProfileStore } from "@/store/profilStore";
+import { useProfileStore } from "@/store/profilStore";
 // import socket from "@/helpers/socket";
 // import { useProfileStore } from "@/store/profilStore";
 
@@ -12,7 +11,7 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
 
    const loadingStore = useLoadingStore();
 
@@ -20,8 +19,6 @@ router.beforeEach((to) => {
   const token = localStorage.getItem(user_token);
 
   if (to.name === "login" && token) {
-    socket.connect();
-    socket.on("connection", () => {});
     return { name: "dashboard" };
   }
 
@@ -35,22 +32,21 @@ router.beforeEach((to) => {
   }
 
 
-  // if (to.meta.roles) {
-  //   const authStore = useProfileStore();
+  if (to.meta.roles) {
+    const authStore = useProfileStore();
 
-  //   const userRole = authStore.connectedUser?.role;
+    if (!authStore.connectedUser) {
+      await authStore.fetchProfile();
+    }
 
-  //   if (
-  //     !userRole ||
-  //     !to.meta.roles.includes(userRole)
-  //   ) {
-  //     return {
-  //       name: "forbidden",
-  //     };
-  //   }
-  // }
+    const userRole = String(authStore.connectedUser?.role ?? "").toLowerCase();
+    const allowedRoles = (to.meta.roles as string[]).map((role) => role.toLowerCase());
 
-  
+    if (!allowedRoles.includes(userRole)) {
+      return { name: "forbidden" };
+    }
+  }
+
   return true;
 });
 

@@ -251,9 +251,7 @@ const { t } = useI18n();
 onMounted(async () => {
   connectSocket();
   store.fetchProfile();
-  socket.on("connexion", () => {
-    console.log("Connecté au serveur Socket avec l'ID :", socket.id);
-  });
+  socket.on("connexion", () => {});
 });
 
 const handleNavigate = (url: string) => {

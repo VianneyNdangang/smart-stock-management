@@ -106,7 +106,6 @@ const [limit] = defineField("limit");
 const loading = ref(false);
 
 const onSubmit = handleSubmit(async (values) => {
-  console.log("valuesvaluesvalues", values);
   loading.value = true;
   try {
     store.filterCampaigns(values);

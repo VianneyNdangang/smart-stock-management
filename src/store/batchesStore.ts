@@ -22,7 +22,6 @@ export const useBatcheProductsStore = defineStore("batchesProducts", () => {
         url.value = `/batch/${id}`;
       }
       await fetchData();
-      console.log("datadatadata",data)
     };
 
 //   const createBatches = async (newBatche: any, id:string) => {

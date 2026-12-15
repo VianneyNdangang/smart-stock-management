@@ -150,7 +150,6 @@ const header: TTableheaders[] = [
           onClick: ()=>{
             selectedUser.value = record;
             isCreateUser.value = true;
-            console.log("selectedUserselectedUserselectedUser",selectedUser.value)
           }
          
         }),

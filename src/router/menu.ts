@@ -17,14 +17,14 @@ import { computed } from "vue";
 
 export const MenuList = computed(() => {
 const authStore = useProfileStore();
-  const role = authStore.connectedUser?.role;
+  const role = String(authStore.connectedUser?.role ?? "").toLowerCase();
   return [
     {
       label: "menu.components",
       path: "/components",
       icon: IconStack3Filled,
       name: "components",
-      allow: ["ADMIN","CategoryManager"].includes(role),
+      allow: ["admin", "categorymanager"].includes(role),
       children: [],
     },
     {
@@ -32,7 +32,7 @@ const authStore = useProfileStore();
       path: "/",
       icon: IconDashboard,
       name: "dashboard",
-      allow: ["ADMIN", "CategoryManager"].includes(role),
+      allow: ["admin", "categorymanager"].includes(role),
       children: [],
     },
     {
@@ -40,7 +40,7 @@ const authStore = useProfileStore();
       path: "/users",
       icon: IconUsers,
       name: "users",
-      allow: ["ADMIN", "CategoryManager"].includes(role),
+      allow: ["admin", "categorymanager"].includes(role),
       children: [],
     },
     {
@@ -48,7 +48,7 @@ const authStore = useProfileStore();
       path: "/alerts",
       icon: IconAlertCircle,
       name: "alerts",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [],
     },
     {
@@ -56,7 +56,7 @@ const authStore = useProfileStore();
       path: "/sales",
       icon: IconShoppingCart,
       name: "sales",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [],
     },
     {
@@ -71,14 +71,14 @@ const authStore = useProfileStore();
           path: "/stock-entries",
           icon: IconStackPush,
           name: "stock_entries",
-          allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+          allow: ["admin", "categorymanager", "footworker"].includes(role),
         },
         {
           label: "menu.warehouse",
           path: "/warehouse",
           icon: IconBuildingWarehouse,
           name: "warehouse",
-          allow: ["ADMIN", "CategoryManager"].includes(role),
+          allow: ["admin", "categorymanager"].includes(role),
         },
       ],
     },
@@ -110,7 +110,7 @@ const authStore = useProfileStore();
       path: "/categories",
       icon: IconFolders,
       name: "categories",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [],
     },
     {
@@ -118,7 +118,7 @@ const authStore = useProfileStore();
       path: "/products",
       icon: IconPackage,
       name: "products",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [],
     },
     {
@@ -126,7 +126,7 @@ const authStore = useProfileStore();
       path: "/campaigns",
       icon: IconSpeakerphone,
       name: "campaigns",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [],
     },
     {
@@ -134,7 +134,7 @@ const authStore = useProfileStore();
       path: "/transits",
       icon: IconTruckDelivery,
       name: "transits",
-      allow: ["ADMIN", "CategoryManager", "FootWorker"].includes(role),
+      allow: ["admin", "categorymanager", "footworker"].includes(role),
       children: [],
     },
     // {

@@ -33,13 +33,11 @@ apiClient.interceptors.response.use(
     if (error) {
       const originalRequest: any = error.config;
       // Token expired
-      if (error.response?.status == 401 && !originalRequest._retry) {
+      if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
         originalRequest._retry = true;
-        try {
-          localStorage.removeItem(user_token);
+        localStorage.removeItem(user_token);
+        if (window.location.pathname !== '/login') {
           window.location.assign('/login');
-        } catch (error) {
-          return Promise.reject(error)
         }
       }
     }
