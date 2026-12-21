@@ -11,7 +11,7 @@
       td: 'px-3 py-2.5 text-sm',
       tbody: 'divide-y divide-(--border)',
     }"
-    @select="(_e, row) => selectable && emit('select', row.index, row.original)"
+    @select="onRowSelect"
   >
     <template
       v-for="slotName in cellSlotNames"
@@ -58,6 +58,12 @@ const emit = defineEmits<{
 }>();
 
 const slots = useSlots();
+
+const onRowSelect = (_e: Event, row: { index: number; original: any }) => {
+  if (props.selectable) {
+    emit("select", row.index, row.original);
+  }
+};
 
 const safeData = computed(() => (Array.isArray(props.data) ? props.data : []));
 
