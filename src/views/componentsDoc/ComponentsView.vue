@@ -195,6 +195,39 @@
       </div>
     </Card>
     <Card>
+      <h1 class="text-xl font-semibold mb-3">CreatableSelect</h1>
+      <div class="flex flex-col gap-3 md:w-96">
+        <CreatableSelect
+          v-model="selectedCreatable"
+          :items="creatableOptions"
+          name="creatable-demo"
+          label="Attribut (sélection ou création)"
+          placeholder="Sélectionner ou créer..."
+          search-placeholder="Rechercher ou créer un élément..."
+          @create="handleCreateOption"
+        />
+        <p class="text-xs text-(--text-muted)">
+          Sélection : {{ selectedCreatable || "aucune" }}
+        </p>
+      </div>
+    </Card>
+    <Card>
+      <h1 class="text-xl font-semibold mb-3">SimpleTable</h1>
+      <SimpleTable
+        :data="demoSimpleRows"
+        :columns="demoSimpleColumns"
+        :selected-index="demoSimpleIndex"
+        @select="(idx) => (demoSimpleIndex = idx)"
+      >
+        <template #status-cell="{ row }">
+          <Badge
+            :type="row.original.active ? 'success' : 'danger'"
+            :message="row.original.active ? 'Actif' : 'Inactif'"
+          />
+        </template>
+      </SimpleTable>
+    </Card>
+    <Card>
       <div class="w-full">
         <h1 class="text-xl font-semibold mb-3">Switchs</h1>
         <div class="flex items-center md:flex-row flex-col gap-3">
@@ -331,6 +364,9 @@ import Card from "@/components/card/Card.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
 import Spiner from "@/components/spiner/Spiner.vue";
 import Combobox from "@/components/combobox/Combobox.vue";
+import CreatableSelect from "@/components/select/CreatableSelect.vue";
+import SimpleTable from "@/components/dataTable/SimpleTable.vue";
+import type { TableColumn } from "@nuxt/ui";
 import Pagination from "@/components/pagination/Pagination.vue";
 import CategoryCardSkeleton from "@/components/skeleton/CategoryCardSkeleton.vue";
 import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
@@ -393,4 +429,29 @@ const handlePageChange = async (p: number) => {
 };
 
 const selectedWarehouses =ref([])
+
+const creatableOptions = ref([
+  { label: "Couleur", value: "Couleur" },
+  { label: "Taille", value: "Taille" },
+  { label: "Capacité", value: "Capacité" },
+]);
+const selectedCreatable = ref<string | undefined>();
+const demoSimpleIndex = ref(0);
+const demoSimpleColumns: TableColumn<any>[] = [
+  { accessorKey: "name", header: "Nom" },
+  { accessorKey: "code", header: "Code" },
+  { id: "status", header: "Statut" },
+];
+const demoSimpleRows = ref([
+  { name: "Élément A", code: "EL-001", active: true },
+  { name: "Élément B", code: "EL-002", active: false },
+]);
+const handleCreateOption = (value: string) => {
+  const trimmed = value.trim();
+  if (!trimmed) return;
+  if (!creatableOptions.value.some((o) => o.value.toLowerCase() === trimmed.toLowerCase())) {
+    creatableOptions.value.push({ label: trimmed, value: trimmed });
+  }
+  selectedCreatable.value = trimmed;
+};
 </script>

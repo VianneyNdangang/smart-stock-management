@@ -18,6 +18,7 @@ Application web de gestion de stock construite avec Vue 3, TypeScript et Vite. E
 - Vue 3 avec Composition API et SFC `<script setup>`.
 - TypeScript 6.
 - Vite 8.
+- Nuxt UI 4, intégré directement à Vue + Vite (le projet ne migre pas vers Nuxt).
 - Vue Router 5.
 - Pinia 3.
 - Tailwind CSS 4.
@@ -64,6 +65,12 @@ npm run server
 - `build`: vérifie TypeScript puis génère `dist/`.
 - `preview`: sert localement la compilation de production.
 - `server`: démarre JSON Server sur le port 3001.
+
+## Interface Nuxt UI
+
+Nuxt UI est configuré avec le plugin Vite dans `vite.config.ts`, le plugin Vue dans `src/main.ts` et les styles globaux dans `src/style.css`. L’application est enveloppée dans `<UApp>` pour les overlays et les notifications.
+
+Les composants partagés utilisent notamment `UButton`, `UCard`, `UBadge`, `UInput`, `USelect`, `USelectMenu`, `UCheckbox`, `USwitch`, `UModal`, `USlideover`, `UPagination`, `UTable` et `UAlert`. Les interfaces existantes des wrappers sont conservées pour les pages métier.
 
 ## Structure principale
 

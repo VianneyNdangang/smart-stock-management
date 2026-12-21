@@ -14,7 +14,14 @@
         </p>
       </div>
 
-      <SearchBare :endpoint="searchEndPoint" :property="searchProperty" :routeName="routeName" />
+      <SearchBare
+        :endpoint="props.searchEndPoint"
+        :property="props.searchProperty"
+        :routeName="props.routeName"
+        @search="(q) => emit('search', q)"
+        @results="(data, q) => emit('results', data, q)"
+        @clear="emit('clear')"
+      />
       <div>
         <slot/>
       </div>
@@ -32,4 +39,10 @@ const props = defineProps<{
     searchProperty:string;
     routeName: string;
 }>()
+
+const emit = defineEmits<{
+  (e: "search", query: string): void;
+  (e: "results", data: any, query: string): void;
+  (e: "clear"): void;
+}>();
 </script>

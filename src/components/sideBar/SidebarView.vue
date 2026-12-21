@@ -1,33 +1,76 @@
 <template>
-  <div
-    class="fixed z-40 flex-col h-screen py-2 flex bg-(--surface) shadow-sm transition-all duration-300 ease-in-out"
-    :class="
-      uiStore.isSidebar ? `w-70` : `w-20 flex items-center justify-center`
-    "
+  <USidebar
+    v-model:open="isOpen"
+    collapsible="icon"
+    breakpoint="lg"
+    rail
+    :ui="{
+      container: 'h-full bg-(--surface) border-r border-(--border)',
+      header: 'p-0',
+      body: 'px-2 py-3',
+      footer: 'border-t border-(--border) px-3 py-3',
+    }"
   >
-    <section class="w-full pb-2">
-      <div class="flex gap-2 justify-start h-17 items-center">
-         <img src="/images/glotelho-e-commerce-logo-white-220x60.png" alt="logo" class="w-auto h-15 mb-1.5" />
-         <div v-if="uiStore.isSidebar" class="flex flex-col">
-          <p class=" font-rounded text-4xl font-bold leading-none">Glotelho</p>
-          <p class=" font-rounded text-xs text-(--secondary) font-black">ECOMMERCE</p>
-         </div>
+    <template #header>
+      <div class="w-full">
+        <div
+          class="flex h-16 w-full items-center gap-2.5 border-b border-(--sidebar-border) px-3"
+          :class="isOpen ? 'justify-start' : 'justify-center px-2'"
+        >
+          <img
+            src="/images/glotelho-e-commerce-logo-white-220x60.png"
+            alt="Glotelho Ecommerce"
+            class=" h-full w-auto shrink-0 object-contain"
+          />
+          <div v-if="isOpen" class="flex min-w-0 flex-col">
+            <p class="truncate text-[30px] font-bold leading-tight tracking-tight text-(--text-primary)">
+              Glotelho
+            </p>
+            <p class="text-[9px] font-bold uppercase tracking-widest text-(--secondary)">
+              STOCK MANAGEMENT
+            </p>
+          </div>
+        </div>
+
+        <p
+          v-if="isOpen"
+          class="px-4 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-(--text-muted)"
+        >
+          {{ t("navbar.menu") }}
+        </p>
       </div>
-     <div class="mb-4 h-px w-full bg-(--text-secondary)" />
-     
-        <h2  class="text-xl font-semibold px-2">Menu</h2>
-    </section>
-    <section
-      :class="!uiStore.isSidebar?`h-full w-full gap-3 p-2`:`h-full w-full scrollbar-thumb-transparent gap-3 p-2 overflow-scroll`"
-    >
-      <MenuLabel v-for="item in menu" :item="item" :key="item.name" />
-    </section>
-  </div>
+    </template>
+
+    <UNavigationMenu
+      orientation="vertical"
+      :items="items"
+      :collapsed="!isOpen"
+      :tooltip="!isOpen"
+      :popover="!isOpen"
+      color="secondary"
+      variant="pill"
+      highlight
+      highlight-color="secondary"
+      :ui="navigationUi"
+      class="w-full"
+    />
+  </USidebar>
 </template>
+
 <script setup lang="ts">
-import { MenuList } from "@/router/menu.ts";
-import { useUiStore } from "@/store/uiStore.ts";
-import MenuLabel from "../menu/MenuLabel.vue";
-const uiStore = useUiStore();
-const menu = MenuList;
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import type { NavigationMenuItem } from "@nuxt/ui";
+
+defineProps<{ items: NavigationMenuItem[] }>();
+
+const isOpen = defineModel<boolean>("open", { default: true });
+const { t } = useI18n();
+
+const navigationUi = computed(() => ({
+  root: "w-full",
+  list: "w-full gap-1",
+  link: isOpen.value ? "px-3 py-2 text-sm font-medium" : "justify-center px-2 py-2",
+  linkLeadingIcon: "size-5 shrink-0",
+}));
 </script>

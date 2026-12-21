@@ -13,9 +13,7 @@
       :new="newProduct"
       :loading="loading"
     />
-    <div
-      class="flex justify-center md:justify-end items-center flex-col md:flex-row gap-3"
-    >
+    <section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
       <DataSommary
         :title="t('products.summary.total')"
         :value="pagination?.total"
@@ -23,22 +21,43 @@
         :icon="IconAnalyze"
       />
       <DataSommary
+        :title="t('products.summary.active')"
+        :value="summary?.total_active ?? 0"
+        state="success"
+        :icon="IconCircleCheck"
+      />
+      <DataSommary
+        :title="t('products.summary.inactive')"
+        :value="summary?.total_inactive ?? 0"
+        state="danger"
+        :icon="IconCircleX"
+      />
+      <DataSommary
+        :title="t('products.summary.variants')"
+        :value="summary?.total_variants ?? 0"
+        state="primary"
+        :icon="IconPackages"
+      />
+
+      <DataSommary
         :title="t('products.summary.nonPerishable')"
-        :value="summary?.total_non_perishable_products"
+        :value="summary?.total_non_perishable_products ?? 0"
         state="success"
         :icon="IconPackageImport"
       />
       <DataSommary
         :title="t('products.summary.perishable')"
-        :value="summary?.total_perishable_products"
+        :value="summary?.total_perishable_products ?? 0"
         state="warning"
         :icon="IconFlask"
       />
-    </div>
+    </section>
     <FilterBar
       searchEndPoint="products"
       searchProperty="name"
       routeName="product_detail"
+      @results="productStore.setSearchResults"
+      @clear="() => productStore.fetchProducts(1)"
     >
       <ProductsFilter />
     </FilterBar>
@@ -78,7 +97,16 @@ import { ref, onMounted, h } from "vue";
 import { useI18n } from 'vue-i18n'
 import { useproductStore } from "@/store/productsStore";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import { IconAnalyze, IconEdit, IconEye, IconFlask, IconPackageImport } from "@tabler/icons-vue";
+import {
+  IconAnalyze,
+  IconCircleCheck,
+  IconCircleX,
+  IconEdit,
+  IconEye,
+  IconFlask,
+  IconPackageImport,
+  IconPackages,
+} from "@tabler/icons-vue";
 import DataTable from "@/components/dataTable/DataTable.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
@@ -119,7 +147,7 @@ const handlePageChange = async (page: number) => {
 };
 
 const header = computed<TTableheaders[]>(()=>{
-  if(products.value.length === 0){
+  if(!products.value?.length){
     return []
   }
 return [
@@ -186,7 +214,7 @@ return [
     textAlign: "left",
     accessor: "creator",
     name: () => t('products.columns.creator'),
-    render: (record: any) => h("p",{class: 'text-(--text-secondary)'},record.created_by.username? record.created_by.username: "-") ,
+    render: (record: any) => h("p",{class: 'text-(--text-secondary)'},record?.created_by?.username ? record.created_by.username : "-") ,
     width: "auto",
   },
   {

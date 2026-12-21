@@ -12,6 +12,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <MainLayourt />
-  <ToastContainer/>
+  <UApp>
+    <MainLayourt />
+    <ToastContainer />
+  </UApp>
 </template>

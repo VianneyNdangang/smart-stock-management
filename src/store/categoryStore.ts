@@ -7,7 +7,7 @@ export const usecategoriesStore = defineStore("categories", () => {
   const filters = ref<any>();
   const page = ref(1);
   const limit = ref(20);
-  const { data, fetchData, pagination, loading } = useFetchData({
+  const { data, fetchData, setData, pagination, loading, summary } = useFetchData({
     limit,
     page,
     url: "categories",
@@ -23,10 +23,10 @@ export const usecategoriesStore = defineStore("categories", () => {
     await fetchData();
   };
 
-  const filterCategories = (values: any) => {
+  const filterCategories = async (values: any) => {
     const data = {
-      productId: values.productId,
-      level: values.level === ''? undefined :Number(values.level),
+      productId: values.productId || undefined,
+      level: values.level === '' || values.level == null ? undefined : Number(values.level),
       is_active:
         values.is_active === "actif"
           ? true
@@ -35,8 +35,11 @@ export const usecategoriesStore = defineStore("categories", () => {
             : undefined,
     };
     filters.value = data;
-    limit.value = values.limit;
-    fetchCategories();
+    if (values.limit) {
+      limit.value = values.limit;
+    }
+    page.value = 1;
+    await fetchCategories();
   };
 
   const filterSubCategories = (values: any) => {
@@ -62,8 +65,10 @@ export const usecategoriesStore = defineStore("categories", () => {
 
   return {
     fetchCategories,
+    setSearchResults: setData,
     categories,
     loading,
+    summary,
     createCategory,
     deleteCategory,
     pagination,

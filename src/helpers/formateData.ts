@@ -4,6 +4,21 @@ export interface AlertMessageType {
   message: string;
 }
 
+export const formatRole = (role: string, t: (key: string) => string) => {
+  switch (role) {
+    case "ADMIN":
+      return t("user.role.admin");
+    case "CATEGORY MANAGER":
+      return t("user.role.categoryManager");
+    case "FOOT WORKER":
+      return t("user.role.footWorker");
+    case "MAINTAINER":
+      return t("user.role.maintainer");
+    default:
+      return role;
+  }
+};
+
 export const formatStatus = (
   status: "pending"|"completed"|"cancelled"|"active",
   t: (key: string) => string

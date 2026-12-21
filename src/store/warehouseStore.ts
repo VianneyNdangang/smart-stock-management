@@ -17,11 +17,26 @@ export const useWarehousesStore = defineStore("warehouses", () => {
     }finally{loading.value = false}
   }
 
+  const setSearchResults = (rawResponse: any) => {
+    warehouses.value = Array.isArray(rawResponse)
+      ? rawResponse
+      : (rawResponse?.items ?? []);
+  };
+
+  const createWarehouse = async (data: any, id?: string) => {
+    return await apiClient({
+      method: id ? "PATCH" : "POST",
+      url: id ? `/warehouses/${id}/` : `/warehouses/`,
+      data,
+    });
+  };
+
   return {
     fetchWarehouses,
+    setSearchResults,
     warehouses,
     loading,
-    // createWarehouse,
+    createWarehouse,
   };
 });
 
@@ -30,7 +45,7 @@ export const useWarehouseStockStore = defineStore("warehousesStock", () => {
   const page = ref(1);
   const limit = ref(20);
   const url = ref()
-  const { data, fetchData,pagination, loading } = useFetchData({
+  const { data, fetchData, setData, pagination, loading } = useFetchData({
     limit,
     page,
     url,
@@ -50,6 +65,7 @@ export const useWarehouseStockStore = defineStore("warehousesStock", () => {
   };
   return {
     fetchWarehouseStock,
+    setSearchResults: setData,
     stocks,
     loading,
     pagination,

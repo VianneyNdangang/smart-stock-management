@@ -8,7 +8,7 @@ export const useproductStore = defineStore("products", () => {
   const limit = ref(20);
   const page = ref(1);
 
-  const { data, fetchData, pagination, loading, summary } = useFetchData({
+  const { data, fetchData, setData, pagination, loading, summary } = useFetchData({
     limit,
     page,
     url: "products",
@@ -78,6 +78,7 @@ export const useproductStore = defineStore("products", () => {
   return {
     fetchProducts,
     filterProducts,
+    setSearchResults: setData,
     products,
     loading,
     createProducts,

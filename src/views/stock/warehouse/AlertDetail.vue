@@ -1,12 +1,15 @@
 <template>
-  <div v-if="isOpen" @click="()=>{emit('close')}">
-    <Modal>
-      <Card w="xl">
-        <!-- <button onclick="()=>{emit('close')}">X</button> -->
-        <div
-          class="relative w-full rounded-(--radius) p-3"
-          :class="borderClass"
-        >
+  <Modal
+    :model-value="props.isOpen"
+    :title="props.alert?.title"
+    hide-footer
+    @close="emit('close')"
+  >
+    <div
+      v-if="props.alert"
+      class="relative w-full rounded-(--radius) p-3"
+      :class="borderClass"
+    >
           <!-- Indicateur de priorité -->
           <div
             class="absolute left-0 top-4 h-10 w-1 rounded-r-full"
@@ -26,7 +29,7 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h3 class="font-semibold text-(--text-primary)">
-                    {{ alert.title }}
+                    {{ props.alert.title }}
                   </h3>
 
                   <span
@@ -38,7 +41,7 @@
                 </div>
 
                 <p class="mt-1 text-sm text-(--text-secondary)">
-                  {{ alert.message }}
+                  {{ props.alert.message }}
                 </p>
               </div>
             </div>
@@ -48,7 +51,7 @@
               <p class="text-xs text-(--text-secondary)">Priorité</p>
 
               <p class="text-lg font-bold" :class="textClass">
-                {{ alert.priorityScore }}
+                {{ props.alert.priorityScore }}
               </p>
             </div>
           </div>
@@ -62,9 +65,9 @@
 
               <p
                 class="mt-1 truncate text-sm font-medium text-(--text-primary)"
-                :title="alert.SKU"
+                :title="props.alert.SKU"
               >
-                {{ alert.SKU }}
+                {{ props.alert.SKU }}
               </p>
             </div>
 
@@ -72,7 +75,7 @@
               <p class="text-xs text-(--text-secondary)">Stock actuel</p>
 
               <p class="mt-1 text-sm font-medium text-(--text-primary)">
-                {{ alert.currentStock }} unités
+                {{ props.alert.currentStock }} unités
               </p>
             </div>
 
@@ -80,7 +83,7 @@
               <p class="text-xs text-(--text-secondary)">Réapprovisionnement</p>
 
               <p class="mt-1 text-sm font-medium text-(--text-primary)">
-                {{ alert.suggestedRestockUnit }} unités
+                {{ props.alert.suggestedRestockUnit }} unités
               </p>
             </div>
 
@@ -89,16 +92,16 @@
 
               <p
                 class="mt-1 truncate text-sm font-medium text-(--text-primary)"
-                :title="alert.name"
+                :title="props.alert.name"
               >
-                {{ alert.name }}
+                {{ props.alert.name }}
               </p>
             </div>
           </div>
 
           <!-- Raisons -->
           <div
-            v-if="alert.priorityReasons?.length"
+            v-if="props.alert.priorityReasons?.length"
             class="mt-4 flex flex-wrap gap-2"
           >
             <span
@@ -110,9 +113,7 @@
             </span>
           </div>
         </div>
-      </Card>
     </Modal>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -123,7 +124,6 @@ import {
   IconInfoCircle,
   IconCircleCheck,
 } from "@tabler/icons-vue";
-import Card from "@/components/card/Card.vue";
 import Modal from "@/components/molecules/Modal.vue";
 import { getAlertType } from "@/helpers/formateData";
 
@@ -142,21 +142,21 @@ interface Alert {
 }
 
 const props = defineProps<{
-  alert: Alert;
+  alert?: Alert | null;
   isOpen: boolean;
 }>();
 const emit = defineEmits<{
   (e: "close"): void;
 }>();
 
-const type = getAlertType(props?.alert?.priorityScore);
+const type = computed(() => getAlertType(props.alert?.priorityScore ?? 0));
 
 const uniqueReasons = computed(() => {
-  return [...new Set(props.alert.priorityReasons)];
+  return [...new Set(props.alert?.priorityReasons ?? [])];
 });
 
 const priorityLabel = computed(() => {
-  const score = props.alert.priorityScore;
+  const score = props.alert?.priorityScore ?? 0;
 
   if (score >= 90) return "Critique";
   if (score >= 70) return "Élevée";
@@ -166,7 +166,7 @@ const priorityLabel = computed(() => {
 });
 
 const icon = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return IconAlertCircle;
 
@@ -182,7 +182,7 @@ const icon = computed(() => {
 });
 
 const indicatorClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "bg-(--danger)";
 
@@ -198,7 +198,7 @@ const indicatorClass = computed(() => {
 });
 
 const iconContainerClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "bg-(--danger)/10 text-(--danger)";
 
@@ -214,7 +214,7 @@ const iconContainerClass = computed(() => {
 });
 
 const badgeClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "bg-(--danger)/10 text-(--danger)";
 
@@ -230,7 +230,7 @@ const badgeClass = computed(() => {
 });
 
 const textClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "text-(--danger)";
 
@@ -246,7 +246,7 @@ const textClass = computed(() => {
 });
 
 const borderClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "border-(--danger)/20";
 

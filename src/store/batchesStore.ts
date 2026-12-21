@@ -6,7 +6,7 @@ export const useBatcheProductsStore = defineStore("batchesProducts", () => {
 
    const page = ref(1);
    const url = ref()
-    const { data, fetchData, pagination, loading } = useFetchData({
+    const { data, fetchData, setData, pagination, loading } = useFetchData({
       limit: 50,
       page,
       url,
@@ -40,6 +40,7 @@ export const useBatcheProductsStore = defineStore("batchesProducts", () => {
 
   return {
     fetchBatcheProducts,
+    setSearchResults: setData,
     products,
     loading,
     // createBatches,

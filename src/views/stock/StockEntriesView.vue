@@ -8,19 +8,20 @@
           await store.fetchstock();
         }
       "
+      :new="newBatch"
       :loading="store.loading"
     />
     <div>
-      <DataSommary title="Batches" :value="pagination.total" state="success" />
-      <!-- <DataSommary title="Total Administrators" :value="users.filter((u: any)=>u.role === 'admin').length" state="success" />
-      <DataSommary title="Total Category Managers" :value="users.filter((u: any)=>u.role === 'CategoryManager').length" state="success" />
-      <DataSommary title="Total Foot Workers" :value="users.filter((u: any)=>u.role === 'FootWorker').length" state="success" /> -->
+      <DataSommary title="Batches" :value="pagination?.total" state="success" />
+     
     </div>
 
     <FilterBar
-      searchEndPoint="batch"
-      searchProperty="name"
+      searchEndPoint="inventory/batches/"
+      searchProperty="batch_number"
       routeName="stock_detail"
+      @results="store.setSearchResults"
+      @clear="() => store.fetchstock(1)"
     />
     <div>
       <!-- <LoadingView v-if="" /> -->
@@ -40,15 +41,19 @@
       <!-- </div> -->
     </div>
   </div>
+  <CreateBatch
+    :isOpen="isCreateBatch"
+    @close="isCreateBatch = false"
+  />
 </template>
 <script setup lang="ts">
-import { onMounted, h } from "vue";
+import { onMounted, h, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import PageHeader from "@/components/molecules/PageHeader.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import { storeToRefs } from "pinia";
 import { useStockStore } from "@/store/stockStore";
-import { IconEye } from "@tabler/icons-vue";
+import { IconEye, IconPackageImport } from "@tabler/icons-vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
 import { useRouter } from "vue-router";
 import DataTable from "@/components/dataTable/DataTable.vue";
@@ -56,12 +61,17 @@ import type { TTableheaders } from "@/components/dataTable/type.ts";
 import Badge from "@/components/badge/Badge.vue";
 import FormatePrice from "@/components/formatePrice/FormatePrice.vue";
 import FilterBar from "@/components/filterBar/FilterBar.vue";
+import CreateBatch from "./CreateBatch.vue";
 
 const { t } = useI18n();
 const router = useRouter();
 
-// const selectedBatche = ref();
-// const isCreateBatche = ref(false);
+const isCreateBatch = ref(false);
+const newBatch = {
+  label: "Nouveau lot",
+  action: () => (isCreateBatch.value = true),
+  icon: IconPackageImport,
+};
 const store = useStockStore();
 const { batches } = storeToRefs(store);
 const { pagination } = storeToRefs(store);
@@ -97,7 +107,7 @@ const header: TTableheaders[] = [
         {
           class: "text-(--text-primary) font-semibold whitespace-nowrap",
         },
-        record?.name ? record?.name : "-",
+        record?.batch_number || record?.name || "-",
       ),
     width: "30%",
   },

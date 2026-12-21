@@ -1,40 +1,19 @@
 <template>
-  <nav class="flex items-center text-sm">
-    <template
-      v-for="(item, index) in items"
-      :key="index"
-    >
-      <RouterLink
-        v-if="item.path"
-        :to="item.path"
-        class="text-(--text-muted) hover:text-(--secondary) transition-colors"
-      >
-        {{ item.label }}
-      </RouterLink>
-
-      <span
-        v-else
-        class="font-medium text-(--text-primary)"
-      >
-        {{ item.label }}
-      </span>
-
-      <IconChevronRight
-        v-if="index < items.length - 1"
-        class="mx-2 size-4 text-(--text-muted)"
-      />
-    </template>
-  </nav>
+  <UBreadcrumb :items="breadcrumbItems" />
 </template>
 
 <script setup lang="ts">
-import { RouterLink } from "vue-router";
-import { IconChevronRight } from "@tabler/icons-vue";
-import type { menuType } from "../menu/MenuLabel.vue";
+import { computed } from "vue";
+import type { BreadcrumbItem } from "@nuxt/ui";
 
-// const route = useRoute();
-
-defineProps<{
-  items: menuType[];
+const props = defineProps<{
+  items: any[];
 }>();
+
+const breadcrumbItems = computed<BreadcrumbItem[]>(() =>
+  props.items.map((item) => ({
+    label: item.label,
+    to: item.path || undefined,
+  })),
+);
 </script>

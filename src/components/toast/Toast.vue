@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useToastStore } from "@/store/toastStore";
-import { IconXFilled } from "@tabler/icons-vue";
 import { computed } from "vue";
 
 const store = useToastStore();
@@ -14,32 +13,23 @@ const props = defineProps<{
 const close = () => {
   store.remove(props.id);
 };
-const variants = computed(() => ({
-  success: "border-(--success)",
-  danger: "border-(--danger)",
-  warning: "border-(--warning)",
-  info: "border-(--primary)",
+const alertConfig = computed(() => ({
+  success: { color: "success" as const, icon: "i-tabler-circle-check" },
+  danger: { color: "error" as const, icon: "i-tabler-circle-x" },
+  warning: { color: "warning" as const, icon: "i-tabler-alert-triangle" },
+  info: { color: "info" as const, icon: "i-tabler-info-circle" },
 })[props.type]);
 </script>
 
 <template>
-  <div
-    class="w-96 rounded bg-(--surface) border-l-4 shadow-lg p-2 transition-all"
-    :class="variants"
-  >
- <div class="flex justify-between">
-  <p class="font-semibold">
-      {{ title }}
-    </p>
-   <IconXFilled class="top-1 right-1 cursor-pointer" @click="close" />
- </div>
-    
-
-    <p
-      v-if="description"
-      class="text-sm text-(--text-muted)"
-    >
-      {{ description }}
-    </p>
-  </div>
+  <UAlert
+    :title="title"
+    :description="description"
+    :color="alertConfig.color"
+    :icon="alertConfig.icon"
+    variant="subtle"
+    close
+    class="w-full max-w-96 shadow-lg"
+    @update:open="(open: boolean) => !open && close()"
+  />
 </template>

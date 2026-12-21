@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="flex flex-col gap-3">
     <PageHeader
       :title="t('menu.users')"
@@ -17,8 +17,19 @@
       <DataSommary :title="t('users.summary.inactive')" :value="summary.total_inactive" state="danger" :icon="IconSettings" />
     </div>
     </div>
+    <div class="flex justify-end">
+      <Button
+        type="button"
+        name="permission-groups"
+        variant="secondary"
+        color="neutral"
+        icon="i-tabler-users-group"
+        label="Groupes de droits"
+        @click="isGroupsOpen = true"
+      />
+    </div>
     <div>
-      <div class="flex">
+      <div class="flex w-full min-w-0">
         <!-- <Card v-if="userStore.loading">
           
         </Card> -->
@@ -42,10 +53,19 @@
     :isOpen="isCreateUser"
     @close="()=>{isCreateUser = false; selectedUser = null}"
   />
+  <UserAccessModal
+    :user="selectedUser"
+    :isOpen="isUserAccess"
+    @close="()=>{isUserAccess = false; selectedUser = null}"
+  />
+  <PermissionGroupsModal
+    :isOpen="isGroupsOpen"
+    @close="isGroupsOpen = false"
+  />
   <DeleteData
-  :action="()=>handleDelete"
+    :action="handleDelete"
     :id="selectedUser?.id"
-    :name="selectedUser?.userNme"
+    :name="selectedUser?.username"
     message="Cette action supprimera définitivement cet utilisateur ainsi que les données qui lui sont associées. Cette opération est irréversible. Voulez-vous continuer ?"
     title="Supprimer l'utilisateur"
     :isOpen="isDeleteData"
@@ -56,10 +76,13 @@
 import { ref, onMounted, h } from "vue";
 import { useUserStore } from "@/store/userStore";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import { IconEdit, IconSettings, IconTrash, IconUserCog, IconUserPlus, IconUsers, IconWalk } from "@tabler/icons-vue";
+import { IconEdit, IconSettings, IconShieldLock, IconTrash, IconUserCog, IconUserPlus, IconUsers, IconWalk } from "@tabler/icons-vue";
 import DataTable from "@/components/dataTable/DataTable.vue";
 import CreateUser from "./CreateUser.vue";
+import UserAccessModal from "./UserAccessModal.vue";
+import PermissionGroupsModal from "./PermissionGroupsModal.vue";
 import Badge from "@/components/badge/Badge.vue";
+import Button from "@/components/button/Button.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import { storeToRefs } from "pinia";
 import DeleteData from "../delateData/DeleteData.vue";
@@ -67,8 +90,11 @@ import Profile from "@/components/profile/Profile.vue";
 import type { TTableheaders } from "@/components/dataTable/type.ts";
 import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
 
+import { formatRole } from "@/helpers/formateData.ts";
 const isCreateUser = ref(false);
 const isDeleteData = ref(false);
+const isUserAccess = ref(false);
+const isGroupsOpen = ref(false);
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
@@ -82,20 +108,17 @@ const header: TTableheaders[] = [
   {
     textAlign: "left",
     accessor: "username",
-    name: () => t('users.columns.username'),
+    name: "",
     render: (record: any) => 
-      h("div", { class: "flex justify-start gap-2 items-center" }, [
+     
         h(Profile, {
           src: record.profileUrl,
           name: record?.username,
-          h: "10"
-          ,
+          email: record?.email,
+          showName: true,
+          size: "md",
         }),
-        h("p", {
-          class: "text-(--text-primary) text-md font-bold",
-        },
-      (record?.username ? record?.username : "-")),
-      ]),
+       
     width: "20%",
   },
   {
@@ -124,10 +147,9 @@ const header: TTableheaders[] = [
     accessor: "role",
     name: () => t('users.columns.role'),
     render: (record: any) =>
-      // record?.role
          h(Badge, {
             type: "primary",
-            message: record.role || "-"
+            message: formatRole(record.role, t) || "-"
           }),
     width: "auto",
   },
@@ -139,11 +161,48 @@ const header: TTableheaders[] = [
     width: "auto",
   },
   {
+    textAlign: "left",
+    accessor: "is_active",
+    name: () => "Statut",
+    render: (record: any) =>
+      h(Badge, {
+        type: record?.is_active !== false ? "success" : "danger",
+        message: record?.is_active !== false ? "Actif" : "Inactif",
+      }),
+    width: "auto",
+  },
+  {
+    textAlign: "left",
+    accessor: "access",
+    name: () => "Droits",
+    render: (record: any) =>
+      h("div", { class: "flex items-center gap-1.5 whitespace-nowrap" }, [
+        h(Badge, {
+          type: "primary",
+          message: `${record?.groups?.length ?? 0} grp`,
+        }),
+        h(Badge, {
+          type: "warning",
+          message: `${record?.permissions?.length ?? 0} perm`,
+        }),
+      ]),
+    width: "auto",
+  },
+  {
     textAlign: "right",
     accessor: "actions",
     name: () => t('users.columns.actions'),
     render: (record: any) =>
       h("div", { class: "flex justify-end gap-2" }, [
+        h(IconShieldLock, {
+          size: 18,
+          title: "Droits et accès",
+          class: "cursor-pointer text-(--secondary) hover:opacity-80",
+          onClick: () => {
+            selectedUser.value = record;
+            isUserAccess.value = true;
+          },
+        }),
         h(IconEdit, {
           size: 18,
           class: "cursor-pointer text-(--text-primary) hover:text-blue-700",
@@ -173,7 +232,9 @@ const handlePageChange = async (page: number) => {
   await userStore.fetchUsers(page);
 };
 const handleDelete = async () => {
+  if (!selectedUser.value?.id) return;
   await userStore.deleteUser(selectedUser.value.id);
+  await userStore.fetchUsers();
 };
 onMounted(async () => {
   await userStore.fetchUsers();

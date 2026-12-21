@@ -1,32 +1,65 @@
 <template>
-  <img
-    :src="props.src"
-    alt="Profil"
-    :class="`rounded-full w-auto h-${props.h}`"
-    v-if="props.src"
-  />
-  <div
-    v-else
-    :class="`flex h-${h} w-${h} shrink-0 items-center justify-center rounded-full bg-(--primary)/10 text-sm font-semibold text-(--primary)`"
+  <UUser
+    :name="showName ? name : undefined"
+    :description="showName ? email : undefined"
+    :size="size"
   >
-    {{ getInitials(name) }}
-  </div>
+  <template #avatar>
+    <UAvatar
+      v-bind="avatar"
+      :size="size"
+      :alt="name"
+    />
+    </template>
+    <template #name v-if="showName">
+      <p class="text-(--text-primary) text-md font-bold">
+        {{ name || "-" }}
+      </p>
+    </template>
+  </UUser>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  src?: any;
-  h: string;
-  name?: string;
-}>();
+import { computed } from "vue";
+import type { AvatarProps, UserProps } from "@nuxt/ui";
+
+const props = withDefaults(
+  defineProps<{
+    src?: string | null;
+    name?: string;
+    email?: string;
+    size?: UserProps["size"];
+    showName?: boolean;
+  }>(),
+  {
+    src: null,
+    name: undefined,
+    email: undefined,
+    size: "xl",
+    showName: false,
+  },
+);
 
 const getInitials = (name?: string) => {
   if (!name) return "?";
 
   return name
-    .split(".")
+    .split(/[.\s]+/)
+    .filter(Boolean)
+    .slice(0, 2)
     .map((part) => part.charAt(0))
     .join("")
     .toUpperCase();
 };
+
+const avatar = computed<AvatarProps>(() => ({
+  src: props.src || undefined,
+  alt: props.name ?? "Profil",
+  loading: "lazy",
+  text: getInitials(props.name),
+  // ui: {
+  //   root: "shrink-0 bg-primary/10",
+  //   fallback: "font-semibold text-primary",
+  // },
+}));
 </script>

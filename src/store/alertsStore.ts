@@ -9,7 +9,7 @@ export const useAlertsStore = defineStore("alerts", () => {
 //   const id = ref('')
   // const url = ref()
   const filters = ref<any>(undefined)
-  const { data, fetchData, pagination, loading } = useFetchData({
+  const { data, fetchData, setData, pagination, loading } = useFetchData({
     limit,
     page,
     url: `stock-alert/warehouse`,
@@ -62,6 +62,7 @@ export const useAlertsStore = defineStore("alerts", () => {
   // };
   return {
     fetchAlerts,
+    setSearchResults: setData,
     // filterAlerts,
     alerts,
     loading,

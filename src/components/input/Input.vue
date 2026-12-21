@@ -1,146 +1,84 @@
 <template>
-  <div class="w-full space-y-1">
-    <label
-      v-if="label"
-      :for="name"
-      class="text-sm font-medium text-(--text-primary)"
+  <UFormField :label="props.label" :name="props.name" :error="props.error" class="w-full">
+    <UInput
+      v-if="props.type !== 'image'"
+      v-model="inputModel"
+      :id="props.name"
+      :name="props.name"
+      :type="props.type === 'password' && showPassword ? 'text' : props.type"
+      :placeholder="props.placeholder"
+      :accept="props.accept"
+      :color="props.error ? 'error' : 'primary'"
+      :highlight="!!props.error"
+      class="w-full"
+      :ui="{ trailing: 'pe-1' }"
     >
-      {{ label }}
-    </label>
+      <template v-if="props.icon" #leading>
+        <component :is="props.icon" class="size-4 text-muted" />
+      </template>
+      <template v-if="props.type === 'password'" #trailing>
+        <UButton
+          type="button"
+          color="neutral"
+          variant="ghost"
+          size="xs"
+          :icon="showPassword ? 'i-tabler-eye-off' : 'i-tabler-eye'"
+          :aria-label="showPassword ? 'Hide password' : 'Show password'"
+          @click="showPassword = !showPassword"
+        />
+      </template>
+    </UInput>
 
-    <div
-      v-if="type !== 'password' && type !== 'image' && type != 'date'"
-      class="flex w-full rounded border  focus:border-(--border) justify-center h-9.5 items-center"
-      :class="props.error ? 'border-(--danger)' : 'border-(--border)'"
-    >
-     <VueIcon v-if="props.icon" :name="props?.icon" class=" text-(--text-muted) pl-2" />
-      <input
-        v-model="model"
-        :type="props.type"
+    <div v-else class="space-y-2">
+      <img v-if="preview" :src="preview" alt="Image preview" class="h-36 w-full rounded-md object-cover" />
+      <UInput
+        :id="props.name"
         :name="props.name"
-        :placeholder="props.placeholder"
-        class="w-full bg-transparent text-sm py-1 md:py-2 px-3 placeholder:text-sm placeholder:text-(--text-muted) focus:outline-none"
+        type="file"
+        :accept="props.accept || 'image/*'"
+        :color="props.error ? 'error' : 'primary'"
+        :highlight="!!props.error"
+        class="w-full"
+        @change="handleFile"
       />
     </div>
-
-    <!--Date-->
-
-    <input
-      v-if="type === 'date'"
-      :id="name"
-      v-model="model"
-      type="date"
-      :name="name"
-      class="w-full rounded border py-2 px-3 transition-all placeholder:text-sm h-9.5 duration-200 outline-none text-(--text-secondary)"
-      :class="[
-        error
-          ? 'border-(--danger)'
-          : 'border-(--border) focus:border-(--secondary)',
-      ]"
-    />
-
-    <!-- Password -->
-    <div
-      v-else-if="type === 'password'"
-      class="flex w-full items-center rounded border h-9.5"
-      :class="error ? 'border-(--danger)' : 'border-(--border)'"
-    >
-      <input
-        v-model="model"
-        :type="showPassword ? 'text' : 'password'"
-        :name="name"
-        :placeholder="placeholder"
-        class="flex-1 bg-transparent text-sm px-3 placeholder:text-sm py-1 md:py-2 focus:outline-none"
-      />
-
-      <button name="visible" type="button" class="px-3" @click="showPassword = !showPassword">
-        <AkEyeOpen v-if="!showPassword" />
-        <AkEyeClosed v-else />
-      </button>
-    </div>
-
-    <!-- Image -->
-    <div
-      v-if="type === 'image'"
-      class="relative rounded border transition-all duration-200 h-9.5 overflow-hidden"
-      :class="[error ? 'border-(--danger)' : 'border-(--border)']"
-    >
-      <label
-        :for="name"
-        class="flex flex-col items-center justify-center gap-2 py-6 cursor-pointer hover:bg-(--hover) transition-colors"
-      >
-        <img
-          v-if="preview"
-          :src="preview"
-          alt="Preview"
-          class="h-36 w-full object-cover"
-        />
-
-        <template v-else>
-          <div
-            class="h-16 w-16 rounded-full bg-(--hover) flex items-center justify-center"
-          >
-            📷
-          </div>
-
-          <span class="text-sm text-(--text-muted)"> Choisir une image </span>
-        </template>
-
-        <input
-          :id="name"
-          type="file"
-          accept="image/*"
-          class="hidden placeholder:text-sm"
-          @change="handleFile"
-        />
-      </label>
-    </div>
-
-    <p v-if="error" class="text-xs text-(--danger)">
-      {{ error }}
-    </p>
-  </div>
+  </UFormField>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import { AkEyeClosed, AkEyeOpen } from "@kalimahapps/vue-icons";
-import VueIcon from "@kalimahapps/vue-icons/VueIcon";
+import { computed, onBeforeUnmount, ref } from 'vue';
 
 const showPassword = ref(false);
-
+const preview = ref('');
 const model = defineModel<string | number | File>();
 
 const props = defineProps<{
   label?: string;
-  type: "text" | "email" | "password" | "number" | "image" | "date";
+  type: 'text' | 'email' | 'password' | 'number' | 'image' | 'date' | 'tel';
   name: string;
   placeholder?: string;
   error?: string;
   accept?: string;
-  icon?: any
+  icon?: any;
 }>();
 
-// const onFileChange = (event: Event) => {
-//   const target = event.target as HTMLInputElement;
-
-//   if (target.files?.length) {
-//     model.value = target.files[0];
-//   }
-// };
-
-// Image
-const preview = ref("");
+const inputModel = computed({
+  get: () => typeof model.value === 'string' || typeof model.value === 'number' ? model.value : undefined,
+  set: (value: string | number | undefined) => {
+    model.value = value;
+  },
+});
 
 const handleFile = (event: Event) => {
-  const target = event.target as HTMLInputElement;
-
-  const file = target.files?.[0];
-
+  const file = (event.target as HTMLInputElement).files?.[0];
   if (!file) return;
 
   model.value = file;
-
+  if (preview.value) URL.revokeObjectURL(preview.value);
   preview.value = URL.createObjectURL(file);
 };
+
+onBeforeUnmount(() => {
+  if (preview.value) URL.revokeObjectURL(preview.value);
+});
 </script>

@@ -1,11 +1,11 @@
 <template>
-  <div v-if="isOpen">
-    <Modal>
-      <Card w="lg">
-        <div class="max-w-sm max-h-md md:max-h-2xl md:max-w-2xl p-5">
-          <h1 class="text-2xl font-bold text-(--text-secondary)">
-            Update Your Password
-          </h1>
+  <Modal
+    :model-value="props.isOpen"
+    title="Update Your Password"
+    hide-footer
+    @close="() => { emit('close'); resetForm(); }"
+  >
+    <div class="w-full">
           <div class="flex flex-col items-center justify-center w-full">
             <form @submit.prevent="onSubmit()" class="mt-4 w-full">
               <section>
@@ -68,9 +68,7 @@
             </form>
           </div>
         </div>
-      </Card>
-    </Modal>
-  </div>
+  </Modal>
 </template>
 <script setup lang="ts">
 import { useForm } from "vee-validate";
@@ -79,7 +77,6 @@ import { toTypedSchema } from "@vee-validate/zod";
 import Input from "@/components/input/Input.vue";
 import Button from "@/components/button/Button.vue";
 import Modal from "@/components/molecules/Modal.vue";
-import Card from "@/components/card/Card.vue";
 import { updatePasswordSchema } from "@/handler/profileHanler";
 import { ref } from "vue";
 import { apiClient } from "@/store/api";
@@ -107,9 +104,8 @@ const message = ref<string>('')
 const onSubmit = handleSubmit(async (values) => {
   loading.value = true;
   try {
-    const response = await apiClient.patch(`/profile`, values); 
-    message.value = response.data?.message
-    emit("close");
+    const response = await apiClient.patch(`/profile`, values);
+    message.value = response.data?.message || "";
     toast.show(
       "Operation Effectuée",
       "success",
@@ -117,11 +113,15 @@ const onSubmit = handleSubmit(async (values) => {
     );
     emit("close");
     resetForm();
-  } catch (error) {
+  } catch (error: any) {
+    const errorMessage =
+      error?.response?.data?.detail ||
+      error?.response?.data?.message ||
+      "Une erreur est survenue";
     toast.show(
       "Echec de l'operation",
       "danger",
-      message.value,
+      errorMessage,
     );
   } finally {
     loading.value = false;

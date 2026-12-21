@@ -8,6 +8,7 @@
           await store.fetchWarehouses();
         }
       "
+      :new="newWarehouse"
       :loading="store.loading"
     />
     <div
@@ -24,6 +25,8 @@
       searchEndPoint="warehouses"
       searchProperty="name"
       routeName="warehouse_detail"
+      @results="store.setSearchResults"
+      @clear="() => store.fetchWarehouses()"
     />
     <div>
       <!-- <LoadingView v-if="" /> -->
@@ -49,11 +52,15 @@
       </div>
     </div>
   </div>
+  <CreateWarehouse
+    :isOpen="isCreateWarehouse"
+    @close="isCreateWarehouse = false"
+  />
 </template>
 <script setup lang="ts">
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import { IconBuildingWarehouse } from "@tabler/icons-vue";
+import { IconBuildingWarehouse, IconPlus } from "@tabler/icons-vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import { storeToRefs } from "pinia";
 import FilterBar from "@/components/filterBar/FilterBar.vue";
@@ -63,12 +70,20 @@ import { useWarehousesStore } from "@/store/warehouseStore";
 import WarehouseCard from "@/components/card/WarehouseCard.vue";
 import { useRSidebarStore } from "@/store/rSideBareStore";
 import Spiner from "@/components/spiner/Spiner.vue";
+import CreateWarehouse from "./CreateWarehouse.vue";
 
 const { t } = useI18n();
 
 const store = useWarehousesStore();
 const rSidebarStore = useRSidebarStore();
 const { warehouses } = storeToRefs(store);
+const isCreateWarehouse = ref(false);
+
+const newWarehouse = {
+  label: t("warehouse.new"),
+  action: () => (isCreateWarehouse.value = true),
+  icon: IconPlus,
+};
 
 onMounted(async () => {
   await store.fetchWarehouses();

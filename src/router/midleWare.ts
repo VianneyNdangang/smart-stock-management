@@ -39,8 +39,10 @@ router.beforeEach(async (to) => {
       await authStore.fetchProfile();
     }
 
-    const userRole = String(authStore.connectedUser?.role ?? "").toLowerCase();
-    const allowedRoles = (to.meta.roles as string[]).map((role) => role.toLowerCase());
+    const normalizeRole = (role: unknown) =>
+      String(role ?? "").toLowerCase().replace(/\s+/g, "");
+    const userRole = normalizeRole(authStore.connectedUser?.role);
+    const allowedRoles = (to.meta.roles as string[]).map(normalizeRole);
 
     if (!allowedRoles.includes(userRole)) {
       return { name: "forbidden" };

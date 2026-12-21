@@ -26,12 +26,13 @@ export const connectSocket = () => {
     return;
   }
 
-  if(["admin","CategoryManager"].includes(role)){
-  // Injecte dynamiquement le jeton frais dans les options de transport HTTP
-  socket.io.opts.extraHeaders = {
-    Authorization: `Bearer ${token}`
-  };
-}
+  const normalizedRole = String(role ?? "").toLowerCase().replace(/\s+/g, "");
+  if (["admin", "categorymanager"].includes(normalizedRole)) {
+    // Injecte dynamiquement le jeton frais dans les options de transport HTTP
+    socket.io.opts.extraHeaders = {
+      Authorization: `Bearer ${token}`,
+    };
+  }
 
   // Déclenche la poignée de main (handshake)
   socket.connect();

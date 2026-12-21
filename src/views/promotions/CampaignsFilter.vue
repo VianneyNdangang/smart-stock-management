@@ -9,19 +9,17 @@
           v-model="status"
           name="is_active"
           label="Status"
-          placeholder="Sélectionnez un rôle"
+          placeholder="Sélectionnez un statut"
           :options="[
             { label: 'All', value: 'all' },
             { label: 'Actif', value: 'actif' },
-            { label: 'Inactive', value: 'inactive' },
-            { label: 'Inactive', value: 'inactive' },
             { label: 'Inactive', value: 'inactive' },
           ]"
         />
         <Combobox
           endpoint="type"
           optionLabel="typeName"
-          optionValue="typesName"
+          optionValue="typeName"
           v-model="type"
           name="type"
           label="Campaign type"
@@ -29,20 +27,20 @@
         />
        
         <Input
-          placeholder="t('form.email')"
+          placeholder="Starting date"
           type="date"
-          name="email"
+          name="startDate"
           label="Starting date"
           v-model="startDate"
           :error="errors.startDate"
         />
         <Input
-          placeholder="t('form.email')"
+          placeholder="Ending date"
           type="date"
-          name="email"
+          name="endDate"
           label="Ending date"
           v-model="endDate"
-          :error="errors.startDate"
+          :error="errors.endDate"
         />
       <!-- </div> -->
       <!-- <div
@@ -82,12 +80,12 @@ import { IconFilter } from "@tabler/icons-vue";
 import { toTypedSchema } from "@vee-validate/zod";
 import { storeToRefs } from "pinia";
 import { useForm } from "vee-validate";
-import { ref } from "vue";
+import { ref, watch } from "vue";
 
 const store = useCampaignsStore();
 const { pagination } = storeToRefs(store);
 
-const { defineField, errors, handleSubmit } = useForm({
+const { defineField, errors, handleSubmit, values } = useForm({
   validationSchema: toTypedSchema(filterCampaignsSchema),
   initialValues: {
     status: "all",
@@ -105,13 +103,20 @@ const [limit] = defineField("limit");
 
 const loading = ref(false);
 
-const onSubmit = handleSubmit(async (values) => {
+const applyFilters = async () => {
   loading.value = true;
   try {
-    store.filterCampaigns(values);
-  } catch (error) {
+    await store.filterCampaigns({ ...values });
   } finally {
     loading.value = false;
   }
+};
+
+watch([status, startDate, endDate, type, limit], () => {
+  void applyFilters();
+});
+
+const onSubmit = handleSubmit(async () => {
+  await applyFilters();
 });
 </script>

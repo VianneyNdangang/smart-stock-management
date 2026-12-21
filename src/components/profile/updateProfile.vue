@@ -1,11 +1,11 @@
 <template>
-  <div v-if="isOpen" class="z-100">
-    <Modal>
-      <Card w="xl">
-        <div class="max-w-sm max-h-md md:max-h-2xl md:max-w-2xl p-5">
-          <h1 class="text-2xl font-bold text-(--text-secondary)">
-            Update Your Profile
-          </h1>
+  <Modal
+    :model-value="props.isOpen"
+    title="Update Your Profile"
+    hide-footer
+    @close="() => { emit('close'); resetForm(); }"
+  >
+    <div class="w-full">
           <div class="flex flex-col items-center justify-center w-full">
             <!-- <div class="mt-4 text-sm text-slate-600 w-full dark:text-gray-300">
         <p>Veuillez vous connecter pour continuer.</p>
@@ -129,9 +129,7 @@
             </div>
           </div>
         </div>
-      </Card>
-    </Modal>
-  </div>
+  </Modal>
   <UpdatePwd :isOpen="isPass" @close="isPass = false" />
 </template>
 <script setup lang="ts">
@@ -140,7 +138,6 @@ import { toTypedSchema } from "@vee-validate/zod";
 import Input from "@/components/input/Input.vue";
 import Button from "@/components/button/Button.vue";
 import Modal from "@/components/molecules/Modal.vue";
-import Card from "@/components/card/Card.vue";
 import { useProfileStore } from "@/store/profilStore";
 import { updateProfileSchema } from "@/handler/profileHanler";
 import { ref, watch } from "vue";

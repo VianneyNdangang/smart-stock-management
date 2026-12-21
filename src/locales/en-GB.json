@@ -7,6 +7,10 @@
     "title": "Items",
     "listOf": "List of",
     "noData": "No data found",
+    "emptyDescription": "There are no items to display yet.",
+    "loading": "Loading...",
+    "showing": "Showing {from} to {to} of {total} items",
+    "clearSearch": "Clear search",
     "filterPlaceholder": "Search...",
     "selectAll": "Select all",
     "search": "Search",
@@ -36,7 +40,25 @@
     "profile": "Profile",
     "updateProfile": "Update Profile",
     "logout": "Log Out",
-    "language": "Language"
+    "language": "Language",
+    "theme": "Toggle theme",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  },
+  "user": {
+    "username": "User Name",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "email": "E-mail",
+    "role": {
+      "admin": "Administrator",
+      "categoryManager": "Category Manager",
+      "footWorker": "Foot Worker",
+      "maintainer": "Maintainer"
+    },
+    "phone": "Phone"
   },
   "form": {
     "first_name": "First Name",
@@ -87,10 +109,22 @@
     "transits": "Transits",
     "settings": "Settings"
   },
+  "categories": {
+    "summary": {
+      "active": "Active Categories",
+      "inactive": "Inactive Categories",
+      "root": "Root Categories",
+      "withChildren": "Categories with Subcategories",
+      "withoutChildren": "Categories without Subcategories",
+      "maxLevel": "Maximum Level"
+    }
+  },
   "products": {
     "subtitle": "Manage your product catalog, pricing, and inventory information.",
     "summary": {
-      "total": "Total Products",
+      "active": "Active Products",
+      "inactive": "Inactive Products",
+      "variants": "Total Variants",
       "nonPerishable": "Non Perishable Products",
       "perishable": "Perishable Products"
     },

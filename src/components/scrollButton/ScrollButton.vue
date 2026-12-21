@@ -9,17 +9,21 @@
     leave-from-class="opacity-100 translate-y-0 scale-100"
     leave-to-class="opacity-0 translate-y-3 scale-90"
   >
-  <IconCircleArrowUpFilled
-  v-if="showScrollTop"
-          size="35"
-          class="fixed text-(--secondary) cursor-pointer bottom-4 z-100 right-4"
-          @click="scrollToTop"
-        />
+    <UButton
+      v-if="showScrollTop"
+      type="button"
+      color="secondary"
+      variant="solid"
+      size="lg"
+      icon="i-tabler-arrow-up"
+      aria-label="Scroll to top"
+      class="fixed bottom-4 right-4 z-100 rounded-full shadow-lg"
+      @click="scrollToTop"
+    />
   </Transition>
 </template>
 
 <script setup lang="ts">
-import { IconCircleArrowUpFilled } from "@tabler/icons-vue";
 import { ref, onMounted, onUnmounted } from "vue";
 
 const showScrollTop = ref(false);

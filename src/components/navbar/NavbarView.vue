@@ -1,261 +1,356 @@
+
 <template>
-  <nav
-    class="fixed z-50 bg-(--surface) text-(--text-prmary) px-4 h-19 flex left-0 right-0 shadow-sm transition-all duration-300 ease-in-out"
-    :class="uiStore.isSidebar ? `md:left-70` : `md:left-20`"
+  <header
+    class="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center border-b border-(--border) bg-(--surface)/90 px-3 backdrop-blur-md transition-colors sm:px-5 lg:px-6"
   >
-          
-    <div class="flex justify-between py-4 w-full">
-      <div class="cursor-pointer flex justify-center items-center md:hidden">
-        <IconMenu2 size="30" @click="() => (isMenu = true)" />
-      </div>
-      <div class="flex flex-col justify-center items-center md:flex-row gap-1 md:gap-2">
-        <button
-            name="closeSidebar"
-            @click="uiStore.handleChange()"
-            class="cursor-pointer hidden border rounded md:flex justify-center items-center"
-          >
-            <IconChevronsLeft stroke="1.5" size="25"
-              v-if="uiStore.isSidebar"
-            /><IconChevronsRight v-else stroke="1.5" size="25"/>
-          </button>
-        <div class="whitespace-nowrap">
-          <h1 class="font-bold text-sm md:text-lg capitalize flex">
-            <p v-if="Time < 12">{{ t("navbar.greeting.morning") }}</p>
-            <p v-else-if="Time >= 12 && Time < 17">
-              {{ t("navbar.greeting.afternoon") }}
-            </p>
-            <p v-else>{{ t("navbar.greeting.evening") }}</p>
-            <p class="text-(--secondary) mx-1">{{ connectedUser?.username }}</p>
-            !
-          </h1>
-          <p class="class text-xs font-semibold text-(--secondary)">
-            {{ connectedUser?.role }}
+    <div class="flex w-full min-w-0 items-center gap-2 sm:gap-3">
+
+      <!-- Navigation mobile / tablette -->
+      <UButton
+        class="lg:hidden"
+        color="neutral"
+        variant="ghost"
+        icon="i-tabler-menu-2"
+        :aria-label="t('navbar.openMenu')"
+        @click="isMenu = true"
+      />
+
+      <!-- Sidebar desktop -->
+      <UButton
+        class="hidden lg:inline-flex"
+        color="neutral"
+        variant="ghost"
+        :icon="props.sidebarOpen
+          ? 'i-tabler-layout-sidebar-left-collapse'
+          : 'i-tabler-layout-sidebar-left-expand'"
+        :aria-label="props.sidebarOpen
+          ? t('navbar.collapseSidebar')
+          : t('navbar.expandSidebar')"
+        @click="emit('toggle-sidebar')"
+      />
+
+      <!-- Informations utilisateur et recherche -->
+      <div class="hidden min-w-0 flex-1 items-center gap-4 md:flex">
+        <div class="hidden min-w-36 max-w-52 shrink-0 xl:block">
+          <p class="truncate text-sm font-semibold text-(--text-primary)">
+            {{ greeting }}
+            <span class="text-(--secondary)">
+              {{ connectedUser?.username || '' }}
+            </span>
+          </p>
+          <p class="truncate text-xs text-(--text-muted)">
+            {{ connectedUser?.role || '' }}
           </p>
         </div>
-        <!-- Recherche d'un produit -->
-        <div class="hidden md:flex w-full md:w-150">
-          <SearchBare
-            endpoint="products"
-            property="name"
-            routeName="product_detail"
-          />
-        </div>
+
+        <DashboardSearch
+          endpoint="products"
+          property="name"
+          routeName="product_detail"
+          shortcut="meta_k"
+          class="w-full max-w-md lg:max-w-lg"
+        />
       </div>
-      <div class="flex gap-2 md:gap-5 justify-end items-center ml-5">
-        <!-- Theme -->
-        <div class="flex justify-end items-center gap-2 md:gap-5">
-          <MobileSearchBare/>
-          <ThemeButton /> 
-          <LanguageToggle />
-          <IconDotsVertical class=" flex md:hidden px-1 py-0.5 border rounded h-8" @click="isMenuMobile = true"/>
+
+      <!-- Actions -->
+      <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
+
+        <!-- Recherche mobile -->
+        <div class="md:hidden">
+          <MobileSearchBare />
         </div>
 
-       
-        <!-- Notificatons -->
-        <div
-          class="relative hidden md:flex items-center justify-center h-9 w-9 rounded-full cursor-pointer text-(--secondary) hover:bg-(--background-secondary) hover:text-(--primary) transition-all duration-200"
-          @click="handleNavigate('/alerts')"
-        >
-          <!-- Notification indicator -->
-          <span class="absolute top-1 right-1 flex h-2.5 w-2.5">
-            <span
-              class="absolute inline-flex h-full w-full rounded-full bg-(--success) opacity-75 animate-ping"
-            />
-            <span
-              class="relative inline-flex h-2.5 w-2.5 rounded-full bg-(--success) border-2 border-(--background)"
-            />
-          </span>
+        <!-- Notifications -->
+        <UButton
+          color="neutral"
+          variant="ghost"
+          icon="i-tabler-bell"
+          :aria-label="t('menu.alerts')"
+          to="/alerts"
+        />
 
-          <IconBellRinging :size="20" stroke-width="1.8" />
-        </div>
-        <div class="hidden md:flex">
-          <Tooltip :text="t('navbar.profile')" position="bottom">
-            <div
-              @click="isProfile = true"
-              class="flex gap-2 justify-center items-center"
-            >
-              <Profile
-                :src="connectedUser?.profileUrl"
-                h="10"
-                :name="connectedUser?.username"
-              />
-              <div class="hidden md:flex flex-col justify-center items-start">
-                <p class="text-sm font-semibold text-(--secondary)">{{ connectedUser?.username }}</p>
-               <p class="text-xs font-semibold text-(--text-secondary)">{{ connectedUser?.role }}</p>
-              </div>
-              
+        <!-- Thème et langue -->
+        <ThemeButton />
+        <LanguageToggle />
+
+        <USeparator orientation="vertical" class="mx-1 hidden h-6 md:block" />
+
+        <!-- Profil desktop -->
+        <UTooltip :text="t('navbar.profile')">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            class="hidden max-w-56 items-center gap-2 px-2 md:inline-flex"
+            :aria-label="t('navbar.profile')"
+            @click="isProfile = true"
+          >
+            <Profile
+              :name="connectedUser?.username"
+              :email="connectedUser?.email"
+              showName
+              size="md"
+            />
+          </UButton>
+        </UTooltip>
+
+        <!-- Actions mobiles -->
+        <UButton
+          class="md:hidden"
+          color="neutral"
+          variant="ghost"
+          icon="i-tabler-dots-vertical"
+          :aria-label="t('navbar.menu')"
+          @click="isProfile = true"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation mobile -->
+  <USlideover
+    v-model:open="isMenu"
+    side="left"
+    :ui="{ content: 'w-[min(20rem,85vw)]' }"
+  >
+    <template #content>
+      <div class="flex h-full flex-col bg-(--surface)">
+
+        <!-- Logo et fermeture -->
+        <div class="flex h-16 shrink-0 items-center justify-between border-b border-(--border) px-4">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <img
+              src="/images/glotelho-e-commerce-logo-white-220x60.png"
+              alt="Glotelho Ecommerce"
+              class="h-10 w-auto shrink-0 object-contain"
+            />
+            <div class="flex min-w-0 flex-col">
+              <p class="truncate text-2xl font-bold leading-tight tracking-tight text-(--text-primary)">
+                Glotelho
+              </p>
+              <p class="text-[9px] font-bold uppercase tracking-widest text-(--secondary)">
+                STOCK MANAGEMENT
+              </p>
             </div>
-          </Tooltip>
-        </div>
-      </div>
-    </div>
-    <!-- <BreadCrumb :items="MenuList"/> -->
-  </nav>
+          </div>
 
-  <Drawer :isOpen="isMenu" @close="isMenu = false" placement="start">
-    <div class="p-5 fixed z-50 flex-col h-screen flex">
-      <section class="w-full pb-2">
-        <div class="flex gap-2 justify-start items-center">
-          <img
-            src="/images/glotelho-e-commerce-logo-white-220x60.png"
-            alt="logo"
-            class="w-auto h-15 rounded mb-4"
+          <UButton
+            color="neutral"
+            variant="ghost"
+            icon="i-tabler-x"
+            :aria-label="t('navbar.closeMenu')"
+            @click="isMenu = false"
           />
-          <div v-if="uiStore.isSidebar" class="flex flex-col">
-            <p class="font-rounded text-4xl font-bold leading-none">Glotelho</p>
-            <p class="font-rounded text-xs text-(--secondary) font-black">
-              ECOMMERCE
-            </p>
+        </div>
+
+        <!-- Titre -->
+        <p class="px-4 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-(--text-muted)">
+          {{ t('navbar.menu') }}
+        </p>
+
+        <!-- Liens de navigation -->
+        <div class="min-h-0 flex-1 overflow-y-auto px-2 py-2">
+          <UNavigationMenu
+            orientation="vertical"
+            :items="props.items"
+            color="secondary"
+            variant="pill"
+            highlight
+            highlight-color="secondary"
+            :ui="mobileNavigationUi"
+            class="w-full"
+          />
+        </div>
+
+        <!-- Pied de menu -->
+        <div class="border-t border-(--border) p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-medium text-(--text-primary)">
+                {{ connectedUser?.username }}
+              </p>
+              <p class="truncate text-xs text-(--text-muted)">
+                {{ connectedUser?.role }}
+              </p>
+            </div>
+
+            <ThemeButton />
           </div>
         </div>
-        <div class="flex justify-between items-center">
-          <h2 class="text-xl font-bold">{{ t("navbar.menu") }}</h2>
-          <div>
-            <button
-              name="closeSidebar"
-              @click="uiStore.handleChange()"
-              class="cursor-pointer flex justify-center items-center p-2"
-            >
-              <IconTransitionLeftFilled v-if="uiStore.isSidebar" />
-              <IconTransitionRightFilled v-else />
-            </button>
-          </div>
-        </div>
-      </section>
-      <section
-        class="h-full w-full text-slate-900 scrollbar-thumb-transparent overflow-scroll"
-      >
-        <div @click="() => (isMenu = false)">
-          <MenuLabel :item="item" v-for="item in MenuList" :key="item.name" />
-        </div>
-      </section>
-      <section class="w-full">
-        <div class="flex flex-col justify-center items-center gap-4">
-          <ThemeButton />
-        </div>
-      </section>
-    </div>
-  </Drawer>
-  <Drawer :isOpen="isProfile" @close="isProfile = false" placement="end">
-    <div class="w-full p-5 flex flex-col h-screen">
-      <div class="flex flex-col items-center justify-center mb-4">
-        <Profile
-          :src="connectedUser?.profileUrl"
-          h="16"
-          :name="connectedUser?.username"
-        />
-        <p class="font-semibold text-lg">{{ connectedUser?.username }}</p>
-        <p class="text-sm text-(--secondary)">{{ connectedUser?.email }}</p>
       </div>
+    </template>
+  </USlideover>
 
-      <div class="pt-4 border-t border-(--border) flex-1">
-        <dl class="grid grid-cols-2 gap-3 text-sm">
-          <dt class="text-(--secondary)">{{ t("form.first_name") }}</dt>
-          <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.first_name || "-" }}
-          </dd>
+  <!-- Profil utilisateur -->
+  <USlideover
+    v-model:open="isProfile"
+    side="right"
+    :ui="{ content: 'w-[min(24rem,90vw)]' }"
+  >
+    <template #content>
+      <div class="flex h-full flex-col bg-(--surface) p-5">
 
-          <dt class="text-(--secondary)">{{ t("form.last_name") }}</dt>
-          <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.last_name || "-" }}
-          </dd>
+        <!-- En-tête du profil -->
+        <div class="mb-5 flex flex-col items-center justify-center">
+          <UAvatar
+            :src="connectedUser?.profileUrl"
+            :alt="connectedUser?.username || t('navbar.profile')"
+            :text="connectedUser?.username?.slice(0, 1)?.toUpperCase() || 'U'"
+            size="3xl"
+          />
 
-          <dt class="text-(--secondary)">{{ t("form.email") }}</dt>
-          <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.email || "-" }}
-          </dd>
+          <p class="mt-3 text-lg font-semibold text-(--text-primary)">
+            {{ connectedUser?.username }}
+          </p>
 
-          <dt class="text-(--secondary)">{{ t("form.phone") }}</dt>
-          <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.phone || "-" }}
-          </dd>
+          <p class="text-sm text-(--secondary)">
+            {{ connectedUser?.email }}
+          </p>
+        </div>
 
-          <dt class="text-(--secondary)">{{ t("form_extra.role") }}</dt>
-          <dd class="text-right text-(--text-muted)">
-            {{ connectedUser?.role || "-" }}
-          </dd>
-        </dl>
+        <!-- Informations -->
+        <div class="flex-1 border-t border-(--border) pt-4">
+          <dl class="grid grid-cols-2 gap-4 text-sm">
+            <dt class="text-(--secondary)">
+              {{ t('form.first_name') }}
+            </dt>
+            <dd class="text-right text-(--text-muted)">
+              {{ connectedUser?.first_name || '-' }}
+            </dd>
+
+            <dt class="text-(--secondary)">
+              {{ t('form.last_name') }}
+            </dt>
+            <dd class="text-right text-(--text-muted)">
+              {{ connectedUser?.last_name || '-' }}
+            </dd>
+
+            <dt class="text-(--secondary)">
+              {{ t('form.email') }}
+            </dt>
+            <dd class="break-all text-right text-(--text-muted)">
+              {{ connectedUser?.email || '-' }}
+            </dd>
+
+            <dt class="text-(--secondary)">
+              {{ t('form.phone') }}
+            </dt>
+            <dd class="text-right text-(--text-muted)">
+              {{ connectedUser?.phone || '-' }}
+            </dd>
+
+            <dt class="text-(--secondary)">
+              {{ t('form_extra.role') }}
+            </dt>
+            <dd class="text-right text-(--text-muted)">
+              {{ connectedUser?.role || '-' }}
+            </dd>
+          </dl>
+        </div>
+
+        <!-- Actions du profil -->
+        <div class="mt-4 flex flex-col gap-2">
+          <Button
+            name="updateProfile"
+            :label="t('navbar.updateProfile')"
+            type="button"
+            variant="primary"
+            w="full"
+            :click="handleUpdateProfile"
+          />
+
+          <Button
+            name="logout"
+            variant="secondary"
+            :click="store.logoutUser"
+            type="button"
+            :label="t('navbar.logout')"
+            w="full"
+            :icon="IconLogout2"
+          />
+        </div>
       </div>
+    </template>
+  </USlideover>
 
-      <div class="mt-4 flex flex-col gap-2">
-        <Button
-          name="updateProfile"
-          :label="t('navbar.updateProfile')"
-          type="button"
-          variant="primary"
-          w="full"
-          :click="
-            () => {
-              isProfile = false;
-              isUpdate = true;
-            }
-          "
-        />
-        <Button
-          name="logout"
-          variant="secondary"
-          :click="store.logoutUser"
-          type="button"
-          :label="t('navbar.logout')"
-          w="full"
-          :icon="IconLogout2"
-        />
-      </div>
-    </div>
-  </Drawer>
-  <UpdateProfile :isOpen="isUpdate" @close="isUpdate = false" />
-  <MenuComponent :isOpen="isMenuMobile" @close="isMenuMobile = false">
-    <p>{{ connectedUser?.username }}</p>
-  </MenuComponent>
+  <!-- Modification du profil -->
+  <UpdateProfile
+    :isOpen="isUpdate"
+    @close="isUpdate = false"
+  />
 </template>
+
 <script setup lang="ts">
-import { useUiStore } from "@/store/uiStore";
-import {
-  IconBellRinging,
-  IconChevronsLeft,
-  IconChevronsRight,
-  IconDotsVertical,
-  IconLogout2,
-  IconMenu2,
-  IconTransitionLeftFilled,
-  IconTransitionRightFilled,
-} from "@tabler/icons-vue";
-import { onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
-import Drawer from "../drawer/Drawer.vue";
-import MenuLabel from "../menu/MenuLabel.vue";
-import { MenuList } from "@/router/menu.ts";
-import ThemeButton from "../theme/ThemeButton.vue";
-import { useProfileStore } from "@/store/profilStore.ts";
-import Profile from "../profile/Profile.vue";
-import Button from "../button/Button.vue";
-import UpdateProfile from "../profile/updateProfile.vue";
-import { storeToRefs } from "pinia";
-import { useRouter } from "vue-router";
-import SearchBare from "../search/SearchBare.vue";
-import Tooltip from "../tooltip/Tooltip.vue";
-import LanguageToggle from "./LanguageToggle.vue";
-import { connectSocket, socket } from "@/helpers/socket.ts";
-import MobileSearchBare from "../search/MobileSearchBare.vue";
-import MenuComponent from "../menu/MenuComponent.vue";
+import { computed, ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { IconLogout2 } from '@tabler/icons-vue'
+import type { NavigationMenuItem } from '@nuxt/ui'
 
-const store = useProfileStore();
-const uiStore = useUiStore();
-const isMenu = ref(false);
-const isMenuMobile = ref(false);
-const isProfile = ref(false);
-const isUpdate = ref(false);
-const router = useRouter();
-const { connectedUser } = storeToRefs(store);
-const { t } = useI18n();
-onMounted(async () => {
-  connectSocket();
-  store.fetchProfile();
-  socket.on("connexion", () => {});
-});
+import { useProfileStore } from '@/store/profilStore'
 
-const handleNavigate = (url: string) => {
-  router.push(url);
-};
-const Time = new Date().getHours();
+import Button from '../button/Button.vue'
+import DashboardSearch from '../search/DashboardSearch.vue'
+import MobileSearchBare from '../search/MobileSearchBare.vue'
+import ThemeButton from '../theme/ThemeButton.vue'
+import LanguageToggle from './LanguageToggle.vue'
+import UpdateProfile from '../profile/updateProfile.vue'
+import Profile from '../profile/Profile.vue'
+
+const props = withDefaults(
+  defineProps<{
+    items?: NavigationMenuItem[]
+    sidebarOpen?: boolean
+  }>(),
+  {
+    items: () => [],
+    sidebarOpen: false,
+  },
+)
+
+const emit = defineEmits<{
+  (e: 'toggle-sidebar'): void
+}>()
+
+const { t } = useI18n()
+const route = useRoute()
+
+const store = useProfileStore()
+
+const { connectedUser } = storeToRefs(store)
+
+const isMenu = ref(false)
+const isProfile = ref(false)
+const isUpdate = ref(false)
+
+const mobileNavigationUi = {
+  root: 'w-full',
+  list: 'w-full gap-1',
+  link: 'px-3 py-2 text-sm font-medium',
+  linkLeadingIcon: 'size-5 shrink-0',
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    isMenu.value = false
+  },
+)
+
+const currentHour = new Date().getHours()
+
+const greeting = computed(() =>
+  t(
+    currentHour < 12
+      ? 'navbar.greeting.morning'
+      : currentHour < 17
+        ? 'navbar.greeting.afternoon'
+        : 'navbar.greeting.evening'
+  )
+)
+
+const handleUpdateProfile = () => {
+  isProfile.value = false
+  isUpdate.value = true
+}
 </script>

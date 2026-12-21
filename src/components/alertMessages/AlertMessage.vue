@@ -1,41 +1,19 @@
 <template>
-  <div
-    v-if="message"
-    class="flex items-start gap-3 w-full h-full border p-3"
-    :class="containerClass"
-  >
-    <VueIcon :name="icon" class="size-6" />
-    <div class="flex-1">
-      <p v-if="title" class="font-medium">
-        {{ title }}
-      </p>
-
-      <p class="text-xs md:text-sm">
-        {{ message }}
-      </p>
-    </div>
-
-    <button
-      v-if="closable"
-      type="button"
-      class="shrink-0 opacity-70 hover:opacity-100"
-      @click="close"
-    >
-      <IconX :size="18" />
-    </button>
-  </div>
+  <UAlert
+    v-if="props.message"
+    :title="props.title"
+    :description="props.message"
+    :color="alertConfig.color"
+    :icon="alertConfig.icon"
+    variant="subtle"
+    :close="props.closable"
+    class="w-full"
+    @update:open="(open: boolean) => !open && close()"
+  />
 </template>
 
 <script setup lang="ts">
-import { computed, type Component } from "vue";
-import {
-  IconCircleCheck,
-  IconAlertTriangle,
-  IconAlertCircle,
-  IconInfoCircle,
-  IconX,
-} from "@tabler/icons-vue";
-import VueIcon from "@kalimahapps/vue-icons/VueIcon";
+import { computed } from "vue";
 
 type MessageType = "success" | "danger" | "warning" | "info";
 
@@ -56,27 +34,15 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const icon = computed<Component>(() => {
-  const icons = {
-    success: IconCircleCheck,
-    danger: IconAlertCircle,
-    warning: IconAlertTriangle,
-    info: IconInfoCircle,
-  };
-
-  return icons[props.type];
-});
-
-const containerClass = computed(() => {
-  const classes = {
-    success: "border-(--success)/20 bg-(--success)/10 text-(--success)",
-    danger: "border-(--danger)/20 bg-(--danger)/10 text-(--danger)",
-    warning: "border-(--warning)/20 bg-(--warning)/10 text-(--warning)",
-    info: "border-(--info)/20 bg-(--info)/10 text-(--info)",
-  };
-
-  return classes[props.type];
-});
+const alertConfig = computed(
+  () =>
+    ({
+      success: { color: "success" as const, icon: "i-tabler-circle-check" },
+      danger: { color: "error" as const, icon: "i-tabler-circle-x" },
+      warning: { color: "warning" as const, icon: "i-tabler-alert-triangle" },
+      info: { color: "info" as const, icon: "i-tabler-info-circle" },
+    })[props.type],
+);
 
 const close = () => {
   emit("close");

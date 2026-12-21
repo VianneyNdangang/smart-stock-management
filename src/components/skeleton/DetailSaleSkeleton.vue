@@ -1,18 +1,15 @@
 <template>
   <Card>
-    <div class="flex flex-col gap-5 animate-pulse">
-
+    <div class="flex flex-col gap-5">
       <!-- Header -->
-      <div
-        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-      >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-col gap-2">
-          <div class="h-4 w-16 rounded bg-(--skeleton)"></div>
-          <div class="h-6 w-40 rounded bg-(--skeleton)"></div>
+          <USkeleton class="h-4 w-16" />
+          <USkeleton class="h-6 w-40" />
         </div>
 
         <!-- Status -->
-        <div class="h-7 w-24 rounded-full bg-(--skeleton)"></div>
+        <USkeleton class="h-7 w-24 rounded-full" />
       </div>
 
       <!-- Informations générales -->
@@ -22,33 +19,22 @@
           :key="i"
           class="rounded-lg border border-(--border) p-3 flex flex-col gap-2"
         >
-          <div class="h-4 w-20 rounded bg-(--skeleton)"></div>
-          <div class="h-5 w-32 rounded bg-(--skeleton)"></div>
+          <USkeleton class="h-4 w-20" />
+          <USkeleton class="h-5 w-32" />
         </div>
       </div>
 
       <!-- Produits -->
       <div>
-        <div class="h-6 w-24 rounded bg-(--skeleton) mb-3"></div>
+        <USkeleton class="h-6 w-24 mb-3" />
 
         <div class="overflow-hidden rounded-lg border border-(--border)">
           <!-- Header table -->
-          <div
-            class="grid grid-cols-4 gap-4 px-4 py-3 border-b border-(--border)"
-          >
-            <div class="h-4 w-20 rounded bg-(--skeleton)"></div>
-
-            <div
-              class="h-4 w-16 rounded bg-(--skeleton) mx-auto"
-            ></div>
-
-            <div
-              class="h-4 w-20 rounded bg-(--skeleton) ml-auto"
-            ></div>
-
-            <div
-              class="h-4 w-16 rounded bg-(--skeleton) ml-auto"
-            ></div>
+          <div class="grid grid-cols-4 gap-4 px-4 py-3 border-b border-(--border)">
+            <USkeleton class="h-4 w-20" />
+            <USkeleton class="h-4 w-16 mx-auto" />
+            <USkeleton class="h-4 w-20 ml-auto" />
+            <USkeleton class="h-4 w-16 ml-auto" />
           </div>
 
           <!-- Rows -->
@@ -59,24 +45,18 @@
           >
             <!-- Produit -->
             <div class="flex flex-col gap-2">
-              <div class="h-4 w-32 rounded bg-(--skeleton)"></div>
-              <div class="h-3 w-20 rounded bg-(--skeleton)"></div>
+              <USkeleton class="h-4 w-32" />
+              <USkeleton class="h-3 w-20" />
             </div>
 
             <!-- Quantité -->
-            <div
-              class="h-4 w-8 rounded bg-(--skeleton) mx-auto"
-            ></div>
+            <USkeleton class="h-4 w-8 mx-auto" />
 
             <!-- Prix -->
-            <div
-              class="h-4 w-20 rounded bg-(--skeleton) ml-auto"
-            ></div>
+            <USkeleton class="h-4 w-20 ml-auto" />
 
             <!-- Total -->
-            <div
-              class="h-4 w-24 rounded bg-(--skeleton) ml-auto"
-            ></div>
+            <USkeleton class="h-4 w-24 ml-auto" />
           </div>
         </div>
       </div>
@@ -84,30 +64,25 @@
       <!-- Résumé -->
       <div class="flex justify-end">
         <div class="w-full sm:w-80 flex flex-col gap-3">
-
           <!-- Sous-total -->
           <div class="flex justify-between">
-            <div class="h-4 w-20 rounded bg-(--skeleton)"></div>
-            <div class="h-4 w-24 rounded bg-(--skeleton)"></div>
+            <USkeleton class="h-4 w-20" />
+            <USkeleton class="h-4 w-24" />
           </div>
 
           <!-- Remise -->
           <div class="flex justify-between">
-            <div class="h-4 w-16 rounded bg-(--skeleton)"></div>
-            <div class="h-4 w-20 rounded bg-(--skeleton)"></div>
+            <USkeleton class="h-4 w-16" />
+            <USkeleton class="h-4 w-20" />
           </div>
 
           <!-- Total -->
-          <div
-            class="flex justify-between border-t border-(--border) pt-3 mt-2"
-          >
-            <div class="h-6 w-14 rounded bg-(--skeleton)"></div>
-            <div class="h-7 w-28 rounded bg-(--skeleton)"></div>
+          <div class="flex justify-between border-t border-(--border) pt-3 mt-2">
+            <USkeleton class="h-6 w-14" />
+            <USkeleton class="h-7 w-28" />
           </div>
-
         </div>
       </div>
-
     </div>
   </Card>
 </template>

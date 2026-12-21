@@ -70,12 +70,12 @@ import { IconFilter } from "@tabler/icons-vue";
 import { toTypedSchema } from "@vee-validate/zod";
 import { storeToRefs } from "pinia";
 import { useForm } from "vee-validate";
-import { ref } from "vue";
+import { onBeforeUnmount, ref, watch } from "vue";
 
 const store = usecategoriesStore();
 const { pagination } = storeToRefs(store);
 
-const { defineField, handleSubmit } = useForm({
+const { defineField, handleSubmit, values } = useForm({
   validationSchema: toTypedSchema(filterCategorySchema),
   initialValues: {
     is_active: "all" ,
@@ -90,14 +90,37 @@ const [level] = defineField("level");
 const [limit] = defineField("limit");
 
 const loading = ref(false);
+let levelTimer: ReturnType<typeof setTimeout> | null = null;
 
-const onSubmit = handleSubmit(async(values) => {
+const applyFilters = async () => {
   loading.value = true;
   try {
-    await store.filterCategories(values);
-  } catch (error) {
+    await store.filterCategories({ ...values });
   } finally {
     loading.value = false;
   }
+};
+
+watch([is_active, productId, limit], () => {
+  void applyFilters();
+});
+
+watch(level, () => {
+  if (levelTimer !== null) clearTimeout(levelTimer);
+  levelTimer = setTimeout(() => {
+    void applyFilters();
+  }, 350);
+});
+
+onBeforeUnmount(() => {
+  if (levelTimer !== null) clearTimeout(levelTimer);
+});
+
+const onSubmit = handleSubmit(async () => {
+  if (levelTimer !== null) {
+    clearTimeout(levelTimer);
+    levelTimer = null;
+  }
+  await applyFilters();
 });
 </script>

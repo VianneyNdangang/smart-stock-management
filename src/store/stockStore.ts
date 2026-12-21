@@ -5,42 +5,37 @@ import useFetchData from "@/hooks/request";
 
 export const useStockStore = defineStore("stock", () => {
 
-   const page = ref(1);
-    const { data, fetchData, pagination, loading } = useFetchData({
-      limit: 50,
-      page,
-      url: "batches/",
-    });
-  
-    const batches = computed(() => data.value);
-  
-    const fetchstock = async (newPage?: number) => {
-      if (newPage) {
-        page.value = newPage;
-      }
-      await fetchData();
-    };
+  const page = ref(1);
+  const { data, fetchData, setData, pagination, loading } = useFetchData({
+    limit: 50,
+    page,
+    url: "inventory/batches/",
+  });
 
-  const createstock = async (newBatche: any, id:string) => {
+  const batches = computed(() => data.value);
 
-        return await apiClient({
-        method: id? 'PATCH' : 'POST',
-        url: id ? `/batches/${id}` : `/batches`,
-        data: newBatche,
-      })
-
+  const fetchstock = async (newPage?: number) => {
+    if (newPage) {
+      page.value = newPage;
+    }
+    await fetchData();
   };
 
-  const deletestock = async(id:string)=>{
-       return await apiClient.delete(`/batches/${id}`)   
-  }
+  const createstock = async (newBatche: any, id?: string) => {
+    return await apiClient({
+      method: id ? 'PATCH' : 'POST',
+      url: id ? `/inventory/batches/${id}/` : `/inventory/batches/`,
+      data: newBatche,
+    });
+  };
+
 
   return {
     fetchstock,
+    setSearchResults: setData,
     batches,
     loading,
     createstock,
-    deletestock,
     pagination,
   };
 });

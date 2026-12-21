@@ -8,7 +8,7 @@
         });
       }
     "
-    class="group relative w-full overflow-hidden rounded-(--radius) border border-(--border) bg-(--card) p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+    class="group relative w-full cursor-pointer overflow-hidden rounded-(--radius) border border-(--border) bg-(--card) p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
   >
     <!-- Header -->
     <div class="flex items-start justify-between gap-3">

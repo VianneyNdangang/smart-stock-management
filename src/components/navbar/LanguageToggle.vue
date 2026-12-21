@@ -1,14 +1,16 @@
 <template>
-  <div class="items-center">
-    <button
+  <UDropdownMenu :items="languageItems" :content="{ align: 'end' }">
+    <UButton
       name="language"
-      class="px-1.5 md:px-3 py-0.5 md:py-1 rounded border min-h-8 text-sm"
-      @click="toggleLocale"
+      color="neutral"
+      variant="outline"
+      size="sm"
+      icon="i-tabler-language"
+      :label="localeCode"
+      :aria-label="t('navbar.language')"
       :title="t('navbar.language')"
-    >
-      {{ localeCode }}
-    </button>
-  </div>
+    />
+  </UDropdownMenu>
 </template>
 
 <script setup lang="ts">
@@ -17,7 +19,24 @@ import { computed } from "vue";
 
 const { locale, t } = useI18n();
 const localeCode = computed(() => (locale.value === "fr-FR" ? "FR" : "EN"));
-const toggleLocale = () => {
-  locale.value = locale.value === "fr-FR" ? "en-GB" : "fr-FR";
-};
+const languageItems = computed(() => [
+  [
+    {
+      label: "Français",
+      type: "checkbox" as const,
+      checked: locale.value === "fr-FR",
+      onUpdateChecked: () => {
+        locale.value = "fr-FR";
+      },
+    },
+    {
+      label: "English",
+      type: "checkbox" as const,
+      checked: locale.value === "en-GB",
+      onUpdateChecked: () => {
+        locale.value = "en-GB";
+      },
+    },
+  ],
+]);
 </script>

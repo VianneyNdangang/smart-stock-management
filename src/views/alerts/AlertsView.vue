@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div
     class="flex flex-col gap-3 transition-all duration-300"
   >
@@ -38,15 +38,17 @@
       searchEndPoint="stock-alert/warehouse"
       searchProperty="name"
       routeName="product_detail"
+      @results="alertstore.setSearchResults"
+      @clear="() => alertstore.fetchAlerts(1)"
     >
     </FilterBar>
     <div>
       <div class="flex flex-col gap-3">
         <div
-          v-if="alertstore.alerts.length > 0"
+          v-if="alertstore.alerts?.length > 0"
           class="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-3 w-full"
         >
-          <div v-for="alert in alertstore.alerts">
+          <div v-for="(alert, idx) in alertstore.alerts" :key="alert?.SKU ?? idx">
             <AlertCard :alert="alert"/>
           </div>
         </div>
@@ -86,19 +88,19 @@ const alertstore = useAlertsStore();
 const {t} = useI18n()
 // const router = useRouter();
 // const {alerts} = storeToRefs(alertstore);
+const handlePeakSaleCandidates = (data: any) => {
+  alertes.value = data;
+};
+
 onMounted(async () => {
-  // await alertStore.fetchAlerts()
-  alertstore.fetchAlerts()
+  alertstore.fetchAlerts();
   connectSocket();
 
-  socket.on("peak-sale-candidates", (data) => {
-  // alertes.value = data;
-  alertes.value = data
-});
+  socket.on("peak-sale-candidates", handlePeakSaleCandidates);
 });
 
 onUnmounted(() => {
-  socket.off("connect");
+  socket.off("peak-sale-candidates", handlePeakSaleCandidates);
 });
 
 

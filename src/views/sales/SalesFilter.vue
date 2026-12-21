@@ -69,14 +69,14 @@ import { IconFilter } from "@tabler/icons-vue";
 import { toTypedSchema } from "@vee-validate/zod";
 import { storeToRefs } from "pinia";
 import { useForm } from "vee-validate";
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 const store = useSalesStore();
 const { pagination } = storeToRefs(store);
 const {t} = useI18n() 
 
-const { defineField, handleSubmit } = useForm({
+const { defineField, handleSubmit, values } = useForm({
   validationSchema: toTypedSchema(filterSalesSchema),
   initialValues: {
     status: "all" ,
@@ -90,13 +90,20 @@ const [limit] = defineField("limit");
 
 const loading = ref(false);
 
-const onSubmit = handleSubmit(async(values) => {
+const applyFilters = async () => {
   loading.value = true;
   try {
-    await store.filterSales(values);
-  } catch (error) {
+    await store.filterSales({ ...values });
   } finally {
     loading.value = false;
   }
+};
+
+watch([status, creator, limit], () => {
+  void applyFilters();
+});
+
+const onSubmit = handleSubmit(async () => {
+  await applyFilters();
 });
 </script>

@@ -87,9 +87,11 @@
         </div>
       </div>
       <FilterBar
-      searchEndPoint="products"
+      :searchEndPoint="`stock/warehouses/${warehouseId}`"
       searchProperty="name"
       routeName="product_detail"
+      @results="stockStore.setSearchResults"
+      @clear="() => stockStore.fetchWarehouseStock(warehouseId, 1)"
     >
       <ProductsFilter />
     </FilterBar>
@@ -97,7 +99,7 @@
         :title="t('menu.products')"
         :records="stocks"
         :headers="header"
-        :total="stocks.length"
+        :total="pagination?.total ?? stocks?.length ?? 0"
         :loading="stockStore.loading"
         :totalPages="pagination?.totalPages"
         :page="pagination?.page"
@@ -118,9 +120,11 @@
             <span>Alerts</span>
           </p>
           <div class="h-140 overflow-scroll scrollbar-none p-1 bg-(--surface)">
-            <div v-if="alerts.length > 0" class="flex flex-col gap-2 max-h-170">
+            <div v-if="alerts?.length > 0" class="flex flex-col gap-2 max-h-170">
               <div
                 v-for="(message, index) in formattedAlerts"
+                :key="index"
+                class="cursor-pointer"
                 @click="
                   () => {
                     selectedAlert = message;
@@ -224,19 +228,22 @@ const handleChangecategory = async (id: string) => {
 };
 
 onMounted(async () => {
-  loading.value = true
+  loading.value = true;
   try {
-     handleChangecategory(warehouseId);
-  alertStore.fetchAlerts(undefined, warehouseId);
-  stockStore.fetchWarehouseStock(warehouseId);
+    await Promise.all([
+      handleChangecategory(warehouseId),
+      alertStore.fetchAlerts(undefined, warehouseId),
+      stockStore.fetchWarehouseStock(warehouseId),
+    ]);
   } catch (error) {
-    console.error(error)
-  }finally{loading.value = false}
- 
+    console.error(error);
+  } finally {
+    loading.value = false;
+  }
 });
 
 const handlePageChange = async (page: number) => {
-  await alertStore.fetchAlerts(page, warehouseId);
+  await stockStore.fetchWarehouseStock(warehouseId, page);
 };
 
 const header = computed<TTableheaders[]>(() => {

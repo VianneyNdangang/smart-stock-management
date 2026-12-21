@@ -61,23 +61,59 @@ const useFetchData = (props: TPagination) => {
       });
 
       const responseData = props.keys
-        ? response.data[props.keys]
+        ? response.data?.[props.keys]
         : response.data;
-      data.value = responseData.items;
-      summary.value = responseData.summary
+      const items = Array.isArray(responseData)
+        ? responseData
+        : (responseData?.results ?? responseData?.items ?? []);
+      const total = responseData?.count ?? responseData?.total ?? items.length;
+      const currentLimit = responseData?.limit ?? limitParam ?? 20;
+      const totalPages =
+        responseData?.totalPages ?? Math.max(1, Math.ceil(total / currentLimit));
+
+      data.value = items;
+      summary.value = responseData?.summary;
 
       pagination.value = {
         ...pagination.value,
-        page: responseData.page,
-        limit: responseData.limit,
-        totalPages: responseData.totalPages,
-        hasNext: responseData.hasNext,
-        hasPrev: responseData.hasPrev,
-        total: responseData.total,
+        page: responseData?.page ?? pageParam ?? 1,
+        limit: currentLimit,
+        totalPages,
+        hasNext: responseData?.hasNext ?? Boolean(responseData?.next),
+        hasPrev: responseData?.hasPrev ?? Boolean(responseData?.previous),
+        total,
       };
     } finally {
       loading.value = false;
     }
+  };
+
+  const setData = (rawResponse: any) => {
+    const responseData = props.keys
+      ? rawResponse?.[props.keys] ?? rawResponse
+      : rawResponse;
+    const items = Array.isArray(responseData)
+      ? responseData
+      : (responseData?.results ?? responseData?.items ?? []);
+    const total = responseData?.count ?? responseData?.total ?? items.length;
+    const currentLimit =
+      responseData?.limit ?? unref(props.limit) ?? pagination.value.limit ?? 20;
+    const totalPages =
+      responseData?.totalPages ?? Math.max(1, Math.ceil(total / currentLimit));
+
+    data.value = items;
+    if (responseData?.summary !== undefined) {
+      summary.value = responseData.summary;
+    }
+    pagination.value = {
+      ...pagination.value,
+      page: responseData?.page ?? 1,
+      limit: currentLimit,
+      totalPages,
+      hasNext: responseData?.hasNext ?? Boolean(responseData?.next),
+      hasPrev: responseData?.hasPrev ?? Boolean(responseData?.previous),
+      total,
+    };
   };
 
   onMounted(() => {
@@ -86,6 +122,7 @@ const useFetchData = (props: TPagination) => {
 
   return {
     fetchData,
+    setData,
     data,
     loading,
     pagination,

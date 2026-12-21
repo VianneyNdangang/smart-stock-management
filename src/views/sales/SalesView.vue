@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="flex flex-col gap-3">
     <PageHeader
       :title="t('menu.sales')"
@@ -13,33 +13,35 @@
     <div class="flex justify-center items-center flex-col md:flex-row gap-3">
       <DataSommary
         :title="t('sales.summary.orders')"
-        :value="pagination.total"
+        :value="pagination?.total"
         state="primary"
         :icon="IconShoppingCart"
       />
       <DataSommary
         :title="t('sales.summary.pending')"
-        :value="pagination.total"
+        :value="pagination?.total"
         state="warning"
         :icon="IconClock"
       />
       <DataSommary
         :title="t('sales.summary.completed')"
-        :value="pagination.total"
+        :value="pagination?.total"
         state="success"
         :icon="IconCircleCheck"
       />
       <DataSommary
         :title="t('sales.summary.cancelled')"
-        :value="pagination.total"
+        :value="pagination?.total"
         state="danger"
         :icon="IconCircleX"
       />
     </div>
     <FilterBar
-      searchEndPoint="batch"
-      searchProperty="batchName"
-      routeName="category_detail"
+      searchEndPoint="orders"
+      searchProperty="orderNumber"
+      routeName="sale_detail"
+      @results="store.setSearchResults"
+      @clear="() => store.fetchOrders(1)"
     >
       <SalesFilter />
     </FilterBar>

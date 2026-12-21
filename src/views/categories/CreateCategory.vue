@@ -1,103 +1,71 @@
 <template>
-  <div v-if="isOpen">
-    <Modal>
-      <Card w="xl">
-        <div class="max-h-md md:max-h-2xl md:min-w-xl p-5">
-          <h1 class="text-2xl font-bold text-(--text-secondary)">
-            {{ props.category ? `Modify Category` : `New Category` }}
-          </h1>
-          <div class="flex flex-col items-center w-full">
-            <div
-              v-if="!props.category"
-              class="flex items-center w-full mt-4"
-              :class="isLevel2 ? `justify-end` : `justify-between`"
-            >
-              <p v-if="!isLevel2" class="text-lg font-semibold">
-                Switch to have the Level 2 category form
-              </p>
-              <Switch
-                v-model="isLevel2"
-                :activeIcon="IconCircleNumber2"
-                :inactiveIcon="IconCircleNumber1"
-              />
-            </div>
-            <form @submit.prevent="onSubmit()" class="mt-4 w-full">
-              <section>
-                <!-- <p class="text-xs text-(--secondary) font-semibold">Informations</p> -->
-                <div class="flex flex-col justify-center items-center gap-2">
-                  <Combobox
-                    endpoint="categories"
-                    optionLabel="name"
-                    optionValue="id"
-                    v-model="parentId"
-                    name="parentId"
-                    label="Parent name"
-                    placeholder="Select a parent name"
-                    :error="errors.parentId"
-                  />
-                  <Input
-                    placeholder="Category Name"
-                    type="text"
-                    name="name"
-                    label="category Name"
-                    v-model="name"
-                    :error="errors.name"
-                  />
-                  <Textarea
-                    placeholder="Description"
-                    type="text"
-                    name="Description"
-                    label="Description"
-                    v-model="description"
-                    :error="errors.description"
-                  />
-                </div>
-              </section>
-              <div class="flex justify-end items-center gap-3 w-full mt-8">
-                <Button
-                  name="cancel"
-                  variant="secondary"
-                  type="button"
-                  label="Cancel"
-                  w="40"
-                  :click="
-                    () => {
-                      emit('close');
-                      resetForm();
-                    }
-                  "
-                />
-                <Button
-                  name="creat"
-                  variant="primary"
-                  type="submit"
-                  :label="props.category ? `Modify` : `Creat`"
-                  w="40"
-                  :loading="loading"
-                />
-              </div>
-            </form>
-          </div>
-        </div>
-      </Card>
-    </Modal>
-  </div>
+  <Modal
+    v-model="open"
+    :title="isEdit ? 'Modifier la catégorie' : 'Nouvelle catégorie'"
+    :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-folder-plus'"
+    :confirm-label="isEdit ? t('form.update') : t('form.create')"
+    :confirm-loading="submitting"
+    form-id="category-form"
+    :ui="{ content: 'sm:max-w-lg' }"
+  >
+    <UForm
+      id="category-form"
+      :schema="createCategorySchema"
+      :state="state"
+      class="space-y-4"
+      @submit="onSubmit"
+    >
+      <div
+        v-if="!isEdit"
+        class="flex items-center justify-between py-1"
+      >
+        <span class="text-sm font-medium text-(--text-primary)">
+          Catégorie de niveau 2 (sous-catégorie)
+        </span>
+        <Switch v-model="state.isLevel2" name="isLevel2" />
+      </div>
+
+      <Combobox
+        v-if="state.isLevel2"
+        endpoint="categories"
+        optionLabel="name"
+        optionValue="id"
+        v-model="state.parentId"
+        name="parentId"
+        label="Catégorie parente"
+        placeholder="Sélectionnez une catégorie parente"
+      />
+
+      <Input
+        v-model="state.name"
+        type="text"
+        name="name"
+        label="Nom de la catégorie"
+        placeholder="Ex: Électronique"
+      />
+
+      <Textarea
+        v-model="state.description"
+        name="description"
+        label="Description"
+        placeholder="Décrivez brièvement cette catégorie"
+      />
+    </UForm>
+  </Modal>
 </template>
+
 <script setup lang="ts">
-import { useForm } from "vee-validate";
-import { toTypedSchema } from "@vee-validate/zod";
+import { computed, reactive, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import { useToast } from "@nuxt/ui/composables";
+import type { FormSubmitEvent } from "@nuxt/ui";
 import Input from "@/components/input/Input.vue";
-import Button from "@/components/button/Button.vue";
 import Modal from "@/components/molecules/Modal.vue";
-import Card from "@/components/card/Card.vue";
-import { usecategoriesStore } from "@/store/categoryStore";
-import { createCategorySchema } from "@/handler/categoriesHandler.ts";
-import { ref } from "vue";
-import Textarea from "@/components/texterea/Textarea.vue";
 import Combobox from "@/components/combobox/Combobox.vue";
 import Switch from "@/components/switch/Switch.vue";
-import { IconCircleNumber1, IconCircleNumber2 } from "@tabler/icons-vue";
-import { useToastStore } from "@/store/toastStore";
+import Textarea from "@/components/texterea/Textarea.vue";
+import { usecategoriesStore } from "@/store/categoryStore";
+import { createCategorySchema } from "@/handler/categoriesHandler.ts";
 
 const props = defineProps<{
   category?: any;
@@ -107,56 +75,79 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: "close"): void;
 }>();
-const { defineField, errors, handleSubmit, resetForm } = useForm({
-  validationSchema: toTypedSchema(createCategorySchema),
-  initialValues: {
-    name: props.category ? props.category.name : "",
-    description: props.category ? props.category.description : "",
-    parentId: props.category?.level === 2 ? props.category.parentId : "",
-    isLevel2: false,
+
+const store = usecategoriesStore();
+const toast = useToast();
+const { t } = useI18n();
+const submitting = ref(false);
+
+const isEdit = computed(() => !!props.category?.id);
+
+const open = computed({
+  get: () => props.isOpen,
+  set: (value: boolean) => {
+    if (!value) emit("close");
   },
 });
-const store = usecategoriesStore();
-const [name] = defineField("name");
-const [description] = defineField("description");
-const [parentId] = defineField("parentId");
-const [isLevel2] = defineField("isLevel2");
-const loading = ref(false);
-const toast = useToastStore();
 
-const onSubmit = handleSubmit(async (values) => {
-  loading.value = true;
-  const data = ref();
-  try {
-    if (values.isLevel2) {
-      data.value = {
-        name: values.name,
-        description: values.description,
-        parentId: values.parentId,
-      };
-    } else {
-      data.value = {
-        name: values.name,
-        description: values.description,
-      };
-    }
-    store.createCategory(data.value, props.category?.id);
-    store.fetchCategories();
-    emit("close");
-    resetForm();
-    toast.show(
-      "Operation effectuée avec succes",
-      "success",
-      "La categorie " + data.value.name + " a ete créé avec succes",
-    );
-  } catch (error) {
-    toast.show(
-      "Erreur",
-      "danger",
-      "Une erreure est survenue lors de la creation",
-    );
-  } finally {
-    loading.value = false;
-  }
+const emptyState = () => ({
+  name: "",
+  description: "",
+  parentId: "",
+  isLevel2: false,
 });
+
+const state = reactive(emptyState());
+
+watch(
+  () => [props.isOpen, props.category],
+  () => {
+    if (!props.isOpen) return;
+    Object.assign(state, emptyState(), {
+      name: props.category?.name ?? "",
+      description: props.category?.description ?? "",
+      parentId:
+        props.category?.level === 2
+          ? (props.category?.parentId ?? props.category?.parent?.id ?? "")
+          : "",
+      isLevel2: props.category?.level === 2,
+    });
+  },
+  { immediate: true },
+);
+
+async function onSubmit(event: FormSubmitEvent<any>) {
+  submitting.value = true;
+  const payload = event.data.isLevel2
+    ? {
+        name: event.data.name,
+        description: event.data.description,
+        parent_id: event.data.parentId,
+      }
+    : {
+        name: event.data.name,
+        description: event.data.description,
+      };
+
+  try {
+    await store.createCategory(payload, props.category?.id);
+    toast.add({
+      title: isEdit.value
+        ? `La catégorie ${payload.name} a été modifiée`
+        : `La catégorie ${payload.name} a été créée`,
+      color: "success",
+      icon: "i-tabler-circle-check",
+    });
+    await store.fetchCategories(1);
+    emit("close");
+  } catch {
+    toast.add({
+      title: "Une erreur est survenue lors de l'opération",
+      color: "error",
+      icon: "i-tabler-alert-circle",
+    });
+  } finally {
+    submitting.value = false;
+  }
+}
 </script>

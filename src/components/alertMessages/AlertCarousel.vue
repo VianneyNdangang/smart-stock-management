@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="messages.length"
+    v-if="currentAlert"
     class="w-full"
     @mouseenter="pauseRotation"
     @mouseleave="resumeRotation"
@@ -11,9 +11,9 @@
     >
       <AlertMessage
         :key="currentIndex"
-        :type="messages[currentIndex].type"
-        :title="messages[currentIndex].title"
-        :message="messages[currentIndex].message"
+        :type="currentAlert.type"
+        :title="currentAlert.title"
+        :message="currentAlert.message"
         :closable="false"
       />
     </Transition>
@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import AlertMessage from "./AlertMessage.vue";
 
 type AlertType = "success" | "danger" | "warning" | "info";
@@ -37,31 +37,30 @@ const props = defineProps<{
 }>();
 
 const currentIndex = ref(0);
+const currentAlert = computed(() => props.messages[currentIndex.value]);
 
 let timeout: ReturnType<typeof setTimeout> | null = null;
-
-const nextAlert = () => {
-  currentIndex.value =
-    (currentIndex.value + 1) % props.messages.length;
-
-  startRotation();
-};
-
-const startRotation = () => {
-  clearRotation();
-
-  if (props.messages.length <= 1) return;
-
-  timeout = setTimeout(() => {
-    nextAlert();
-  }, 10000);
-};
 
 const clearRotation = () => {
   if (timeout) {
     clearTimeout(timeout);
     timeout = null;
   }
+};
+
+const nextAlert = () => {
+  if (!props.messages.length) return;
+  currentIndex.value = (currentIndex.value + 1) % props.messages.length;
+  startRotation();
+};
+
+const startRotation = () => {
+  clearRotation();
+  if (props.messages.length <= 1) return;
+
+  timeout = setTimeout(() => {
+    nextAlert();
+  }, 10000);
 };
 
 const pauseRotation = () => {
@@ -71,6 +70,21 @@ const pauseRotation = () => {
 const resumeRotation = () => {
   startRotation();
 };
+
+watch(
+  () => props.messages.length,
+  (length) => {
+    if (length === 0) {
+      currentIndex.value = 0;
+      clearRotation();
+      return;
+    }
+    if (currentIndex.value >= length) {
+      currentIndex.value = 0;
+    }
+    startRotation();
+  },
+);
 
 onMounted(() => {
   startRotation();

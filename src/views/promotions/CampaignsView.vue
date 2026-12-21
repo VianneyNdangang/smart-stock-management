@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="flex flex-col gap-3 transition-all duration-300"
-    :class="rSidebarStore.isSidebar ? `pl-20` : ``"
-  >
+  <div class="flex flex-col gap-3 transition-all duration-300">
     <PageHeader
       :title="t(`menu.campaigns`)"
       :subtitle="t('campaigns.subtitle')"
@@ -11,6 +8,7 @@
           await campaignStore.fetchCampaigns();
         }
       "
+      :new="newCampaign"
       :loading="campaignStore.loading"
     />
     <div
@@ -39,6 +37,8 @@
       searchEndPoint="campaign"
       searchProperty="campaignName"
       routeName="campaign_detail"
+      @results="campaignStore.setSearchResults"
+      @clear="() => campaignStore.fetchCampaigns(1)"
     >
       <div class="w-full flex justify-end">
         <Button
@@ -78,6 +78,11 @@
   <RightSideBare>
     <CampaignsFilter />
   </RightSideBare>
+
+  <CreateCampaign
+    :isOpen="isCreateCampaign"
+    @close="isCreateCampaign = false"
+  />
 </template>
 <script setup lang="ts">
 import { ref, onMounted, h, computed, onUnmounted } from "vue";
@@ -90,7 +95,9 @@ import {
   IconEye,
   IconPlanet,
   IconPlanetOff,
+  IconPlus,
 } from "@tabler/icons-vue";
+import CreateCampaign from "./CreateCampaign.vue";
 import DataTable from "@/components/dataTable/DataTable.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
@@ -119,13 +126,20 @@ const rSidebarStore = useRSidebarStore();
 const { campaigns } = storeToRefs(campaignStore);
 const { pagination } = storeToRefs(campaignStore);
 const isLoading = ref<boolean>(false);
+const isCreateCampaign = ref(false);
 const router = useRouter();
 
+const newCampaign = {
+  label: t("campaigns.new"),
+  action: () => (isCreateCampaign.value = true),
+  icon: IconPlus,
+};
+
 const activecampaigns = computed(() =>
-  campaigns.value?.filter((u: any) => u.active),
+  campaigns.value?.filter((u: any) => u.active) ?? [],
 );
 const noncampaigns = computed(() =>
-  campaigns.value.filter((u: any) => !u.active),
+  campaigns.value?.filter((u: any) => !u.active) ?? [],
 );
 
 const handlePageChange = async (page: number) => {

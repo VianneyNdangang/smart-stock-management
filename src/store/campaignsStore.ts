@@ -8,7 +8,7 @@ export const useCampaignsStore = defineStore("campaigns", () => {
   const filters = ref<any>(undefined)
   const page = ref(1);
   const limit = ref(20);
-  const { data, fetchData, pagination, loading } = useFetchData({
+  const { data, fetchData, setData, pagination, loading } = useFetchData({
     limit,
     page,
     url: "campaign",
@@ -24,12 +24,12 @@ export const useCampaignsStore = defineStore("campaigns", () => {
     await fetchData();
   };
 
-   const filterCampaigns = (values: any) => {
+   const filterCampaigns = async (values: any) => {
     const filterData = {
       startDate: values?.startDate || undefined,
       endDate: values?.endDate || undefined,
       type: values?.type || undefined,
-      status: values?.status || undefined,
+      status: values?.status && values.status !== "all" ? values.status : undefined,
     };
    
     filters.value = filterData;
@@ -40,7 +40,7 @@ export const useCampaignsStore = defineStore("campaigns", () => {
 
     page.value = 1;
 
-    fetchData();
+    await fetchData();
   };
 
 
@@ -59,6 +59,7 @@ export const useCampaignsStore = defineStore("campaigns", () => {
 
   return {
     fetchCampaigns,
+    setSearchResults: setData,
     campaigns,
     loading,
     createCampaigns,

@@ -1,12 +1,12 @@
 <template>
-  <span
-    class="inline-flex h-7 items-center justify-center rounded border px-3 text-xs font-semibold leading-none whitespace-nowrap"
-    :class="[
-      variants[props.type],
-    ]"
+  <UBadge
+    :color="badgeColors[props.type] ?? 'neutral'"
+    variant="soft"
+    size="sm"
+    class="whitespace-nowrap"
   >
     {{ props.message }}
-  </span>
+  </UBadge>
 </template>
 
 <script setup lang="ts">
@@ -15,10 +15,10 @@ const props = defineProps<{
   type: "danger" | "success" | "primary" | "warning" | string;
 }>();
 
-const variants: any = {
-  danger: "text-(--danger) bg-(--danger)/10 border-(--danger)/40",
-  success: "text-(--success) bg-(--success)/10 border-(--success)/40",
-  primary: "text-(--primary) bg-(--primary)/10 border-(--primary)/40",
-  warning: "text-(--warning) bg-(--warning)/10 border-(--warning)/40",
-} as const;
+const badgeColors: Record<string, 'error' | 'success' | 'primary' | 'warning' | 'neutral'> = {
+  danger: 'error',
+  success: 'success',
+  primary: 'primary',
+  warning: 'warning',
+};
 </script>

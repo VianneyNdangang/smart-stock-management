@@ -11,30 +11,50 @@
       :new="newCategory"
       :loading="store.loading"
     />
-    <div
-      class="flex justify-center md:justify-end items-center flex-col md:flex-row gap-3"
-    >
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
       <DataSommary
-        title="Total categories"
-        :value="pagination?.total"
+        :title="t('categories.summary.active')"
+        :value="summary?.total_active ?? 0"
+        state="success"
+        :icon="IconCircleCheck"
+      />
+      <DataSommary
+        :title="t('categories.summary.inactive')"
+        :value="summary?.total_inactive ?? 0"
+        state="danger"
+        :icon="IconCircleX"
+      />
+      <DataSommary
+        :title="t('categories.summary.root')"
+        :value="summary?.total_root ?? 0"
         state="primary"
+        :icon="IconFolders"
       />
       <DataSommary
-        title="Total categories Level 1"
-        :value="categories?.length"
+        :title="t('categories.summary.withChildren')"
+        :value="summary?.total_with_children ?? 0"
         state="warning"
+        :icon="IconFolderPlus"
       />
       <DataSommary
-        title="Total categories Level 2"
-        :value="categories?.filter((u: any) => u.level === 2)?.length"
-        state="warning"
+        :title="t('categories.summary.withoutChildren')"
+        :value="summary?.total_without_children ?? 0"
+        state="primary"
+        :icon="IconFolder"
       />
-      <!-- <DataSommary title="Total Foot Workers" :value="categories.filter((u: any)=>u.role === 'FootWorker').length" state="success" /> -->
-    </div>
+      <DataSommary
+        :title="t('categories.summary.maxLevel')"
+        :value="summary?.max_level ?? 0"
+        state="warning"
+        :icon="IconStack2"
+      />
+    </section>
     <FilterBar
       searchEndPoint="categories"
       searchProperty="name"
       routeName="category_detail"
+      @results="store.setSearchResults"
+      @clear="() => store.fetchCategories(1)"
     >
       <CategoriesFilter />
     </FilterBar>
@@ -42,13 +62,18 @@
       <!-- <LoadingView v-if="" /> -->
       <div class="flex flex-col gap-3">
         <div
-          v-if="categories.length > 0"
+          v-if="store.loading"
           class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 gap-3 w-full"
         >
-          <div v-if="store.loading" v-for="i in 20" :key="i">
+          <div v-for="i in 20" :key="i">
             <CategoryCardSkeleton />
           </div>
-          <div v-else v-for="category in categories">
+        </div>
+        <div
+          v-else-if="categories?.length > 0"
+          class="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 gap-3 w-full"
+        >
+          <div v-for="category in categories" :key="category.id">
             <CategoryCard
               :category="category"
               :editeHandler="() => editeHandler(category)"
@@ -66,17 +91,30 @@
           @changePage="handlePageChange"
           :totalPages="pagination?.totalPages"
           :page="pagination?.page"
-          :hasNext="pagination.hasNext"
+          :hasNext="pagination?.hasNext"
           :hasPrev="pagination?.hasPrev"
         />
       </div>
     </div>
   </div>
+  <CreateCategory
+    :category="categoryEdit"
+    :isOpen="isCreateCat"
+    @close="() => { isCreateCat = false; categoryEdit = null; }"
+  />
 </template>
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import { IconFolderPlus } from "@tabler/icons-vue";
+import {
+  IconCircleCheck,
+  IconCircleX,
+  IconFolder,
+  IconFolderPlus,
+  IconFolders,
+  IconStack2,
+} from "@tabler/icons-vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import { usecategoriesStore } from "@/store/categoryStore";
 import { storeToRefs } from "pinia";
@@ -86,6 +124,7 @@ import CategoryCardSkeleton from "@/components/skeleton/CategoryCardSkeleton.vue
 import FilterBar from "@/components/filterBar/FilterBar.vue";
 import CategoriesFilter from "./CategoriesFilter.vue";
 import EmptyState from "@/components/empty/EmptyState.vue";
+import CreateCategory from "./CreateCategory.vue";
 
 const isCreateCat = ref(false);
 const newCategory = {
@@ -97,8 +136,8 @@ const newCategory = {
 const categoryEdit = ref();
 // const categoryDetail = ref();
 const store = usecategoriesStore();
-const { categories } = storeToRefs(store);
-const { pagination } = storeToRefs(store);
+const { categories, pagination, summary } = storeToRefs(store);
+const { t } = useI18n();
 
 const handlePageChange = async (page: number) => {
   await store.fetchCategories(page);

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
-import { IconArrowLeft } from "@tabler/icons-vue";
 
 const router = useRouter();
 
@@ -10,19 +9,15 @@ const goBack = () => {
 </script>
 
 <template>
-  <div class="w-full bg-(--surface) p-3 z-40 sticky top-20 mb-3">
-     <button
-    type="button"
-    @click="goBack"
-    class="cursor-pointer flex items-center gap-2 text-sm
-           text-(--text-secondary)
-           transition-colors
-           hover:text-(--text-primary)
-           font-bold"     
-  >
-    <IconArrowLeft :size="18" />
-    <span>Back</span>
-  </button>
+  <div class="sticky top-16 z-20 mb-3 -mx-3 border-b border-(--border) bg-(--surface)/95 px-3 py-2 backdrop-blur sm:-mx-5 sm:px-5 lg:-mx-6 lg:px-6">
+    <UButton
+      type="button"
+      color="neutral"
+      variant="ghost"
+      icon="i-tabler-arrow-left"
+      label="Back"
+      class="font-bold"
+      @click="goBack"
+    />
   </div>
- 
 </template>

@@ -1,113 +1,129 @@
 <template>
-  <div class="relative flex w-full flex-col gap-2">
-    <InputGroup
-      v-model="searchQuery"
-      :placeholder="t('datatable.filterPlaceholder')"
-      :label="t('datatable.search')"
-      :icon="IconSearch"
-      @input="onInput"
-      :loading="loading"
-      :click="
-        () => {
-          if (searchQuery === '') {
-            return;
-          } else {
-            handleSearch(query);
-          }
-        }
-      "
-    />
-
-    <Transition
-      enter-active-class="transition-all duration-200 ease-out"
-      enter-from-class="opacity-0 -translate-y-2 scale-95"
-      enter-to-class="opacity-100 translate-y-0 scale-100"
-      leave-active-class="transition-all duration-150 ease-in"
-      leave-from-class="opacity-100 translate-y-0 scale-100"
-      leave-to-class="opacity-0 -translate-y-2 scale-95"
-    >
-      <div
-        v-if="searchQuery !=''"
-        class="absolute z-100 left-0 top-full mt-2 w-full max-h-96 bg-(--card) shadow-md overflow-scroll"
+  <div class="flex w-full flex-col gap-1">
+    <UFieldGroup class="w-full">
+      <UInput
+        v-model="searchQuery"
+        type="search"
+        icon="i-tabler-search"
+        :placeholder="props.placeholder || t('datatable.filterPlaceholder')"
+        class="w-full h-8"
+        @keydown.enter.prevent="triggerImmediateSearch"
+        @keydown.escape="clearSearch"
       >
-        <Card>
-          <div
-          v-if="items.length > 0"
-            v-for="item in items"
-            :key="item.id"
-            class="group flex w-full cursor-pointer items-center gap-3 border-b border-(--border) px-3 py-2.5 transition-all duration-200 last:border-b-0 hover:translate-x-1 hover:bg-(--hover)"
-            @click="() => handleNavigate(item?.id)"
-          >
-            <span
-              class="truncate transition-colors duration-200 group-hover:text-(--primary)"
-            >
-              {{ item[props.property] }}
-            </span>
-          </div>
-          <div v-else-if="loading === false" class="w-full flex justify-center items-center text-(--text-muted)">
-       {{ 'Donnee introuvable' }}
-          </div>
-        </Card>
-      </div>
-    </Transition>
+        <template v-if="searchQuery" #trailing>
+          <UButton
+            type="button"
+            color="neutral"
+            variant="link"
+            size="xs"
+            icon="i-tabler-x"
+            aria-label="Effacer la recherche"
+            @click="clearSearch"
+          />
+        </template>
+      </UInput>
+
+      <UButton
+        type="button"
+        color="secondary"
+        variant="solid"
+        icon="i-tabler-search"
+        :loading="loading"
+        :aria-label="t('datatable.search')"
+        @click="triggerImmediateSearch"
+      >
+        <span class="hidden sm:inline">{{ t('datatable.search') }}</span>
+      </UButton>
+    </UFieldGroup>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import InputGroup from "../input/InputGroup.vue";
-import { IconSearch } from "@tabler/icons-vue";
-import Card from "../card/Card.vue";
+import { onBeforeUnmount, ref, watch } from "vue";
 import { apiClient } from "@/store/api.ts";
-import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 
 const props = defineProps<{
   endpoint: string;
-  property: string;
-  routeName: string;
+  property?: string;
+  routeName?: string;
+  placeholder?: string;
 }>();
 
-const router = useRouter();
-const searchQuery = ref("");
-const query = ref("");
-const items = ref<any[]>([]);
-const loading = ref(false);
-let timeoutId: ReturnType<typeof setTimeout> | null = null;
+const emit = defineEmits<{
+  (e: "search", query: string): void;
+  (e: "results", data: any, query: string): void;
+  (e: "clear"): void;
+}>();
+
 const { t } = useI18n();
 
-const handleSearch = async (query: any) => {
+const searchQuery = ref("");
+const loading = ref(false);
+let timeoutId: ReturnType<typeof setTimeout> | null = null;
+let requestSequence = 0;
+
+const executeSearch = async (query: string) => {
+  const currentRequest = ++requestSequence;
   loading.value = true;
+  emit("search", query);
+
   try {
-    const response = await apiClient(
-      `/${props.endpoint}?search=${encodeURIComponent(query)}`,
-    );
-    items.value = response.data.items;
+    const endpoint = props.endpoint.replace(/^\/+/, "");
+    const response = await apiClient.get(`/${endpoint}`, {
+      params: { search: query },
+    });
+    if (currentRequest !== requestSequence) return;
+    emit("results", response.data, query);
+  } catch {
+    if (currentRequest === requestSequence) {
+      emit("results", { results: [], items: [], count: 0, total: 0, totalPages: 1, page: 1, hasNext: false, hasPrev: false }, query);
+    }
   } finally {
-    loading.value = false;
+    if (currentRequest === requestSequence) {
+      loading.value = false;
+    }
   }
 };
 
-const onInput = () => {
-  loading.value = true;
+watch(searchQuery, (raw) => {
   if (timeoutId !== null) {
     clearTimeout(timeoutId);
+    timeoutId = null;
   }
-  query.value = searchQuery.value.trim();
 
-  if (!searchQuery.value.trim()) {
-    items.value = [];
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    requestSequence++;
     loading.value = false;
+    emit("clear");
     return;
   }
 
-  timeoutId = setTimeout(async () => {
-    await handleSearch(searchQuery.value.trim());
-  }, 1000);
+  loading.value = true;
+  timeoutId = setTimeout(() => {
+    void executeSearch(trimmed);
+  }, 350);
+});
+
+const triggerImmediateSearch = () => {
+  if (timeoutId !== null) {
+    clearTimeout(timeoutId);
+    timeoutId = null;
+  }
+  const trimmed = searchQuery.value.trim();
+  if (!trimmed) return;
+  void executeSearch(trimmed);
 };
-const handleNavigate = (param: string) => {
-  router.push({ name: props.routeName, params: { id: param } });
-  items.value = [];
+
+const clearSearch = () => {
+  if (!searchQuery.value) return;
   searchQuery.value = "";
 };
+
+onBeforeUnmount(() => {
+  if (timeoutId !== null) {
+    clearTimeout(timeoutId);
+  }
+});
 </script>

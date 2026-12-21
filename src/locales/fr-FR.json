@@ -7,6 +7,10 @@
     "title": "Éléments",
     "listOf": "Liste de",
     "noData": "Aucune donnée",
+    "emptyDescription": "Aucun élément à afficher pour le moment.",
+    "loading": "Chargement...",
+    "showing": "Affichage de {from} à {to} sur {total} éléments",
+    "clearSearch": "Effacer la recherche",
     "filterPlaceholder": "Rechercher...",
     "selectAll": "Tout sélectionner",
     "search": "Recherche",
@@ -36,7 +40,25 @@
     "profile": "Profil",
     "updateProfile": "Mettre à jour le profil",
     "logout": "Se déconnecter",
-    "language": "Langue"
+    "language": "Langue",
+    "theme": "Changer le thème",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "collapseSidebar": "Réduire le menu",
+    "expandSidebar": "Développer le menu"
+  },
+  "user": {
+    "username": "Nom d'utilisateur",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "email": "E-mail",
+    "role": {
+      "admin": "Administrateur",
+      "categoryManager": "Gestionnaire de catégories",
+      "footWorker": "Ouvrier",
+      "maintainer": "Mainteneur"
+    },
+    "phone": "Téléphone"
   },
   "form": {
     "first_name": "Prénom",
@@ -87,10 +109,22 @@
     "transits": "Transits",
     "settings": "Paramètres"
   },
+  "categories": {
+    "summary": {
+      "active": "Catégories actives",
+      "inactive": "Catégories inactives",
+      "root": "Catégories principales",
+      "withChildren": "Catégories avec sous-catégories",
+      "withoutChildren": "Catégories sans sous-catégorie",
+      "maxLevel": "Niveau maximal"
+    }
+  },
   "products": {
     "subtitle": "Gérez votre catalogue de produits, tarifs et informations de stock.",
     "summary": {
-      "total": "Total des produits",
+      "active": "Produits actifs",
+      "inactive": "Produits inactifs",
+      "variants": "Variantes totales",
       "nonPerishable": "Produits non périssables",
       "perishable": "Produits périssables"
     },

@@ -78,12 +78,12 @@ import { IconFilter } from "@tabler/icons-vue";
 import { toTypedSchema } from "@vee-validate/zod";
 import { storeToRefs } from "pinia";
 import { useForm } from "vee-validate";
-import { ref } from "vue";
+import { ref, watch } from "vue";
 
 const store = useproductStore();
 const { pagination } = storeToRefs(store);
 
-const { defineField, handleSubmit } = useForm({
+const { defineField, handleSubmit, values } = useForm({
   validationSchema: toTypedSchema(filterProductSchema),
   initialValues: {
     is_active: "all" ,
@@ -93,19 +93,25 @@ const { defineField, handleSubmit } = useForm({
   },
 });
 const [is_active] = defineField("is_active");
-// const [name] = defineField("name");
 const [is_perishable] = defineField("is_perishable");
 const [limit] = defineField("limit");
 
 const loading = ref(false);
 
-const onSubmit = handleSubmit(async(values) => {
+const applyFilters = async () => {
   loading.value = true;
   try {
-    await store.filterProducts(values);
-  } catch (error) {
+    await store.filterProducts({ ...values });
   } finally {
     loading.value = false;
   }
+};
+
+watch([is_active, is_perishable, limit], () => {
+  void applyFilters();
+});
+
+const onSubmit = handleSubmit(async () => {
+  await applyFilters();
 });
 </script>

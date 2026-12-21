@@ -12,6 +12,7 @@ Langage: TypeScript
 Build tool: Vite 8
 Gestionnaire de paquets: npm
 Style: Tailwind CSS 4
+Bibliotheque UI: Nuxt UI 4.13.2, utilisee avec Vue + Vite sans migration vers Nuxt
 Architecture: SPA (Single Page Application)
 Mode d'entree: src/main.ts
 Point HTML: index.html
@@ -48,9 +49,19 @@ Vite 8.1.1:
 - compilation de production
 - alias source
 - plugin Vue
-- plugin Tailwind CSS
+- plugin Vite Nuxt UI
+- integration Tailwind CSS 4
 - lazy loading des pages
 - generation de chunks par route et par librairie
+
+Nuxt UI 4.13.2:
+- plugin Vite @nuxt/ui/vite avec detection des composants
+- plugin Vue @nuxt/ui/vue-plugin
+- theme et palette configurable via options Vite
+- color mode Nuxt UI desactive; le theme Pinia de l'application controle .dark
+- composants auto-detectes et declarations TypeScript generees
+- integration sans Nuxt framework, conserve Vue Router et Vite
+- composants partages migres: boutons, cartes, badges, champs, select, select menu, checkbox, switch, modal, drawer, pagination, tableau, alertes/toasts
 
 Tailwind CSS 4.3.2:
 - plugin @tailwindcss/vite
@@ -138,6 +149,7 @@ vue-tsc 3.3.5:
 ------------------------------
 Dependencies:
 - @kalimahapps/vue-icons
+- @nuxt/ui
 - @tabler/icons-vue
 - @tailwindcss/vite
 - @vee-validate/zod
@@ -226,7 +238,7 @@ src/App.vue:
 
 vite.config.ts:
 - plugin Vue
-- plugin Tailwind
+- plugin Nuxt UI pour Vite
 - alias @ vers src/
 
 tsconfig.app.json:
@@ -241,8 +253,18 @@ shims-vue.d.ts:
 
 src/style.css:
 - styles globaux
+- import Tailwind CSS et Nuxt UI
 - variables CSS du theme
 - directives Tailwind
+
+src/main.ts:
+- enregistre le plugin Vue Nuxt UI
+
+src/App.vue:
+- enveloppe l'application avec UApp pour les overlays et services Nuxt UI
+
+index.html:
+- racine #app isolee pour les couches overlay de Nuxt UI
 
 8. ARCHITECTURE ROUTEUR
 -----------------------
@@ -1107,5 +1129,32 @@ vite.config.ts
 - les erreurs 401 doivent rediriger vers login
 - les pages protegees doivent verifier les roles
 - les vues doivent rester chargees paresseusement
+
+32. INTEGRATION NUXT UI
+-----------------------
+Nuxt UI est utilise comme bibliotheque Vue autonome via son integration officielle Vite. Le projet reste une SPA Vue 3 + Vite et n'utilise pas Nuxt runtime, Nuxt pages ou SSR Nuxt.
+
+Configuration:
+- vite.config.ts: plugin @nuxt/ui/vite, detection des composants, palette blue/amber/green/red et colorMode=false
+- src/main.ts: plugin @nuxt/ui/vue-plugin
+- src/style.css: @import "@nuxt/ui" apres Tailwind
+- src/App.vue: UApp enveloppe MainLayourt et ToastContainer
+- index.html: classe isolate sur #app
+- tsconfig.app.json: inclut les declarations auto-imports.d.ts et components.d.ts
+- .gitignore: ignore ces declarations generees
+
+Composants de Nuxt UI utilises dans les wrappers:
+- UApp pour les services globaux et couches overlay
+- UButton, UCard et UBadge
+- UFormField, UInput et USelect
+- USelectMenu pour les recherches distantes et multiselect
+- UCheckbox et USwitch
+- UModal et USlideover
+- UPagination et UTable (TanStack Table)
+- UAlert pour les notifications
+
+Les pages utilisent toujours les wrappers locaux afin de conserver les contrats de props existants. Les fonctions propres au domaine (graphiques, cartes produit, squelettes et navigation) restent des composants applicatifs.
+
+Nuxt UI active experimental.componentDetection pour ne generer que les styles des composants detectes. Le build observé signale 24 composants et produit environ 119 kB de CSS minifie (17 kB gzip).
 
 Fin de la documentation technique.

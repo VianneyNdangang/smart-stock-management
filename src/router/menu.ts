@@ -17,7 +17,9 @@ import { computed } from "vue";
 
 export const MenuList = computed(() => {
 const authStore = useProfileStore();
-  const role = String(authStore.connectedUser?.role ?? "").toLowerCase();
+  const role = String(authStore.connectedUser?.role ?? "")
+    .toLowerCase()
+    .replace(/\s+/g, "");
   return [
     {
       label: "menu.components",
@@ -29,7 +31,7 @@ const authStore = useProfileStore();
     },
     {
       label: "menu.dashboard",
-      path: "/",
+      path: "/dashboard",
       icon: IconDashboard,
       name: "dashboard",
       allow: ["admin", "categorymanager"].includes(role),

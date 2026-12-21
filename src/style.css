@@ -1,8 +1,10 @@
 @import "tailwindcss";
+@import "@nuxt/ui";
 
 /* ============================
    LIGHT THEME
 ============================ */
+
 
 :root {
   /* Layout */
@@ -48,7 +50,8 @@
   --sidebar-border: #e2e8f0;
 
   /* Radius */
-  --radius: 0.5rem;
+  --radius: 0.1rem;
+  
 
   /*Skeleton*/
   --skeleton: #e5e7eb;
@@ -158,6 +161,42 @@
   }
 }
 
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible,
+[role="combobox"]:focus,
+[role="combobox"]:focus-visible {
+  outline: none;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-inset-ring-shadow: inset 0 0 0 1px var(--border);
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+select:not(:disabled),
+summary,
+[role="combobox"]:not([aria-disabled="true"]),
+[role="checkbox"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]),
+[role="menuitem"]:not([aria-disabled="true"]),
+[role="option"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+label:has(input:not(:disabled)),
+label:has([role="checkbox"]:not([aria-disabled="true"])),
+label:has([role="switch"]:not([aria-disabled="true"])) {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 /* @theme {
   --animate-scale-fade-in: scaleFadeIn 0.4s ease-out;
 
@@ -173,3 +212,37 @@
     }
   }
 } */
+
+/* ============================
+   NUXT UI → TES VARIABLES
+   (valable pour les deux thèmes)
+============================ */
+
+:root {
+  --ui-primary: var(--primary);
+  --ui-secondary: var(--secondary);
+  --ui-success: var(--success);
+  --ui-info: var(--info);
+  --ui-warning: var(--warning);
+  --ui-error: var(--danger);
+
+  --ui-bg: var(--surface);
+  --ui-bg-muted: var(--muted);
+  --ui-bg-elevated: var(--hover);
+  --ui-bg-accented: var(--border);
+  --ui-bg-inverted: var(--text-primary);
+
+  --ui-text: var(--text-primary);
+  --ui-text-highlighted: var(--text-primary);
+  --ui-text-toned: var(--text-secondary);
+  --ui-text-muted: var(--text-secondary);
+  --ui-text-dimmed: var(--text-muted);
+  --ui-text-inverted: var(--primary-foreground);
+
+  --ui-border: var(--border);
+  --ui-border-muted: var(--border);
+  --ui-border-accented: var(--input);
+  --ui-border-inverted: var(--text-primary);
+
+  --ui-radius: var(--radius);
+}

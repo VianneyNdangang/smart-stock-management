@@ -14,7 +14,7 @@
     <div
       class="flex justify-center md:justify-end items-center flex-col md:flex-row gap-5"
     >
-      <DataSommary title="Products" :value="pagination.total" state="success" />
+      <DataSommary title="Products" :value="pagination?.total" state="success" />
       <DataSommary
         title="Total Administrators"
         :value="batch?.recievedAt"
@@ -27,9 +27,9 @@
       :searchEndPoint="`batch/${batchId}`"
       searchProperty="batchName"
       routeName="category_detail"
-    >
-      <CategoriesFilter />
-    </FilterBar>
+      @results="store.setSearchResults"
+      @clear="() => store.fetchBatcheProducts(batchId, 1)"
+    />
     <div>
       <!-- <LoadingView v-if="" /> -->
       <div class="flex">
@@ -37,12 +37,12 @@
           title="products"
           :records="products"
           :headers="header"
-          :total="pagination.total"
+          :total="pagination?.total"
           :loading="store.loading"
-          :totalPages="pagination.totalPages"
-          :page="pagination.page"
-          :hasNext="pagination.hasNext"
-          :hasPrev="pagination.hasPrev"
+          :totalPages="pagination?.totalPages"
+          :page="pagination?.page"
+          :hasNext="pagination?.hasNext"
+          :hasPrev="pagination?.hasPrev"
           :changePage="handlePageChange"
         />
       </div>
@@ -134,8 +134,8 @@ const header = computed<TTableheaders[]>(() => {
       render: (record: any) =>
         h(FormatePrice, {
           price:
-            record?.units !== null && record.costPrice !== null
-              ? record?.units * record.costPrice
+            record?.units != null && record?.costPrice != null
+              ? record.units * record.costPrice
               : "-",
           class: "text-(--text-primary) font-semibold",
         }),

@@ -1,205 +1,194 @@
 <template>
-  <div v-if="isOpen">
-    <Modal>
-      <Card w="2xl">
-        <div class="max-h-md md:max-h-2xl md:min-w-xl p-5">
-          <h1 class="text-2xl font-bold text-(--text-secondary)">
-            {{ props.campaign ? `Modify campaign` : `New campaign` }}
-          </h1>
-          <div class="flex flex-col items-center w-full">
-            <form @submit.prevent="onSubmit()" class="mt-4 w-full">
-              <section>
-                <div class="flex flex-col justify-center items-center gap-3">
-                  <div class="flex flex-col w-full">
-                    <div class="flex justify-between items-center w-full">
-                      <span>{{ fields.length }} Produit</span>
-                      <Button
-                        name="addProduct"
-                        type="button"
-                        variant="ghost"
-                        label="Ajouter un produit"
-                        :click="
-                          () => {
-                            push({ productId: '', units: 1 });
-                          }
-                        "
-                      />
-                    </div>
-                    <p
-                      v-if="errors.products"
-                      class="flex justify-start text-xs text-(--danger) w-full"
-                    >
-                      {{ errors.products }}
-                    </p>
-                  </div>
+  <Modal
+    v-model="open"
+    :title="isEdit ? 'Modifier la campagne' : t('campaigns.new')"
+    :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-speakerphone'"
+    :confirm-label="isEdit ? t('form.update') : t('form.create')"
+    :confirm-loading="submitting"
+    form-id="campaign-form"
+    :ui="{ content: 'sm:max-w-2xl' }"
+  >
+    <UForm
+      id="campaign-form"
+      :schema="createCampaignsSchema"
+      :state="state"
+      class="space-y-5"
+      @submit="onSubmit"
+    >
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Input
+          v-model="state.campaignName"
+          type="text"
+          name="campaignName"
+          :label="t('campaigns.columns.campaignName')"
+          :placeholder="t('campaigns.columns.campaignName')"
+        />
 
-                  <Input
-                    placeholder="campaign Name"
-                    type="text"
-                    name="campaignName"
-                    label="campaign Name"
-                    v-model="campaignName"
-                    :error="errors.campaignName"
-                  />
-                  <Combobox
-                    endpoint="type"
-                    optionLabel="typeName"
-                    optionValue="id"
-                    v-model="typeId"
-                    name="typeId"
-                    label="Campaign type"
-                    placeholder="Select a campaign type"
-                    :error="errors.typeId"
-                  />
-                  <div
-                    class="w-full max-h-50 overflow-scroll scrollbar-none p-1 border rounded"
-                  >
-                    <div
-                      v-for="(field, index) in fields"
-                      :key="field.key"
-                      class="grid grid-cols-2 gap-2 mb-3 w-full border rounded p-1"
-                    >
-                      <Combobox
-                        endpoint="products"
-                        optionLabel="name"
-                        optionValue="id"
-                        v-model="field.value.productId"
-                        name="productId"
-                        label="Product"
-                        placeholder="Select a product"
-                        :error="errors[`products[${index}].productId`]"
-                      />
+        <Combobox
+          endpoint="type"
+          optionLabel="typeName"
+          optionValue="id"
+          v-model="state.typeId"
+          name="typeId"
+          :label="t('campaigns.columns.type')"
+          placeholder="Sélectionnez un type"
+        />
+      </div>
 
-                      <Input
-                        placeholder="Quantity"
-                        type="number"
-                        name="units"
-                        label="Units"
-                        v-model="field.value.units"
-                        :error="errors[`products[${index}].units`]"
-                      />
-                      <IconX
-                        @click="remove(index)"
-                        class="text-(--danger) cursor-pointer"
-                      />
-                      <!-- <button type="button" @click="remove(index)" class="">
-                        Supp
-                      </button> -->
-                    </div>
-                  </div>
-                </div>
-              </section>
-              <div class="flex justify-end items-center gap-3 w-full mt-8">
-                <Button
-                  name="cancel"
-                  variant="secondary"
-                  type="button"
-                  label="Cancel"
-                  w="40"
-                  :click="
-                    () => {
-                      emit('close');
-                      resetForm();
-                    }
-                  "
-                />
-                <Button
-                  name="creat"
-                  variant="primary"
-                  type="submit"
-                  :label="props.campaign ? `Modify` : `Creat`"
-                  w="40"
-                  :loading="loading"
-                />
-              </div>
-            </form>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-medium text-(--text-primary)">
+            Produits ({{ state.products.length }})
+          </p>
+          <Button
+            type="button"
+            name="add-campaign-product"
+            variant="ghost"
+            color="secondary"
+            size="sm"
+            icon="i-tabler-plus"
+            label="Ajouter un produit"
+            @click="addProduct"
+          />
+        </div>
+
+        <div class="max-h-64 divide-y divide-(--border) overflow-y-auto pr-1">
+          <div
+            v-for="(item, index) in state.products"
+            :key="index"
+            class="flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-start"
+          >
+            <div class="flex-1">
+              <Combobox
+                endpoint="products"
+                optionLabel="name"
+                optionValue="id"
+                v-model="item.productId"
+                :name="`products.${index}.productId`"
+                label="Produit"
+                placeholder="Sélectionnez un produit"
+              />
+            </div>
+
+            <div class="w-full sm:w-32">
+              <Input
+                v-model="item.units"
+                type="number"
+                :name="`products.${index}.units`"
+                label="Quantité"
+              />
+            </div>
+
+            <Button
+              v-if="state.products.length > 1"
+              type="button"
+              :name="`remove-campaign-product-${index}`"
+              variant="ghost"
+              color="error"
+              size="sm"
+              icon="i-tabler-trash"
+              aria-label="Retirer le produit"
+              class="sm:mt-6"
+              @click="removeProduct(index)"
+            />
           </div>
         </div>
-      </Card>
-    </Modal>
-  </div>
+      </div>
+    </UForm>
+  </Modal>
 </template>
+
 <script setup lang="ts">
+import { computed, reactive, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import { useToast } from "@nuxt/ui/composables";
+import type { FormSubmitEvent } from "@nuxt/ui";
 import Button from "@/components/button/Button.vue";
-import Card from "@/components/card/Card.vue";
-import Combobox from "@/components/combobox/Combobox.vue";
 import Input from "@/components/input/Input.vue";
 import Modal from "@/components/molecules/Modal.vue";
+import Combobox from "@/components/combobox/Combobox.vue";
 import { createCampaignsSchema } from "@/handler/campaignHandler";
 import { useCampaignsStore } from "@/store/campaignsStore";
-import { useToastStore } from "@/store/toastStore";
-import { IconX } from "@tabler/icons-vue";
-import { toTypedSchema } from "@vee-validate/zod";
-import { useFieldArray, useForm } from "vee-validate";
-import { ref } from "vue";
-// import { useI18n } from "vue-i18n";
 
-// const {t} = useI18n()
 const props = defineProps<{
   campaign?: any;
   isOpen: boolean;
 }>();
 
-type Product = {
-  productId: string;
-  units: number;
-};
-
-type CampaignForm = {
-  campaignName?: string;
-  typeId?: string;
-  products: Product[];
-};
-
 const emit = defineEmits<{
   (e: "close"): void;
 }>();
-const { defineField, errors, handleSubmit, resetForm } = useForm<CampaignForm>({
-  validationSchema: toTypedSchema(createCampaignsSchema),
-  initialValues: {
-    campaignName: props.campaign ? props.campaign.campaignName : "",
-    typeId: props.campaign ? props.campaign.typeId : "",
-    products: [
-      {
-        productId: "a",
-        units: 1,
-      },
-    ],
+
+const store = useCampaignsStore();
+const toast = useToast();
+const { t } = useI18n();
+const submitting = ref(false);
+
+const isEdit = computed(() => !!props.campaign?.id);
+
+const open = computed({
+  get: () => props.isOpen,
+  set: (value: boolean) => {
+    if (!value) emit("close");
   },
 });
-const store = useCampaignsStore();
-const [campaignName] = defineField("campaignName");
-const [typeId] = defineField("typeId");
-const { fields, push, remove } = useFieldArray<Product>("products");
 
-const loading = ref(false);
-const toast = useToastStore();
-
-const onSubmit = handleSubmit(async (values) => {
-  loading.value = true;
-  try {
-    const data = {
-      campaignName: values.campaignName,
-      typeId: values.typeId,
-      products: values.products,
-    };
-    store.createCampaigns(data);
-    store.fetchCampaigns();
-    emit("close");
-    resetForm();
-    toast.show(
-      "Operation effectuée avec succes",
-      "success",
-      "La categorie " + data.campaignName + " a ete créé avec succes",
-    );
-  } catch (error) {
-    toast.show(
-      "Erreur",
-      "danger",
-      "Une erreure est survenue lors de la creation",
-    );
-  } finally {
-    loading.value = false;
-  }
+const emptyState = () => ({
+  campaignName: "",
+  typeId: "",
+  products: [{ productId: "", units: 1 }],
 });
+
+const state = reactive(emptyState());
+
+watch(
+  () => [props.isOpen, props.campaign],
+  () => {
+    if (!props.isOpen) return;
+    Object.assign(state, emptyState(), {
+      campaignName: props.campaign?.campaignName ?? "",
+      typeId: props.campaign?.typeId ?? props.campaign?.type?.id ?? "",
+      products: props.campaign?.products?.length
+        ? props.campaign.products.map((p: any) => ({
+            productId: p.productId ?? p.id ?? "",
+            units: Number(p.units ?? 1),
+          }))
+        : [{ productId: "", units: 1 }],
+    });
+  },
+  { immediate: true },
+);
+
+const addProduct = () => {
+  state.products.push({ productId: "", units: 1 });
+};
+
+const removeProduct = (index: number) => {
+  if (state.products.length <= 1) return;
+  state.products.splice(index, 1);
+};
+
+async function onSubmit(event: FormSubmitEvent<any>) {
+  submitting.value = true;
+  try {
+    await store.createCampaigns(event.data, props.campaign?.id);
+    toast.add({
+      title: isEdit.value
+        ? `La campagne ${event.data.campaignName} a été modifiée`
+        : `La campagne ${event.data.campaignName} a été créée`,
+      color: "success",
+      icon: "i-tabler-circle-check",
+    });
+    await store.fetchCampaigns(1);
+    emit("close");
+  } catch {
+    toast.add({
+      title: "Échec de l'opération",
+      color: "error",
+      icon: "i-tabler-alert-circle",
+    });
+  } finally {
+    submitting.value = false;
+  }
+}
 </script>

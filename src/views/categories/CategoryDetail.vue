@@ -47,7 +47,7 @@
                 <p class="font-medium px-2">
                   {{
                     products?.length > 0
-                      ? productsPagination.total
+                      ? productsPagination?.total
                       : category?.products?.total
                   }}
                 </p>
@@ -72,7 +72,7 @@
         </h1>
         
         <!-- <p class="text-sm text-(--text-secondary)">Liste sous categories.</p> -->
-        <div class="grid gri-cols-2 md:grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
           <div v-if="loading" v-for="i in 20" :key="i">
             <CategoryCardSkeleton />
           </div>
@@ -80,6 +80,7 @@
             v-else
             v-for="(category, index) in subcategories"
             :key="index"
+            class="cursor-pointer"
             @click="
               () => {
                 handleChangecategory(category.id);
@@ -90,10 +91,10 @@
           </div>
         </div>
         <Pagination
-          :totalPages="pagination.totalPages"
-          :hasNext="pagination.hasNext"
-          :hasPrev="pagination.hasPrev"
-          :page="pagination.page"
+          :totalPages="pagination?.totalPages"
+          :hasNext="pagination?.hasNext"
+          :hasPrev="pagination?.hasPrev"
+          :page="pagination?.page"
           @changePage="handlePageChange"
         />
       </section>
@@ -102,12 +103,12 @@
           title="products of this category"
           :records="products"
           :headers="header"
-          :total="productsPagination.total"
+          :total="productsPagination?.total"
           :loading="false"
-          :totalPages="productsPagination.totalPages"
-          :page="productsPagination.page"
-          :hasNext="productsPagination.hasNext"
-          :hasPrev="productsPagination.hasPrev"
+          :totalPages="productsPagination?.totalPages"
+          :page="productsPagination?.page"
+          :hasNext="productsPagination?.hasNext"
+          :hasPrev="productsPagination?.hasPrev"
           :changePage="handleProductsPageChange"
         />
       </section>
@@ -129,7 +130,7 @@ import useFetchData from "@/hooks/request";
 import { apiClient } from "@/store/api";
 import { useToastStore } from "@/store/toastStore";
 import { IconEye } from "@tabler/icons-vue";
-import { computed, h, onMounted, ref, watch } from "vue";
+import { computed, h, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { useCategoriyProductsStore } from "@/store/categoryStore";
@@ -145,7 +146,6 @@ const router = useRouter();
 const store = useCategoriyProductsStore();
 
 const category = ref();
-const categoryId = route.params.id as string
 const toast = useToastStore();
 const refreshLoading = ref(false);
 const subcategories = computed(() => data.value);
@@ -166,21 +166,19 @@ const handleChangecategory = async (id: string) => {
   try {
     const items = (await apiClient.get(`categories/${id}/`)).data;
     category.value = items;
-    // store.fetchCategoryProducts(items.id);
+    if (String(route.params.id) !== String(id)) {
+      await router.push({ name: "category_detail", params: { id } });
+    }
   } catch (error) {
     toast.show(
       "Operation echouee",
       "danger",
-      "Impossible de recuperer les details du produit",
+      "Impossible de recuperer les details de la categorie",
     );
   } finally {
     refreshLoading.value = false;
   }
 };
-onMounted(async () => {
-  handleChangecategory(categoryId);
-});
-
 const handlePageChange = async (pag: number) => {
   page.value = pag;
   fetchData();
@@ -191,20 +189,22 @@ const handleProductsPageChange = async (page: number) => {
 };
 
 watch(
-  () => categoryId,
+  () => route.params.id as string,
   async (newId) => {
-      store.fetchCategoryProducts(newId);
-      filters.value = {
-        parent: newId,
-      };
-      fetchData();
+    if (!newId) return;
+    await handleChangecategory(newId);
+    store.fetchCategoryProducts(newId);
+    filters.value = {
+      parent: newId,
+    };
+    fetchData();
   },
   {
     immediate: true,
   },
 );
 const header = computed<TTableheaders[]>(() => {
-  if (products.value.length < 0) {
+  if (!products.value?.length) {
     return [];
   }
   return [
@@ -262,7 +262,7 @@ const header = computed<TTableheaders[]>(() => {
         h(
           "p",
           { class: "text-(--text-secondary)" },
-          record.created_by.username ? record.created_by.username : "-",
+          record?.created_by?.username ? record.created_by.username : "-",
         ),
       width: "auto",
     },

@@ -226,7 +226,7 @@ interface SaleType {
 
 const subTotal = computed(() => {
   return (sale.value?.items || []).reduce(
-    (total, item) => total + item.units * item.productAttribute.price,
+    (total, item) => total + item.units * (item?.productAttribute?.price ?? 0),
     0,
   );
 });

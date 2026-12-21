@@ -146,14 +146,14 @@ const props = defineProps<{
   alert: Alert;
 }>();
 
-const type = getAlertType(props.alert?.priorityScore);
+const type = computed(() => getAlertType(props.alert?.priorityScore ?? 0));
 
 const uniqueReasons = computed(() => {
-  return [...new Set(props.alert.priorityReasons)];
+  return [...new Set(props.alert?.priorityReasons ?? [])];
 });
 
 const priorityLabel = computed(() => {
-  const score = props.alert.priorityScore;
+  const score = props.alert?.priorityScore ?? 0;
 
   if (score >= 90) return "Critique";
   if (score >= 70) return "Élevée";
@@ -163,7 +163,7 @@ const priorityLabel = computed(() => {
 });
 
 const icon = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return IconAlertCircle;
 
@@ -179,7 +179,7 @@ const icon = computed(() => {
 });
 
 const indicatorClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "bg-(--danger)";
 
@@ -195,7 +195,7 @@ const indicatorClass = computed(() => {
 });
 
 const iconContainerClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "bg-(--danger)/10 text-(--danger)";
 
@@ -211,7 +211,7 @@ const iconContainerClass = computed(() => {
 });
 
 const badgeClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "bg-(--danger)/10 text-(--danger)";
 
@@ -227,7 +227,7 @@ const badgeClass = computed(() => {
 });
 
 const textClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "text-(--danger)";
 
@@ -243,7 +243,7 @@ const textClass = computed(() => {
 });
 
 const borderClass = computed(() => {
-  switch (type) {
+  switch (type.value) {
     case "danger":
       return "border-(--danger)/20";
 

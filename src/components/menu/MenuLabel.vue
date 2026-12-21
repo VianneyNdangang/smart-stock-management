@@ -12,25 +12,25 @@
     >
       <div class="flex items-center gap-2">
         <Tooltip
-          v-if="!uiStore.isSidebar"
+          v-if="props.collapsed"
           position="right"
           :text="t(item?.label)"
         >
-          <VueIcon
+          <component
+            :is="props.item.icon"
             v-if="props.item.icon"
-            :name="props.item.icon"
             class="size-7"
             :stroke-width="1.5"
         /></Tooltip>
         <div v-else>
-          <VueIcon
+          <component
+            :is="props.item.icon"
             v-if="props.item.icon"
-            :name="props.item.icon"
             class="size-7"
             :stroke-width="1.5"
           />
         </div>
-        <p v-if="uiStore.isSidebar">{{ t(props.item.label) }}</p>
+        <p v-if="!props.collapsed">{{ t(props.item.label) }}</p>
       </div>
     </RouterLink>
   </div>
@@ -44,31 +44,31 @@
     >
       <div class="flex items-center gap-2 text-(--text-primary)">
         <Tooltip
-          v-if="!uiStore.isSidebar"
+          v-if="props.collapsed"
           :text="t(item.label)"
           position="right"
         >
-          <VueIcon
+          <component
+            :is="props.item.icon"
             v-if="props.item.icon"
-            :name="props.item.icon"
             class="size-7"
             :stroke-width="1.5"
           />
         </Tooltip>
         <div v-else>
-          <VueIcon
+          <component
+            :is="props.item.icon"
             v-if="props.item.icon"
-            :name="props.item.icon"
             class="size-7"
             :stroke-width="1.5"
           />
         </div>
 
-        <p v-if="uiStore.isSidebar">{{ t(props.item.label) }}</p>
+        <p v-if="!props.collapsed">{{ t(props.item.label) }}</p>
       </div>
       <span class="shrink-0 transition duration-300 group-open:-rotate-180">
         <svg
-          v-if="uiStore.isSidebar"
+          v-if="!props.collapsed"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           class="size-5"
@@ -85,7 +85,7 @@
     </summary>
     <div
       v-for="p in props.item.children"
-      :class="uiStore.isSidebar ? `pl-8` : `pl-0`"
+      :class="!props.collapsed ? `pl-8` : `pl-0`"
     >
       <RouterLink
         v-if="p.allow"
@@ -97,18 +97,16 @@
             : `text-(--text-primary)`
         "
       >
-        <Tooltip v-if="!uiStore.isSidebar" :text="t(p.label)" position="right">
-          <VueIcon :name="p.icon" class="size-7" :stroke-width="1.5" />
+        <Tooltip v-if="props.collapsed" :text="t(p.label)" position="right">
+          <component :is="p.icon" class="size-7" :stroke-width="1.5" />
         </Tooltip>
-        <div v-else><VueIcon :name="p.icon" class="size-7" :stroke-width="1.5"/></div>
-        <p v-if="uiStore.isSidebar">{{ t(p.label) }}</p>
+        <div v-else><component :is="p.icon" class="size-7" :stroke-width="1.5"/></div>
+        <p v-if="!props.collapsed">{{ t(p.label) }}</p>
       </RouterLink>
     </div>
   </details>
 </template>
 <script setup lang="ts">
-import { useUiStore } from "@/store/uiStore";
-import VueIcon from "@kalimahapps/vue-icons/VueIcon";
 import { RouterLink, useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import Tooltip from "../tooltip/Tooltip.vue";
@@ -128,8 +126,9 @@ export type menuType = {
   }[];
 };
 
-const uiStore = useUiStore();
 const route = useRoute();
-const props = defineProps<{ item: menuType }>();
+const props = withDefaults(defineProps<{ item: menuType; collapsed?: boolean }>(), {
+  collapsed: false,
+});
 const { t } = useI18n();
 </script>

@@ -1,29 +1,22 @@
 <template>
-  <button
-    @click="themeStore.toggleTheme()"
+  <UButton
     type="button"
-    class="cursor-pointer rounded border px-1 md:px-2 py-0.5 md:py-1 min-h-8"
-  >
-    <IconSunHigh
-      v-if="isDark"
-      :size="20"
-      :stroke-width="1.5"
-    />
-
-    <IconMoonStars
-      v-else
-      :size="20"
-      :stroke-width="1.5"
-    />
-  </button>
+    color="neutral"
+    variant="ghost"
+    :icon="isDark ? 'i-tabler-sun' : 'i-tabler-moon-stars'"
+    :aria-label="t('navbar.theme')"
+    :title="t('navbar.theme')"
+    @click="themeStore.toggleTheme()"
+  />
 </template>
 
 <script setup lang="ts">
 import { useThemeStore } from "@/store/themeStore";
-import { IconMoonStars, IconSunHigh } from "@tabler/icons-vue";
 import { storeToRefs } from "pinia";
+import { useI18n } from "vue-i18n";
 
 const themeStore = useThemeStore();
 
 const { isDark } = storeToRefs(themeStore);
+const { t } = useI18n();
 </script>
