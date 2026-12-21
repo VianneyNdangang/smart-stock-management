@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier la déclaration' : 'Déclarer un article endommagé'"
+    :title="isEdit ? t('damagedItems.modify') : t('damagedItems.createTitle')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-alert-triangle'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -21,8 +21,8 @@
         option-label="id"
         option-value="id"
         name="stock"
-        label="Stock concerné"
-        placeholder="Rechercher un stock (ID)..."
+        :label="t('damagedItems.form.stock')"
+        :placeholder="t('damagedItems.form.stockPlaceholder')"
       />
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -30,7 +30,7 @@
           v-model="state.quantity"
           type="number"
           name="quantity"
-          label="Quantité"
+          :label="t('damagedItems.form.quantity')"
           :icon="IconHash"
           placeholder="Ex: 5"
         />
@@ -38,17 +38,17 @@
         <Select
           v-model="state.reason"
           name="reason"
-          label="Motif"
+          :label="t('damagedItems.form.reason')"
           :options="reasonOptions"
-          placeholder="Sélectionnez un motif"
+          :placeholder="t('damagedItems.form.reasonPlaceholder')"
         />
       </div>
 
       <Textarea
         v-model="state.description"
         name="description"
-        label="Description"
-        placeholder="Détails sur l'avarie, la casse ou la perte..."
+        :label="t('damagedItems.form.description')"
+        :placeholder="t('damagedItems.form.descriptionPlaceholder')"
       />
     </UForm>
   </Modal>
@@ -82,14 +82,14 @@ const toast = useToast();
 const { t } = useI18n();
 const submitting = ref(false);
 
-const reasonOptions = [
-  { label: "Avarié", value: "DAMAGED" },
-  { label: "Périmé", value: "EXPIRED" },
-  { label: "Cassé", value: "BROKEN" },
-  { label: "Hors d'usage", value: "UNUSABLE" },
-  { label: "Perdu", value: "LOST" },
-  { label: "Autre", value: "OTHER" },
-];
+const reasonOptions = computed(() => [
+  { label: t("damagedItems.reasons.DAMAGED"), value: "DAMAGED" },
+  { label: t("damagedItems.reasons.EXPIRED"), value: "EXPIRED" },
+  { label: t("damagedItems.reasons.BROKEN"), value: "BROKEN" },
+  { label: t("damagedItems.reasons.UNUSABLE"), value: "UNUSABLE" },
+  { label: t("damagedItems.reasons.LOST"), value: "LOST" },
+  { label: t("damagedItems.reasons.OTHER"), value: "OTHER" },
+]);
 
 const isEdit = computed(() => !!props.item?.id);
 

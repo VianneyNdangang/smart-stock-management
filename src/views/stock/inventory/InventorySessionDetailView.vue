@@ -3,7 +3,7 @@
     <BackButton />
 
     <PageHeader
-      :title="session?.reference || 'Session d\'inventaire'"
+      :title="session?.reference || t('inventorySessions.detailTitle')"
       :subtitle="session?.notes || ''"
       :refresh="loadData"
       :new="newCountAction"
@@ -12,25 +12,25 @@
 
     <div class="flex flex-wrap items-center justify-end gap-3">
       <DataSommary
-        title="Articles comptés"
+        :title="t('inventorySessions.summary.counted')"
         :value="counts.length"
         state="primary"
         :icon="IconListCheck"
       />
       <DataSommary
-        title="Quantité théorique"
+        :title="t('inventorySessions.summary.theoretical')"
         :value="totalTheoretical"
         state="warning"
         :icon="IconPackages"
       />
       <DataSommary
-        title="Quantité physique"
+        :title="t('inventorySessions.summary.physical')"
         :value="totalPhysical"
         state="success"
         :icon="IconChecks"
       />
       <DataSommary
-        title="Écart total"
+        :title="t('inventorySessions.summary.difference')"
         :value="totalDifference"
         :state="totalDifference === 0 ? 'success' : 'danger'"
         :icon="IconScale"
@@ -41,21 +41,21 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-6 text-sm">
           <div>
-            <p class="text-xs text-(--text-muted)">Statut</p>
+            <p class="text-xs text-(--text-muted)">{{ t('inventorySessions.columns.status') }}</p>
             <Badge
               :type="statusConfig.type"
               :message="statusConfig.label"
             />
           </div>
           <div>
-            <p class="text-xs text-(--text-muted)">Démarrée le</p>
+            <p class="text-xs text-(--text-muted)">{{ t('inventorySessions.columns.startedAt') }}</p>
             <p class="font-medium text-(--text-primary)">
               <FormateDate v-if="session.started_at" :date="session.started_at" />
               <span v-else>-</span>
             </p>
           </div>
           <div>
-            <p class="text-xs text-(--text-muted)">Terminée le</p>
+            <p class="text-xs text-(--text-muted)">{{ t('inventorySessions.columns.completedAt') }}</p>
             <p class="font-medium text-(--text-primary)">
               <FormateDate v-if="session.completed_at" :date="session.completed_at" />
               <span v-else>-</span>
@@ -71,7 +71,7 @@
             variant="primary"
             color="secondary"
             icon="i-tabler-player-play"
-            label="Démarrer"
+            :label="t('inventorySessions.actions.start')"
             @click="runAction('start', 'démarrée')"
           />
           <Button
@@ -81,7 +81,7 @@
             variant="primary"
             color="success"
             icon="i-tabler-check"
-            label="Terminer"
+            :label="t('inventorySessions.actions.complete')"
             @click="runAction('complete', 'terminée')"
           />
           <Button
@@ -91,7 +91,7 @@
             variant="secondary"
             color="error"
             icon="i-tabler-x"
-            label="Annuler"
+            :label="t('inventorySessions.actions.cancel')"
             @click="runAction('cancel', 'annulée')"
           />
         </div>
@@ -103,10 +103,10 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-(--text-primary)">
-              Comptages ({{ counts.length }})
+              {{ t('inventorySessions.countsTitle') }} ({{ counts.length }})
             </h2>
             <p class="text-xs text-(--text-muted)">
-              Comparaison entre quantités théoriques et quantités physiques
+              {{ t('inventorySessions.countsSubtitle') }}
             </p>
           </div>
           <Button
@@ -115,7 +115,7 @@
             variant="primary"
             color="secondary"
             icon="i-tabler-plus"
-            label="Ajouter un comptage"
+            :label="t('inventorySessions.addCount')"
             @click="openCreate"
           />
         </div>
@@ -125,8 +125,8 @@
           :columns="columns"
           :loading="countsLoading"
           :selectable="false"
-          empty-title="Aucun comptage"
-          empty-message="Ajoutez un comptage physique pour cette session."
+          :empty-title="t('inventorySessions.emptyTitle')"
+          :empty-message="t('inventorySessions.emptyMessage')"
         >
           <template #difference-cell="{ row }">
             <Badge
@@ -187,8 +187,8 @@
     :loading="countsLoading"
     :id="selectedCount?.id"
     :name="selectedCount?.stock"
-    title="Supprimer le comptage"
-    message="Voulez-vous supprimer cette ligne de comptage ?"
+    :title="t('inventorySessions.deleteCountTitle')"
+    :message="t('inventorySessions.deleteCountMessage')"
     :isOpen="isDeleteOpen"
     @close="isDeleteOpen = false"
   />
@@ -196,6 +196,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { storeToRefs } from "pinia";
 import type { TableColumn } from "@nuxt/ui";
@@ -214,6 +215,7 @@ import CreateInventoryCount from "./CreateInventoryCount.vue";
 import { useInventorySessionStore } from "@/store/inventorySessionStore";
 
 const route = useRoute();
+const { t } = useI18n();
 const toast = useToast();
 const store = useInventorySessionStore();
 const { counts, countsLoading } = storeToRefs(store);
@@ -224,11 +226,11 @@ const selectedCount = ref<any>(null);
 const isModalOpen = ref(false);
 const isDeleteOpen = ref(false);
 
-const statusMap: Record<string, { label: string; type: string }> = {
-  DRAFT: { label: "Brouillon", type: "neutral" },
-  IN_PROGRESS: { label: "En cours", type: "warning" },
-  COMPLETED: { label: "Terminée", type: "success" },
-  CANCELLED: { label: "Annulée", type: "danger" },
+const statusMap: Record<string, string> = {
+  DRAFT: "neutral",
+  IN_PROGRESS: "warning",
+  COMPLETED: "success",
+  CANCELLED: "danger",
 };
 
 const totalTheoretical = computed(() =>
@@ -241,26 +243,26 @@ const totalDifference = computed(() =>
   counts.value.reduce((sum, c) => sum + Number(c?.difference ?? 0), 0),
 );
 
-const statusConfig = computed(
-  () =>
-    statusMap[session.value?.status] ?? {
-      label: session.value?.status || "-",
-      type: "neutral",
-    },
-);
+const statusConfig = computed(() => {
+  const s = session.value?.status;
+  return {
+    type: statusMap[s] ?? "neutral",
+    label: s ? t(`inventorySessions.status.${s}`) : "-",
+  };
+});
 
-const columns: TableColumn<any>[] = [
-  { accessorKey: "stock", header: "Stock ID" },
-  { accessorKey: "theoretical_quantity", header: "Théorique" },
-  { accessorKey: "physical_quantity", header: "Physique" },
-  { accessorKey: "difference", header: "Écart" },
-  { accessorKey: "notes", header: "Notes" },
+const columns = computed<TableColumn<any>[]>(() => [
+  { accessorKey: "stock", header: t("inventorySessions.columns.stockId") },
+  { accessorKey: "theoretical_quantity", header: t("inventorySessions.columns.theoretical") },
+  { accessorKey: "physical_quantity", header: t("inventorySessions.columns.physical") },
+  { accessorKey: "difference", header: t("inventorySessions.columns.difference") },
+  { accessorKey: "notes", header: t("inventorySessions.columns.notes") },
   {
     id: "actions",
-    header: "Actions",
+    header: t("inventorySessions.columns.actions"),
     meta: { class: { th: "text-right" } },
   },
-];
+]);
 
 const openCreate = () => {
   selectedCount.value = null;
@@ -277,14 +279,14 @@ const confirmDelete = (item: any) => {
   isDeleteOpen.value = true;
 };
 
-const newCountAction = {
-  label: "Ajouter un comptage",
+const newCountAction = computed(() => ({
+  label: t("inventorySessions.addCount"),
   action: () => {
     openCreate();
     return {};
   },
   icon: IconPlus,
-};
+}));
 
 const loadData = async () => {
   if (!sessionId.value) return;

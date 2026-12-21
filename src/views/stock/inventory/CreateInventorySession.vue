@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier la session' : 'Nouvelle session d\'inventaire'"
+    :title="isEdit ? t('inventorySessions.modify') : t('inventorySessions.createTitle')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-clipboard-check'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -22,14 +22,14 @@
         option-value="id"
         name="warehouse"
         :label="t('menu.warehouse')"
-        placeholder="Sélectionnez un entrepôt"
+        :placeholder="t('inventorySessions.form.warehousePlaceholder')"
       />
 
       <Textarea
         v-model="state.notes"
         name="notes"
-        label="Notes"
-        placeholder="Objectif ou remarques sur cette session d'inventaire..."
+        :label="t('inventorySessions.form.notes')"
+        :placeholder="t('inventorySessions.form.notesPlaceholder')"
       />
     </UForm>
   </Modal>

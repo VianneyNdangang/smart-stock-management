@@ -277,5 +277,229 @@
     "modify": "Modifier l'utilisateur",
     "createdSuccess": "L'utilisateur {name} a été créé avec succès",
     "modifiedSuccess": "L'utilisateur {name} a été modifié avec succès"
+  },
+  "suppliers": {
+    "title": "Fournisseurs",
+    "tableTitle": "fournisseurs",
+    "subtitle": "Gérez vos fournisseurs et leurs conditions d'approvisionnement",
+    "new": "Nouveau fournisseur",
+    "modify": "Modifier le fournisseur",
+    "detailTitle": "Détails fournisseur",
+    "catalogTitle": "Catalogue fournisseur",
+    "catalogSubtitle": "Variants fournis, tarifs et délais d'approvisionnement",
+    "linkVariant": "Associer un variant",
+    "editProduct": "Modifier le produit fournisseur",
+    "emptyTitle": "Aucun variant associé",
+    "emptyMessage": "Associez un variant à ce fournisseur pour suivre ses prix et délais.",
+    "deleteTitle": "Supprimer le fournisseur",
+    "deleteMessage": "Cette action supprimera définitivement ce fournisseur et ses associations produits.",
+    "unlinkTitle": "Dissocier ce variant",
+    "unlinkMessage": "Voulez-vous supprimer cette association produit-fournisseur ?",
+    "summary": {
+      "total": "Total fournisseurs",
+      "active": "Actifs"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Fournisseur",
+      "contact": "Contact",
+      "phone": "Téléphone",
+      "city": "Ville",
+      "status": "Statut",
+      "actions": "Actions",
+      "supplierSku": "SKU Fournisseur",
+      "variantId": "Variant ID",
+      "unitPrice": "Prix unitaire",
+      "leadTime": "Délai (j)",
+      "minQty": "Qté min.",
+      "priority": "Priorité"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif",
+      "preferred": "Préféré",
+      "standard": "Standard"
+    },
+    "filter": {
+      "all": "Tous",
+      "active": "Actifs",
+      "inactive": "Inactifs",
+      "city": "Ville",
+      "cityPlaceholder": "Filtrer par ville...",
+      "country": "Pays",
+      "countryPlaceholder": "Filtrer par pays...",
+      "perPage": "Par page"
+    },
+    "form": {
+      "name": "Nom du fournisseur",
+      "contactName": "Nom du contact",
+      "email": "Email",
+      "phone": "Téléphone",
+      "city": "Ville",
+      "country": "Pays",
+      "taxId": "Numéro fiscal (NIU)",
+      "address": "Adresse",
+      "notes": "Notes",
+      "isActive": "Fournisseur actif",
+      "isActiveHint": "Disponible pour les approvisionnements",
+      "product": "Produit",
+      "productPlaceholder": "Rechercher un produit...",
+      "variant": "Variant",
+      "variantPlaceholder": "Sélectionner un variant",
+      "supplierSku": "SKU Fournisseur",
+      "unitPrice": "Prix unitaire (XAF)",
+      "leadTime": "Délai de livraison (jours)",
+      "minQty": "Quantité minimale",
+      "isPreferred": "Fournisseur préféré",
+      "isPreferredHint": "Prioritaire pour le réapprovisionnement de ce variant",
+      "createdSuccess": "Fournisseur créé avec succès",
+      "updatedSuccess": "Fournisseur mis à jour avec succès",
+      "saveError": "Échec de l'enregistrement du fournisseur"
+    }
+  },
+  "inventorySessions": {
+    "title": "Sessions d'inventaire",
+    "tableTitle": "sessions d'inventaire",
+    "subtitle": "Planifiez, démarrez et clôturez vos campagnes de comptage physique",
+    "new": "Nouvelle session",
+    "createTitle": "Nouvelle session d'inventaire",
+    "modify": "Modifier la session",
+    "detailTitle": "Session d'inventaire",
+    "countsTitle": "Comptages",
+    "countsSubtitle": "Comparaison entre quantités théoriques et quantités physiques",
+    "addCount": "Ajouter un comptage",
+    "newCount": "Nouveau comptage",
+    "editCount": "Modifier le comptage",
+    "emptyTitle": "Aucun comptage",
+    "emptyMessage": "Ajoutez un comptage physique pour cette session.",
+    "deleteTitle": "Supprimer la session",
+    "deleteMessage": "Cette action supprimera définitivement cette session d'inventaire et ses comptages.",
+    "deleteCountTitle": "Supprimer le comptage",
+    "deleteCountMessage": "Voulez-vous supprimer cette ligne de comptage ?",
+    "summary": {
+      "total": "Total sessions",
+      "inProgress": "En cours",
+      "completed": "Terminées",
+      "counted": "Articles comptés",
+      "theoretical": "Quantité théorique",
+      "physical": "Quantité physique",
+      "difference": "Écart total"
+    },
+    "status": {
+      "DRAFT": "Brouillon",
+      "IN_PROGRESS": "En cours",
+      "COMPLETED": "Terminée",
+      "CANCELLED": "Annulée"
+    },
+    "actions": {
+      "counts": "Comptages",
+      "start": "Démarrer",
+      "complete": "Terminer",
+      "cancel": "Annuler",
+      "modify": "Modifier",
+      "delete": "Supprimer"
+    },
+    "columns": {
+      "reference": "Référence",
+      "status": "Statut",
+      "createdAt": "Créée le",
+      "startedAt": "Démarrée le",
+      "completedAt": "Terminée le",
+      "notes": "Notes",
+      "actions": "Actions",
+      "stockId": "Stock ID",
+      "theoretical": "Théorique",
+      "physical": "Physique",
+      "difference": "Écart"
+    },
+    "filter": {
+      "all": "Tous",
+      "allWarehouses": "Tous les entrepôts",
+      "perPage": "Par page"
+    },
+    "form": {
+      "warehousePlaceholder": "Sélectionnez un entrepôt",
+      "notes": "Notes",
+      "notesPlaceholder": "Objectif ou remarques sur cette session d'inventaire...",
+      "stock": "Stock",
+      "stockPlaceholder": "Rechercher un stock (ID)...",
+      "physicalQuantity": "Quantité physique constatée",
+      "countNotesPlaceholder": "Observations sur l'écart éventuel..."
+    }
+  },
+  "damagedItems": {
+    "title": "Articles endommagés",
+    "tableTitle": "articles endommagés",
+    "subtitle": "Suivez les pertes, casses et produits périmés",
+    "new": "Déclarer une perte",
+    "createTitle": "Déclarer un article endommagé",
+    "modify": "Modifier la déclaration",
+    "deleteTitle": "Supprimer la déclaration",
+    "deleteMessage": "Voulez-vous supprimer définitivement cette déclaration d'article endommagé ?",
+    "summary": {
+      "total": "Total déclarations",
+      "units": "Unités affectées"
+    },
+    "reasons": {
+      "DAMAGED": "Avarié",
+      "EXPIRED": "Périmé",
+      "BROKEN": "Cassé",
+      "UNUSABLE": "Hors d'usage",
+      "LOST": "Perdu",
+      "OTHER": "Autre"
+    },
+    "columns": {
+      "stockId": "Stock ID",
+      "quantity": "Quantité",
+      "reason": "Motif",
+      "description": "Description",
+      "recordedAt": "Enregistré le",
+      "actions": "Actions"
+    },
+    "filter": {
+      "all": "Tous",
+      "allWarehouses": "Tous les entrepôts",
+      "perPage": "Par page"
+    },
+    "form": {
+      "stock": "Stock concerné",
+      "stockPlaceholder": "Rechercher un stock (ID)...",
+      "quantity": "Quantité",
+      "reason": "Motif",
+      "reasonPlaceholder": "Sélectionnez un motif",
+      "description": "Description",
+      "descriptionPlaceholder": "Détails sur l'avarie, la casse ou la perte..."
+    }
+  },
+  "variants": {
+    "title": "Variants du produit",
+    "subtitle": "Créez, modifiez ou sélectionnez un variant pour consulter ses détails",
+    "new": "Nouveau variant",
+    "add": "Ajouter un variant",
+    "modify": "Modifier le variant",
+    "selected": "Variant sélectionné",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "emptyTitle": "Aucun variant",
+    "emptyMessage": "Ajoutez un premier variant pour ce produit.",
+    "deleteTitle": "Supprimer le variant",
+    "deleteMessage": "Cette action supprimera définitivement ce variant. Voulez-vous continuer ?",
+    "form": {
+      "name": "Nom du variant",
+      "sku": "SKU",
+      "price": "Prix (XAF)",
+      "barcode": "Code-barres",
+      "isActive": "Variant actif",
+      "isActiveHint": "Rendre ce variant disponible dans l'inventaire",
+      "attributes": "Attributs",
+      "addAttribute": "Ajouter un attribut",
+      "attribute": "Attribut",
+      "value": "Valeur",
+      "selectOrCreate": "Sélectionner ou créer...",
+      "selectAttrFirst": "Choisir un attribut d'abord",
+      "searchAttr": "Rechercher ou créer un attribut...",
+      "searchValue": "Rechercher ou créer une valeur...",
+      "noAttributes": "Aucun attribut ajouté (ex: Couleur, Taille, Capacité). Sélectionnez un attribut existant ou créez-en un nouveau."
+    }
   }
 }

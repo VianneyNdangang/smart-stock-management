@@ -4,11 +4,11 @@
       <Select
         v-model="filters.is_active"
         name="is_active"
-        label="Statut"
+        :label="t('suppliers.columns.status')"
         :options="[
-          { label: 'Tous', value: 'all' },
-          { label: 'Actifs', value: 'true' },
-          { label: 'Inactifs', value: 'false' },
+          { label: t('suppliers.filter.all'), value: 'all' },
+          { label: t('suppliers.filter.active'), value: 'true' },
+          { label: t('suppliers.filter.inactive'), value: 'false' },
         ]"
       />
 
@@ -16,22 +16,22 @@
         v-model="filters.city"
         type="text"
         name="city"
-        label="Ville"
-        placeholder="Filtrer par ville..."
+        :label="t('suppliers.filter.city')"
+        :placeholder="t('suppliers.filter.cityPlaceholder')"
       />
 
       <Input
         v-model="filters.country"
         type="text"
         name="country"
-        label="Pays"
-        placeholder="Filtrer par pays..."
+        :label="t('suppliers.filter.country')"
+        :placeholder="t('suppliers.filter.countryPlaceholder')"
       />
 
       <Select
         v-model="limit"
         name="limit"
-        label="Par page"
+        :label="t('suppliers.filter.perPage')"
         :options="[
           { label: '20', value: 20 },
           { label: '50', value: 50 },
@@ -44,10 +44,12 @@
 
 <script setup lang="ts">
 import { onUnmounted, reactive, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import Input from "@/components/input/Input.vue";
 import Select from "@/components/select/Select.vue";
 import { useSupplierStore } from "@/store/supplierStore";
 
+const { t } = useI18n();
 const store = useSupplierStore();
 const limit = ref(20);
 const filters = reactive({

@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier le comptage' : 'Nouveau comptage'"
+    :title="isEdit ? t('inventorySessions.editCount') : t('inventorySessions.newCount')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-list-check'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -21,15 +21,15 @@
         option-label="id"
         option-value="id"
         name="stock"
-        label="Stock"
-        placeholder="Rechercher un stock (ID)..."
+        :label="t('inventorySessions.form.stock')"
+        :placeholder="t('inventorySessions.form.stockPlaceholder')"
       />
 
       <Input
         v-model="state.physical_quantity"
         type="number"
         name="physical_quantity"
-        label="Quantité physique constatée"
+        :label="t('inventorySessions.form.physicalQuantity')"
         :icon="IconHash"
         placeholder="Ex: 42"
       />
@@ -37,8 +37,8 @@
       <Textarea
         v-model="state.notes"
         name="notes"
-        label="Notes"
-        placeholder="Observations sur l'écart éventuel..."
+        :label="t('inventorySessions.form.notes')"
+        :placeholder="t('inventorySessions.form.countNotesPlaceholder')"
       />
     </UForm>
   </Modal>

@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier le variant' : 'Nouveau variant'"
+    :title="isEdit ? t('variants.modify') : t('variants.new')"
     :description="
       isEdit
         ? `Modifier les informations du variant ${props.variant?.name ?? ''}`
@@ -25,7 +25,7 @@
           v-model="state.name"
           type="text"
           name="name"
-          label="Nom du variant"
+          :label="t('variants.form.name')"
           placeholder="Ex: Noir - 128 Go"
         />
 
@@ -33,7 +33,7 @@
           v-model="state.sku"
           type="text"
           name="sku"
-          label="SKU"
+          :label="t('variants.form.sku')"
           :icon="IconTag"
           placeholder="Ex: IPH15-BLK-128"
         />
@@ -42,7 +42,7 @@
           v-model="state.price"
           type="number"
           name="price"
-          label="Prix (XAF)"
+          :label="t('variants.form.price')"
           :icon="IconCurrencyDollar"
           placeholder="Ex: 550000"
         />
@@ -51,7 +51,7 @@
           v-model="state.barcode"
           type="text"
           name="barcode"
-          label="Code-barres"
+          :label="t('variants.form.barcode')"
           :icon="IconBarcode"
           placeholder="Ex: 1234567890123"
         />
@@ -59,9 +59,9 @@
 
       <div class="flex items-center justify-between py-1">
         <div>
-          <p class="text-sm font-medium text-(--text-primary)">Variant actif</p>
+          <p class="text-sm font-medium text-(--text-primary)">{{ t('variants.form.isActive') }}</p>
           <p class="text-xs text-(--text-muted)">
-            Rendre ce variant disponible dans l'inventaire
+            {{ t('variants.form.isActiveHint') }}
           </p>
         </div>
         <Switch v-model="state.is_active" name="is_active" />
@@ -73,7 +73,7 @@
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <p class="text-xs font-semibold uppercase tracking-wider text-(--secondary)">
-            Attributs ({{ state.attribute_values.length }})
+            {{ t('variants.form.attributes') }} ({{ state.attribute_values.length }})
           </p>
           <Button
             type="button"
@@ -82,7 +82,7 @@
             color="secondary"
             size="xs"
             icon="i-tabler-plus"
-            label="Ajouter un attribut"
+            :label="t('variants.form.addAttribute')"
             @click="addAttribute"
           />
         </div>
@@ -100,9 +100,9 @@
               :model-value="attr.attributeId"
               :items="attributeItems"
               :name="`attribute_values.${idx}.attribute`"
-              label="Attribut"
-              placeholder="Sélectionner ou créer..."
-              search-placeholder="Rechercher ou créer un attribut..."
+              :label="t('variants.form.attribute')"
+              :placeholder="t('variants.form.selectOrCreate')"
+              :search-placeholder="t('variants.form.searchAttr')"
               :loading="loadingAttributes || creatingAttributeIndex === idx"
               class="flex-1"
               @update:model-value="(val) => onSelectAttribute(idx, val)"
@@ -113,15 +113,15 @@
               v-model="attr.value"
               :items="getValueItems(attr.attributeId, attr.value)"
               :name="`attribute_values.${idx}.value`"
-              label="Valeur"
+              :label="t('variants.form.value')"
               :disabled="!attr.attributeId"
               :loading="loadingAttributes || creatingValueIndex === idx"
               :placeholder="
                 attr.attributeId
-                  ? 'Sélectionner ou créer...'
-                  : 'Choisir un attribut d\'abord'
+                  ? t('variants.form.selectOrCreate')
+                  : t('variants.form.selectAttrFirst')
               "
-              search-placeholder="Rechercher ou créer une valeur..."
+              :search-placeholder="t('variants.form.searchValue')"
               class="flex-1"
               @create="(val) => onCreateAttributeValue(idx, val)"
             />
@@ -139,7 +139,7 @@
           </div>
         </div>
         <p v-else class="text-xs text-(--text-muted)">
-          Aucun attribut ajouté (ex: Couleur, Taille, Capacité). Sélectionnez un attribut existant ou créez-en un nouveau.
+          {{ t('variants.form.noAttributes') }}
         </p>
       </div>
     </UForm>

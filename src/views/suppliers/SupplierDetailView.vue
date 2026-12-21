@@ -3,8 +3,8 @@
     <BackButton />
 
     <PageHeader
-      :title="supplier?.name || 'Détails fournisseur'"
-      :subtitle="supplier?.code ? `Code: ${supplier.code}` : ''"
+      :title="supplier?.name || t('suppliers.detailTitle')"
+      :subtitle="supplier?.code ? `${t('suppliers.columns.code')}: ${supplier.code}` : ''"
       :refresh="loadData"
       :new="newProductAction"
       :loading="productsLoading"
@@ -13,25 +13,25 @@
     <Card v-if="supplier">
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p class="text-xs text-(--text-muted)">Contact</p>
+          <p class="text-xs text-(--text-muted)">{{ t('suppliers.columns.contact') }}</p>
           <p class="font-medium text-(--text-primary)">
             {{ supplier.contact_name || "-" }}
           </p>
         </div>
         <div>
-          <p class="text-xs text-(--text-muted)">Email</p>
+          <p class="text-xs text-(--text-muted)">{{ t('suppliers.form.email') }}</p>
           <p class="font-medium text-(--text-primary)">
             {{ supplier.email || "-" }}
           </p>
         </div>
         <div>
-          <p class="text-xs text-(--text-muted)">Téléphone</p>
+          <p class="text-xs text-(--text-muted)">{{ t('suppliers.columns.phone') }}</p>
           <p class="font-medium text-(--text-primary)">
             {{ supplier.phone || "-" }}
           </p>
         </div>
         <div>
-          <p class="text-xs text-(--text-muted)">Localisation</p>
+          <p class="text-xs text-(--text-muted)">{{ t('suppliers.columns.city') }}</p>
           <p class="font-medium text-(--text-primary)">
             {{ [supplier.city, supplier.country].filter(Boolean).join(", ") || "-" }}
           </p>
@@ -44,10 +44,10 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-(--text-primary)">
-              Catalogue fournisseur ({{ supplierProducts.length }})
+              {{ t('suppliers.catalogTitle') }} ({{ supplierProducts.length }})
             </h2>
             <p class="text-xs text-(--text-muted)">
-              Variants fournis, tarifs et délais d'approvisionnement
+              {{ t('suppliers.catalogSubtitle') }}
             </p>
           </div>
           <Button
@@ -56,7 +56,7 @@
             variant="primary"
             color="secondary"
             icon="i-tabler-plus"
-            label="Associer un variant"
+            :label="t('suppliers.linkVariant')"
             @click="openCreate"
           />
         </div>
@@ -66,8 +66,8 @@
           :columns="columns"
           :loading="productsLoading"
           :selectable="false"
-          empty-title="Aucun variant associé"
-          empty-message="Associez un variant à ce fournisseur pour suivre ses prix et délais."
+          :empty-title="t('suppliers.emptyTitle')"
+          :empty-message="t('suppliers.emptyMessage')"
         >
           <template #unit_price-cell="{ row }">
             <FormatePrice :price="row.original.unit_price" />
@@ -76,7 +76,7 @@
           <template #is_preferred-cell="{ row }">
             <Badge
               :type="row.original.is_preferred ? 'success' : 'neutral'"
-              :message="row.original.is_preferred ? 'Préféré' : 'Standard'"
+              :message="row.original.is_preferred ? t('suppliers.status.preferred') : t('suppliers.status.standard')"
             />
           </template>
 
@@ -122,8 +122,8 @@
     :loading="productsLoading"
     :id="selectedItem?.id"
     :name="selectedItem?.supplier_sku || selectedItem?.variant"
-    title="Dissocier ce variant"
-    message="Voulez-vous supprimer cette association produit-fournisseur ?"
+    :title="t('suppliers.unlinkTitle')"
+    :message="t('suppliers.unlinkMessage')"
     :isOpen="isDeleteOpen"
     @close="isDeleteOpen = false"
   />
@@ -131,6 +131,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { storeToRefs } from "pinia";
 import type { TableColumn } from "@nuxt/ui";
@@ -147,6 +148,7 @@ import CreateSupplierProduct from "./CreateSupplierProduct.vue";
 import { useSupplierStore } from "@/store/supplierStore";
 
 const route = useRoute();
+const { t } = useI18n();
 const store = useSupplierStore();
 const { supplierProducts, productsLoading } = storeToRefs(store);
 
@@ -156,19 +158,19 @@ const selectedItem = ref<any>(null);
 const isModalOpen = ref(false);
 const isDeleteOpen = ref(false);
 
-const columns: TableColumn<any>[] = [
-  { accessorKey: "supplier_sku", header: "SKU Fournisseur" },
-  { accessorKey: "variant", header: "Variant ID" },
-  { accessorKey: "unit_price", header: "Prix unitaire" },
-  { accessorKey: "lead_time_days", header: "Délai (j)" },
-  { accessorKey: "min_order_quantity", header: "Qté min." },
-  { accessorKey: "is_preferred", header: "Priorité" },
+const columns = computed<TableColumn<any>[]>(() => [
+  { accessorKey: "supplier_sku", header: t("suppliers.columns.supplierSku") },
+  { accessorKey: "variant", header: t("suppliers.columns.variantId") },
+  { accessorKey: "unit_price", header: t("suppliers.columns.unitPrice") },
+  { accessorKey: "lead_time_days", header: t("suppliers.columns.leadTime") },
+  { accessorKey: "min_order_quantity", header: t("suppliers.columns.minQty") },
+  { accessorKey: "is_preferred", header: t("suppliers.columns.priority") },
   {
     id: "actions",
-    header: "Actions",
+    header: t("suppliers.columns.actions"),
     meta: { class: { th: "text-right" } },
   },
-];
+]);
 
 const openCreate = () => {
   selectedItem.value = null;
@@ -185,14 +187,14 @@ const confirmDelete = (item: any) => {
   isDeleteOpen.value = true;
 };
 
-const newProductAction = {
-  label: "Associer un variant",
+const newProductAction = computed(() => ({
+  label: t("suppliers.linkVariant"),
   action: () => {
     openCreate();
     return {};
   },
   icon: IconPlus,
-};
+}));
 
 const loadData = async () => {
   if (!supplierId.value) return;

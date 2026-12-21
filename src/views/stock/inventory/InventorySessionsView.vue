@@ -1,28 +1,28 @@
 <template>
   <div class="flex flex-col gap-4">
     <PageHeader
-      title="Sessions d'inventaire"
-      subtitle="Planifiez, démarrez et clôturez vos campagnes de comptage physique"
-      :refresh="() => loadSessions(pagination.page)"
+      :title="t('inventorySessions.title')"
+      :subtitle="t('inventorySessions.subtitle')"
+      :refresh="() => loadSessions(pagination?.page ?? 1)"
       :new="newSessionAction"
       :loading="loading"
     />
 
     <div class="flex flex-wrap items-center justify-end gap-3">
       <DataSommary
-        title="Total sessions"
+        :title="t('inventorySessions.summary.total')"
         :value="pagination?.total ?? 0"
         state="primary"
         :icon="IconClipboardCheck"
       />
       <DataSommary
-        title="En cours"
+        :title="t('inventorySessions.summary.inProgress')"
         :value="inProgressCount"
         state="warning"
         :icon="IconPlayerPlay"
       />
       <DataSommary
-        title="Terminées"
+        :title="t('inventorySessions.summary.completed')"
         :value="completedCount"
         state="success"
         :icon="IconCheck"
@@ -40,7 +40,7 @@
     </FilterBar>
 
     <DataTable
-      title="sessions d'inventaire"
+      :title="t('inventorySessions.tableTitle')"
       :records="sessions"
       :headers="headers"
       :total="pagination?.total"
@@ -59,7 +59,7 @@
     :session="selectedSession"
     :isOpen="isCreateOpen"
     @close="closeModal"
-    @saved="() => loadSessions(pagination.page)"
+    @saved="() => loadSessions(pagination?.page ?? 1)"
   />
 
   <DeleteData
@@ -67,8 +67,8 @@
     :loading="loading"
     :id="selectedSession?.id"
     :name="selectedSession?.reference"
-    title="Supprimer la session"
-    message="Cette action supprimera définitivement cette session d'inventaire et ses comptages."
+    :title="t('inventorySessions.deleteTitle')"
+    :message="t('inventorySessions.deleteMessage')"
     :isOpen="isDeleteOpen"
     @close="closeDelete"
   />
@@ -76,6 +76,7 @@
 
 <script setup lang="ts">
 import { computed, h, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useToast } from "@nuxt/ui/composables";
@@ -103,6 +104,7 @@ import InventorySessionsFilter from "./InventorySessionsFilter.vue";
 import { useInventorySessionStore } from "@/store/inventorySessionStore";
 
 const router = useRouter();
+const { t } = useI18n();
 const toast = useToast();
 const store = useInventorySessionStore();
 const { sessions, loading, pagination } = storeToRefs(store);
@@ -118,22 +120,22 @@ const completedCount = computed(
   () => sessions.value.filter((s) => s?.status === "COMPLETED").length,
 );
 
-const statusMap: Record<string, { label: string; type: string }> = {
-  DRAFT: { label: "Brouillon", type: "neutral" },
-  IN_PROGRESS: { label: "En cours", type: "warning" },
-  COMPLETED: { label: "Terminée", type: "success" },
-  CANCELLED: { label: "Annulée", type: "danger" },
+const statusMap: Record<string, string> = {
+  DRAFT: "neutral",
+  IN_PROGRESS: "warning",
+  COMPLETED: "success",
+  CANCELLED: "danger",
 };
 
-const newSessionAction = {
-  label: "Nouvelle session",
+const newSessionAction = computed(() => ({
+  label: t("inventorySessions.new"),
   action: () => {
     selectedSession.value = null;
     isCreateOpen.value = true;
     return {};
   },
   icon: IconPlus,
-};
+}));
 
 const loadSessions = async (page = 1) => {
   await store.fetchSessions(page);
@@ -179,33 +181,31 @@ const triggerStatusAction = async (
 };
 
 const headers: TTableheaders[] = [
-  { textAlign: "left", accessor: "reference", name: "Référence", width: "20%" },
+  { textAlign: "left", accessor: "reference", name: () => t("inventorySessions.columns.reference"), width: "20%" },
   {
     textAlign: "left",
     accessor: "status",
-    name: "Statut",
+    name: () => t("inventorySessions.columns.status"),
     width: "15%",
     render: (record: any) => {
-      const cfg = statusMap[record?.status] ?? {
-        label: record?.status || "-",
-        type: "neutral",
-      };
-      return h(Badge, { type: cfg.type, message: cfg.label });
+      const type = statusMap[record?.status] ?? "neutral";
+      const message = record?.status ? t(`inventorySessions.status.${record.status}`) : "-";
+      return h(Badge, { type, message });
     },
   },
   {
     textAlign: "left",
     accessor: "created_at",
-    name: "Créée le",
+    name: () => t("inventorySessions.columns.createdAt"),
     width: "20%",
     render: (record: any) =>
       record?.created_at ? h(FormateDate, { date: record.created_at }) : "-",
   },
-  { textAlign: "left", accessor: "notes", name: "Notes", width: "25%" },
+  { textAlign: "left", accessor: "notes", name: () => t("inventorySessions.columns.notes"), width: "25%" },
   {
     textAlign: "right",
     accessor: "actions",
-    name: "Actions",
+    name: () => t("inventorySessions.columns.actions"),
     width: "auto",
     render: (record: any) =>
       h("div", { class: "flex justify-end gap-2" }, [

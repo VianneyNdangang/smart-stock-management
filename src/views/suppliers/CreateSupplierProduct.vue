@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier le produit fournisseur' : 'Associer un variant'"
+    :title="isEdit ? t('suppliers.editProduct') : t('suppliers.linkVariant')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-package-import'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -22,16 +22,16 @@
         option-label="name"
         option-value="id"
         name="product"
-        label="Produit"
-        placeholder="Rechercher un produit..."
+        :label="t('suppliers.form.product')"
+        :placeholder="t('suppliers.form.productPlaceholder')"
       />
 
       <Select
         v-model="state.variant"
         name="variant"
-        label="Variant"
+        :label="t('suppliers.form.variant')"
         :options="variantOptions"
-        placeholder="Sélectionner un variant"
+        :placeholder="t('suppliers.form.variantPlaceholder')"
       />
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -39,7 +39,7 @@
           v-model="state.supplier_sku"
           type="text"
           name="supplier_sku"
-          label="SKU Fournisseur"
+          :label="t('suppliers.form.supplierSku')"
           :icon="IconTag"
           placeholder="Ex: SUP-SKU-001"
         />
@@ -48,7 +48,7 @@
           v-model="state.unit_price"
           type="number"
           name="unit_price"
-          label="Prix unitaire (XAF)"
+          :label="t('suppliers.form.unitPrice')"
           :icon="IconCurrencyDollar"
           placeholder="Ex: 25000"
         />
@@ -57,7 +57,7 @@
           v-model="state.lead_time_days"
           type="number"
           name="lead_time_days"
-          label="Délai de livraison (jours)"
+          :label="t('suppliers.form.leadTime')"
           :icon="IconClock"
           placeholder="Ex: 7"
         />
@@ -66,7 +66,7 @@
           v-model="state.min_order_quantity"
           type="number"
           name="min_order_quantity"
-          label="Quantité minimale"
+          :label="t('suppliers.form.minQty')"
           :icon="IconPackages"
           placeholder="Ex: 10"
         />
@@ -74,9 +74,9 @@
 
       <div class="flex items-center justify-between py-1">
         <div>
-          <p class="text-sm font-medium text-(--text-primary)">Fournisseur préféré</p>
+          <p class="text-sm font-medium text-(--text-primary)">{{ t('suppliers.form.isPreferred') }}</p>
           <p class="text-xs text-(--text-muted)">
-            Prioritaire pour le réapprovisionnement de ce variant
+            {{ t('suppliers.form.isPreferredHint') }}
           </p>
         </div>
         <Switch v-model="state.is_preferred" name="is_preferred" />

@@ -4,13 +4,13 @@
       <Select
         v-model="filters.status"
         name="status"
-        label="Statut"
+        :label="t('inventorySessions.columns.status')"
         :options="[
-          { label: 'Tous', value: 'all' },
-          { label: 'Brouillon', value: 'DRAFT' },
-          { label: 'En cours', value: 'IN_PROGRESS' },
-          { label: 'Terminée', value: 'COMPLETED' },
-          { label: 'Annulée', value: 'CANCELLED' },
+          { label: t('inventorySessions.filter.all'), value: 'all' },
+          { label: t('inventorySessions.status.DRAFT'), value: 'DRAFT' },
+          { label: t('inventorySessions.status.IN_PROGRESS'), value: 'IN_PROGRESS' },
+          { label: t('inventorySessions.status.COMPLETED'), value: 'COMPLETED' },
+          { label: t('inventorySessions.status.CANCELLED'), value: 'CANCELLED' },
         ]"
       />
 
@@ -20,14 +20,14 @@
         option-label="name"
         option-value="id"
         name="warehouse"
-        label="Entrepôt"
-        placeholder="Tous les entrepôts"
+        :label="t('menu.warehouse')"
+        :placeholder="t('inventorySessions.filter.allWarehouses')"
       />
 
       <Select
         v-model="limit"
         name="limit"
-        label="Par page"
+        :label="t('inventorySessions.filter.perPage')"
         :options="[
           { label: '20', value: 20 },
           { label: '50', value: 50 },
@@ -40,10 +40,12 @@
 
 <script setup lang="ts">
 import { onUnmounted, reactive, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import Combobox from "@/components/combobox/Combobox.vue";
 import Select from "@/components/select/Select.vue";
 import { useInventorySessionStore } from "@/store/inventorySessionStore";
 
+const { t } = useI18n();
 const store = useInventorySessionStore();
 const limit = ref(20);
 const filters = reactive({

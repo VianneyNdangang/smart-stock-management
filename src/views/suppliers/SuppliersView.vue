@@ -1,22 +1,22 @@
 <template>
   <div class="flex flex-col gap-4">
     <PageHeader
-      title="Fournisseurs"
-      subtitle="Gérez vos fournisseurs et leurs conditions d'approvisionnement"
-      :refresh="() => loadSuppliers(pagination.page)"
+      :title="t('suppliers.title')"
+      :subtitle="t('suppliers.subtitle')"
+      :refresh="() => loadSuppliers(pagination?.page ?? 1)"
       :new="newSupplierAction"
       :loading="loading"
     />
 
     <div class="flex flex-wrap items-center justify-end gap-3">
       <DataSommary
-        title="Total fournisseurs"
-        :value="pagination.total"
+        :title="t('suppliers.summary.total')"
+        :value="pagination?.total ?? 0"
         state="primary"
         :icon="IconTruckDelivery"
       />
       <DataSommary
-        title="Actifs"
+        :title="t('suppliers.summary.active')"
         :value="activeCount"
         state="success"
         :icon="IconCircleCheck"
@@ -34,7 +34,7 @@
     </FilterBar>
 
     <DataTable
-      title="fournisseurs"
+      :title="t('suppliers.tableTitle')"
       :records="suppliers"
       :headers="headers"
       :total="pagination?.total"
@@ -53,7 +53,7 @@
     :supplier="selectedSupplier"
     :isOpen="isCreateOpen"
     @close="closeModal"
-    @saved="() => loadSuppliers(pagination.page)"
+    @saved="() => loadSuppliers(pagination?.page ?? 1)"
   />
 
   <DeleteData
@@ -61,8 +61,8 @@
     :loading="loading"
     :id="selectedSupplier?.id"
     :name="selectedSupplier?.name"
-    title="Supprimer le fournisseur"
-    message="Cette action supprimera définitivement ce fournisseur et ses associations produits."
+    :title="t('suppliers.deleteTitle')"
+    :message="t('suppliers.deleteMessage')"
     :isOpen="isDeleteOpen"
     @close="closeDelete"
   />
@@ -70,6 +70,7 @@
 
 <script setup lang="ts">
 import { computed, h, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import {
@@ -93,6 +94,7 @@ import SuppliersFilter from "./SuppliersFilter.vue";
 import { useSupplierStore } from "@/store/supplierStore";
 
 const router = useRouter();
+const { t } = useI18n();
 const store = useSupplierStore();
 const { suppliers, loading, pagination } = storeToRefs(store);
 
@@ -104,15 +106,15 @@ const activeCount = computed(
   () => suppliers.value.filter((s) => s?.is_active !== false).length,
 );
 
-const newSupplierAction = {
-  label: "Nouveau fournisseur",
+const newSupplierAction = computed(() => ({
+  label: t("suppliers.new"),
   action: () => {
     selectedSupplier.value = null;
     isCreateOpen.value = true;
     return {};
   },
   icon: IconPlus,
-};
+}));
 
 const loadSuppliers = async (page = 1) => {
   await store.fetchSuppliers(page);
@@ -136,26 +138,26 @@ const handleDelete = async () => {
 };
 
 const headers: TTableheaders[] = [
-  { textAlign: "left", accessor: "code", name: "Code", width: "12%" },
-  { textAlign: "left", accessor: "name", name: "Fournisseur", width: "20%" },
-  { textAlign: "left", accessor: "contact_name", name: "Contact", width: "15%" },
-  { textAlign: "left", accessor: "phone", name: "Téléphone", width: "15%" },
-  { textAlign: "left", accessor: "city", name: "Ville", width: "12%" },
+  { textAlign: "left", accessor: "code", name: () => t("suppliers.columns.code"), width: "12%" },
+  { textAlign: "left", accessor: "name", name: () => t("suppliers.columns.name"), width: "20%" },
+  { textAlign: "left", accessor: "contact_name", name: () => t("suppliers.columns.contact"), width: "15%" },
+  { textAlign: "left", accessor: "phone", name: () => t("suppliers.columns.phone"), width: "15%" },
+  { textAlign: "left", accessor: "city", name: () => t("suppliers.columns.city"), width: "12%" },
   {
     textAlign: "left",
     accessor: "is_active",
-    name: "Statut",
+    name: () => t("suppliers.columns.status"),
     width: "12%",
     render: (record: any) =>
       h(Badge, {
         type: record?.is_active !== false ? "success" : "danger",
-        message: record?.is_active !== false ? "Actif" : "Inactif",
+        message: record?.is_active !== false ? t("suppliers.status.active") : t("suppliers.status.inactive"),
       }),
   },
   {
     textAlign: "right",
     accessor: "actions",
-    name: "Actions",
+    name: () => t("suppliers.columns.actions"),
     width: "auto",
     render: (record: any) =>
       h("div", { class: "flex justify-end gap-2" }, [

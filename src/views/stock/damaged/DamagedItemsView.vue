@@ -1,22 +1,22 @@
 <template>
   <div class="flex flex-col gap-4">
     <PageHeader
-      title="Articles endommagés"
-      subtitle="Suivez les pertes, casses et produits périmés"
-      :refresh="() => loadItems(pagination.page)"
+      :title="t('damagedItems.title')"
+      :subtitle="t('damagedItems.subtitle')"
+      :refresh="() => loadItems(pagination?.page ?? 1)"
       :new="newItemAction"
       :loading="loading"
     />
 
     <div class="flex flex-wrap items-center justify-end gap-3">
       <DataSommary
-        title="Total déclarations"
+        :title="t('damagedItems.summary.total')"
         :value="pagination?.total ?? 0"
         state="warning"
         :icon="IconAlertTriangle"
       />
       <DataSommary
-        title="Unités affectées"
+        :title="t('damagedItems.summary.units')"
         :value="totalDamagedQuantity"
         state="danger"
         :icon="IconPackages"
@@ -34,7 +34,7 @@
     </FilterBar>
 
     <DataTable
-      title="articles endommagés"
+      :title="t('damagedItems.tableTitle')"
       :records="items"
       :headers="headers"
       :total="pagination?.total"
@@ -53,7 +53,7 @@
     :item="selectedItem"
     :isOpen="isCreateOpen"
     @close="closeModal"
-    @saved="() => loadItems(pagination.page)"
+    @saved="() => loadItems(pagination?.page ?? 1)"
   />
 
   <DeleteData
@@ -61,8 +61,8 @@
     :loading="loading"
     :id="selectedItem?.id"
     :name="selectedItem?.reason"
-    title="Supprimer la déclaration"
-    message="Voulez-vous supprimer définitivement cette déclaration d'article endommagé ?"
+    :title="t('damagedItems.deleteTitle')"
+    :message="t('damagedItems.deleteMessage')"
     :isOpen="isDeleteOpen"
     @close="closeDelete"
   />
@@ -70,6 +70,7 @@
 
 <script setup lang="ts">
 import { computed, h, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { storeToRefs } from "pinia";
 import {
   IconAlertTriangle,
@@ -91,6 +92,7 @@ import CreateDamagedItem from "./CreateDamagedItem.vue";
 import DamagedItemsFilter from "./DamagedItemsFilter.vue";
 import { useDamagedItemsStore } from "@/store/damagedItemsStore";
 
+const { t } = useI18n();
 const store = useDamagedItemsStore();
 const { items, loading, pagination } = storeToRefs(store);
 
@@ -102,24 +104,24 @@ const totalDamagedQuantity = computed(() =>
   items.value.reduce((sum, item) => sum + Number(item?.quantity ?? 0), 0),
 );
 
-const reasonMap: Record<string, { label: string; type: string }> = {
-  DAMAGED: { label: "Avarié", type: "warning" },
-  EXPIRED: { label: "Périmé", type: "danger" },
-  BROKEN: { label: "Cassé", type: "danger" },
-  UNUSABLE: { label: "Hors d'usage", type: "danger" },
-  LOST: { label: "Perdu", type: "neutral" },
-  OTHER: { label: "Autre", type: "neutral" },
+const reasonMap: Record<string, string> = {
+  DAMAGED: "warning",
+  EXPIRED: "danger",
+  BROKEN: "danger",
+  UNUSABLE: "danger",
+  LOST: "neutral",
+  OTHER: "neutral",
 };
 
-const newItemAction = {
-  label: "Déclarer une perte",
+const newItemAction = computed(() => ({
+  label: t("damagedItems.new"),
   action: () => {
     selectedItem.value = null;
     isCreateOpen.value = true;
     return {};
   },
   icon: IconPlus,
-};
+}));
 
 const loadItems = async (page = 1) => {
   await store.fetchItems(page);
@@ -143,26 +145,24 @@ const handleDelete = async () => {
 };
 
 const headers: TTableheaders[] = [
-  { textAlign: "left", accessor: "stock", name: "Stock ID", width: "20%" },
-  { textAlign: "left", accessor: "quantity", name: "Quantité", width: "12%" },
+  { textAlign: "left", accessor: "stock", name: () => t("damagedItems.columns.stockId"), width: "20%" },
+  { textAlign: "left", accessor: "quantity", name: () => t("damagedItems.columns.quantity"), width: "12%" },
   {
     textAlign: "left",
     accessor: "reason",
-    name: "Motif",
+    name: () => t("damagedItems.columns.reason"),
     width: "15%",
     render: (record: any) => {
-      const cfg = reasonMap[record?.reason] ?? {
-        label: record?.reason || "-",
-        type: "neutral",
-      };
-      return h(Badge, { type: cfg.type, message: cfg.label });
+      const type = reasonMap[record?.reason] ?? "neutral";
+      const message = record?.reason ? t(`damagedItems.reasons.${record.reason}`) : "-";
+      return h(Badge, { type, message });
     },
   },
-  { textAlign: "left", accessor: "description", name: "Description", width: "25%" },
+  { textAlign: "left", accessor: "description", name: () => t("damagedItems.columns.description"), width: "25%" },
   {
     textAlign: "left",
     accessor: "recorded_at",
-    name: "Enregistré le",
+    name: () => t("damagedItems.columns.recordedAt"),
     width: "15%",
     render: (record: any) =>
       record?.recorded_at ? h(FormateDate, { date: record.recorded_at }) : "-",
@@ -170,7 +170,7 @@ const headers: TTableheaders[] = [
   {
     textAlign: "right",
     accessor: "actions",
-    name: "Actions",
+    name: () => t("damagedItems.columns.actions"),
     width: "auto",
     render: (record: any) =>
       h("div", { class: "flex justify-end gap-2" }, [

@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier le fournisseur' : 'Nouveau fournisseur'"
+    :title="isEdit ? t('suppliers.modify') : t('suppliers.new')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-truck-delivery'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -20,7 +20,7 @@
           v-model="state.name"
           type="text"
           name="name"
-          label="Nom du fournisseur"
+          :label="t('suppliers.form.name')"
           :icon="IconBuildingStore"
           placeholder="Ex: Tech Distribution SARL"
         />
@@ -29,7 +29,7 @@
           v-model="state.contact_name"
           type="text"
           name="contact_name"
-          label="Nom du contact"
+          :label="t('suppliers.form.contactName')"
           :icon="IconUser"
           placeholder="Ex: Jean Dupont"
         />
@@ -38,7 +38,7 @@
           v-model="state.email"
           type="email"
           name="email"
-          label="Email"
+          :label="t('suppliers.form.email')"
           :icon="IconMail"
           placeholder="contact@fournisseur.com"
         />
@@ -47,7 +47,7 @@
           v-model="state.phone"
           type="tel"
           name="phone"
-          label="Téléphone"
+          :label="t('suppliers.form.phone')"
           :icon="IconPhone"
           placeholder="+237 6XX XXX XXX"
         />
@@ -56,7 +56,7 @@
           v-model="state.city"
           type="text"
           name="city"
-          label="Ville"
+          :label="t('suppliers.form.city')"
           :icon="IconMapPin"
           placeholder="Ex: Douala"
         />
@@ -65,7 +65,7 @@
           v-model="state.country"
           type="text"
           name="country"
-          label="Pays"
+          :label="t('suppliers.form.country')"
           :icon="IconWorld"
           placeholder="Ex: Cameroun"
         />
@@ -75,7 +75,7 @@
         v-model="state.tax_id"
         type="text"
         name="tax_id"
-        label="Numéro fiscal (NIU)"
+        :label="t('suppliers.form.taxId')"
         :icon="IconId"
         placeholder="Ex: M0123456789"
       />
@@ -83,22 +83,22 @@
       <Textarea
         v-model="state.address"
         name="address"
-        label="Adresse"
-        placeholder="Adresse complète du fournisseur"
+        :label="t('suppliers.form.address')"
+        :placeholder="t('suppliers.form.address')"
       />
 
       <Textarea
         v-model="state.notes"
         name="notes"
-        label="Notes"
-        placeholder="Conditions commerciales, délais..."
+        :label="t('suppliers.form.notes')"
+        :placeholder="t('suppliers.form.notes')"
       />
 
       <div class="flex items-center justify-between py-1">
         <div>
-          <p class="text-sm font-medium text-(--text-primary)">Fournisseur actif</p>
+          <p class="text-sm font-medium text-(--text-primary)">{{ t('suppliers.form.isActive') }}</p>
           <p class="text-xs text-(--text-muted)">
-            Disponible pour les approvisionnements
+            {{ t('suppliers.form.isActiveHint') }}
           </p>
         </div>
         <Switch v-model="state.is_active" name="is_active" />
@@ -219,8 +219,8 @@ async function onSubmit() {
     );
     toast.add({
       title: isEdit.value
-        ? "Fournisseur mis à jour avec succès"
-        : "Fournisseur créé avec succès",
+        ? t("suppliers.form.updatedSuccess")
+        : t("suppliers.form.createdSuccess"),
       color: "success",
       icon: "i-tabler-circle-check",
     });
@@ -228,7 +228,7 @@ async function onSubmit() {
     emit("close");
   } catch {
     toast.add({
-      title: "Échec de l'enregistrement du fournisseur",
+      title: t("suppliers.form.saveError"),
       color: "error",
       icon: "i-tabler-alert-circle",
     });

@@ -277,5 +277,229 @@
     "modify": "Modify User",
     "createdSuccess": "User {name} created successfully",
     "modifiedSuccess": "User {name} modified successfully"
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "tableTitle": "suppliers",
+    "subtitle": "Manage your suppliers and procurement terms",
+    "new": "New Supplier",
+    "modify": "Modify Supplier",
+    "detailTitle": "Supplier Details",
+    "catalogTitle": "Supplier Catalog",
+    "catalogSubtitle": "Supplied variants, pricing, and lead times",
+    "linkVariant": "Link Variant",
+    "editProduct": "Modify Supplier Product",
+    "emptyTitle": "No linked variants",
+    "emptyMessage": "Link a variant to this supplier to track pricing and lead times.",
+    "deleteTitle": "Delete Supplier",
+    "deleteMessage": "This action will permanently delete this supplier and its product associations.",
+    "unlinkTitle": "Unlink Variant",
+    "unlinkMessage": "Do you want to remove this supplier-product association?",
+    "summary": {
+      "total": "Total Suppliers",
+      "active": "Active"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Supplier",
+      "contact": "Contact",
+      "phone": "Phone",
+      "city": "City",
+      "status": "Status",
+      "actions": "Actions",
+      "supplierSku": "Supplier SKU",
+      "variantId": "Variant ID",
+      "unitPrice": "Unit Price",
+      "leadTime": "Lead Time (d)",
+      "minQty": "Min. Qty",
+      "priority": "Priority"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "preferred": "Preferred",
+      "standard": "Standard"
+    },
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "city": "City",
+      "cityPlaceholder": "Filter by city...",
+      "country": "Country",
+      "countryPlaceholder": "Filter by country...",
+      "perPage": "Per page"
+    },
+    "form": {
+      "name": "Supplier Name",
+      "contactName": "Contact Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "country": "Country",
+      "taxId": "Tax ID",
+      "address": "Address",
+      "notes": "Notes",
+      "isActive": "Active Supplier",
+      "isActiveHint": "Available for procurement orders",
+      "product": "Product",
+      "productPlaceholder": "Search for a product...",
+      "variant": "Variant",
+      "variantPlaceholder": "Select a variant",
+      "supplierSku": "Supplier SKU",
+      "unitPrice": "Unit Price (XAF)",
+      "leadTime": "Lead Time (days)",
+      "minQty": "Minimum Quantity",
+      "isPreferred": "Preferred Supplier",
+      "isPreferredHint": "Prioritized for restocking this variant",
+      "createdSuccess": "Supplier created successfully",
+      "updatedSuccess": "Supplier updated successfully",
+      "saveError": "Failed to save supplier"
+    }
+  },
+  "inventorySessions": {
+    "title": "Inventory Sessions",
+    "tableTitle": "inventory sessions",
+    "subtitle": "Plan, start, and close physical stock count campaigns",
+    "new": "New Session",
+    "createTitle": "New Inventory Session",
+    "modify": "Modify Session",
+    "detailTitle": "Inventory Session",
+    "countsTitle": "Counts",
+    "countsSubtitle": "Comparison between theoretical and physical quantities",
+    "addCount": "Add Count",
+    "newCount": "New Count",
+    "editCount": "Modify Count",
+    "emptyTitle": "No counts",
+    "emptyMessage": "Add a physical count for this session.",
+    "deleteTitle": "Delete Session",
+    "deleteMessage": "This action will permanently delete this inventory session and its counts.",
+    "deleteCountTitle": "Delete Count",
+    "deleteCountMessage": "Do you want to delete this count line?",
+    "summary": {
+      "total": "Total Sessions",
+      "inProgress": "In Progress",
+      "completed": "Completed",
+      "counted": "Counted Items",
+      "theoretical": "Theoretical Qty",
+      "physical": "Physical Qty",
+      "difference": "Total Difference"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "IN_PROGRESS": "In Progress",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    },
+    "actions": {
+      "counts": "Counts",
+      "start": "Start",
+      "complete": "Complete",
+      "cancel": "Cancel",
+      "modify": "Modify",
+      "delete": "Delete"
+    },
+    "columns": {
+      "reference": "Reference",
+      "status": "Status",
+      "createdAt": "Created At",
+      "startedAt": "Started At",
+      "completedAt": "Completed At",
+      "notes": "Notes",
+      "actions": "Actions",
+      "stockId": "Stock ID",
+      "theoretical": "Theoretical",
+      "physical": "Physical",
+      "difference": "Difference"
+    },
+    "filter": {
+      "all": "All",
+      "allWarehouses": "All Warehouses",
+      "perPage": "Per page"
+    },
+    "form": {
+      "warehousePlaceholder": "Select a warehouse",
+      "notes": "Notes",
+      "notesPlaceholder": "Purpose or remarks for this inventory session...",
+      "stock": "Stock",
+      "stockPlaceholder": "Search stock (ID)...",
+      "physicalQuantity": "Physical Quantity Counted",
+      "countNotesPlaceholder": "Notes on any discrepancy..."
+    }
+  },
+  "damagedItems": {
+    "title": "Damaged Items",
+    "tableTitle": "damaged items",
+    "subtitle": "Track losses, breakages, and expired products",
+    "new": "Report Loss",
+    "createTitle": "Report Damaged Item",
+    "modify": "Modify Report",
+    "deleteTitle": "Delete Report",
+    "deleteMessage": "Do you want to permanently delete this damaged item report?",
+    "summary": {
+      "total": "Total Reports",
+      "units": "Affected Units"
+    },
+    "reasons": {
+      "DAMAGED": "Damaged",
+      "EXPIRED": "Expired",
+      "BROKEN": "Broken",
+      "UNUSABLE": "Unusable",
+      "LOST": "Lost",
+      "OTHER": "Other"
+    },
+    "columns": {
+      "stockId": "Stock ID",
+      "quantity": "Quantity",
+      "reason": "Reason",
+      "description": "Description",
+      "recordedAt": "Recorded At",
+      "actions": "Actions"
+    },
+    "filter": {
+      "all": "All",
+      "allWarehouses": "All Warehouses",
+      "perPage": "Per page"
+    },
+    "form": {
+      "stock": "Stock",
+      "stockPlaceholder": "Search stock (ID)...",
+      "quantity": "Quantity",
+      "reason": "Reason",
+      "reasonPlaceholder": "Select a reason",
+      "description": "Description",
+      "descriptionPlaceholder": "Details about damage, breakage, or loss..."
+    }
+  },
+  "variants": {
+    "title": "Product Variants",
+    "subtitle": "Create, edit, or select a variant to view its details",
+    "new": "New Variant",
+    "add": "Add Variant",
+    "modify": "Modify Variant",
+    "selected": "Selected Variant",
+    "active": "Active",
+    "inactive": "Inactive",
+    "emptyTitle": "No variants",
+    "emptyMessage": "Add a first variant for this product.",
+    "deleteTitle": "Delete Variant",
+    "deleteMessage": "This action will permanently delete this variant. Continue?",
+    "form": {
+      "name": "Variant Name",
+      "sku": "SKU",
+      "price": "Price (XAF)",
+      "barcode": "Barcode",
+      "isActive": "Active Variant",
+      "isActiveHint": "Make this variant available in inventory",
+      "attributes": "Attributes",
+      "addAttribute": "Add Attribute",
+      "attribute": "Attribute",
+      "value": "Value",
+      "selectOrCreate": "Select or create...",
+      "selectAttrFirst": "Select an attribute first",
+      "searchAttr": "Search or create an attribute...",
+      "searchValue": "Search or create a value...",
+      "noAttributes": "No attributes added yet (e.g. Color, Size, Capacity). Select an existing attribute or create a new one."
+    }
   }
 }

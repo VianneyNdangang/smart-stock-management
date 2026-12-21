@@ -167,7 +167,7 @@
               Variants du produit ({{ variants.length }})
             </h2>
             <p class="text-xs text-(--text-muted)">
-              Créez, modifiez ou sélectionnez un variant pour consulter ses détails
+              {{ t('variants.subtitle') }}
             </p>
           </div>
           <Button
@@ -176,7 +176,7 @@
             variant="primary"
             color="secondary"
             icon="i-tabler-plus"
-            label="Ajouter un variant"
+            :label="t('variants.add')"
             @click="openCreateVariant"
           />
         </div>
@@ -186,8 +186,8 @@
           :columns="variantColumns"
           :selected-index="index"
           :loading="loading"
-          empty-title="Aucun variant"
-          empty-message="Ajoutez un premier variant pour ce produit."
+          :empty-title="t('variants.emptyTitle')"
+          :empty-message="t('variants.emptyMessage')"
           @select="(idx) => selectVariant(idx)"
         >
           <template #name-cell="{ row }">
@@ -228,7 +228,7 @@
           <template #is_active-cell="{ row }">
             <Badge
               :type="row.original.is_active !== false ? 'success' : 'danger'"
-              :message="row.original.is_active !== false ? 'Actif' : 'Inactif'"
+              :message="row.original.is_active !== false ? t('variants.active') : t('variants.inactive')"
             />
           </template>
 
@@ -401,9 +401,11 @@ import {
   IconVersions,
 } from "@tabler/icons-vue";
 import { computed, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
 const route = useRoute();
+const { t } = useI18n();
 const toast = useToast();
 
 const product = ref<any>();
