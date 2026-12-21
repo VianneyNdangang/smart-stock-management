@@ -98,6 +98,51 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
+        path: "inventory-sessions",
+        name: "inventory_sessions",
+        component: () => import("@/views/stock/inventory/InventorySessionsView.vue"),
+        meta: {
+          requiresAuth: true,
+          roles: ["admin", "CategoryManager", "FootWorker"],
+        },
+      },
+      {
+        path: "inventory-session/:id",
+        name: "inventory_session_detail",
+        component: () => import("@/views/stock/inventory/InventorySessionDetailView.vue"),
+        meta: {
+          requiresAuth: true,
+          roles: ["admin", "CategoryManager", "FootWorker"],
+        },
+      },
+      {
+        path: "damaged-items",
+        name: "damaged_items",
+        component: () => import("@/views/stock/damaged/DamagedItemsView.vue"),
+        meta: {
+          requiresAuth: true,
+          roles: ["admin", "CategoryManager", "FootWorker"],
+        },
+      },
+      {
+        path: "suppliers",
+        name: "suppliers",
+        component: () => import("@/views/suppliers/SuppliersView.vue"),
+        meta: {
+          requiresAuth: true,
+          roles: ["admin", "CategoryManager"],
+        },
+      },
+      {
+        path: "supplier-detail/:id",
+        name: "supplier_detail",
+        component: () => import("@/views/suppliers/SupplierDetailView.vue"),
+        meta: {
+          requiresAuth: true,
+          roles: ["admin", "CategoryManager"],
+        },
+      },
+      {
         path: "operation-entries",
         name: "operation_entries",
         component: () => import("@/views/users/UsersView.vue"),

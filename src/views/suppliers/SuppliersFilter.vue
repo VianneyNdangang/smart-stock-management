@@ -1,0 +1,81 @@
+<template>
+  <form class="w-full" @submit.prevent>
+    <div class="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Select
+        v-model="filters.is_active"
+        name="is_active"
+        label="Statut"
+        :options="[
+          { label: 'Tous', value: 'all' },
+          { label: 'Actifs', value: 'true' },
+          { label: 'Inactifs', value: 'false' },
+        ]"
+      />
+
+      <Input
+        v-model="filters.city"
+        type="text"
+        name="city"
+        label="Ville"
+        placeholder="Filtrer par ville..."
+      />
+
+      <Input
+        v-model="filters.country"
+        type="text"
+        name="country"
+        label="Pays"
+        placeholder="Filtrer par pays..."
+      />
+
+      <Select
+        v-model="limit"
+        name="limit"
+        label="Par page"
+        :options="[
+          { label: '20', value: 20 },
+          { label: '50', value: 50 },
+          { label: '100', value: 100 },
+        ]"
+      />
+    </div>
+  </form>
+</template>
+
+<script setup lang="ts">
+import { onUnmounted, reactive, ref, watch } from "vue";
+import Input from "@/components/input/Input.vue";
+import Select from "@/components/select/Select.vue";
+import { useSupplierStore } from "@/store/supplierStore";
+
+const store = useSupplierStore();
+const limit = ref(20);
+const filters = reactive({
+  is_active: "all",
+  city: "",
+  country: "",
+});
+
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+watch(
+  [filters, limit],
+  () => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      const payload: Record<string, any> = {};
+      if (filters.is_active !== "all") {
+        payload.is_active = filters.is_active === "true";
+      }
+      if (filters.city.trim()) payload.city = filters.city.trim();
+      if (filters.country.trim()) payload.country = filters.country.trim();
+      void store.applyFilters(payload, limit.value);
+    }, 300);
+  },
+  { deep: true },
+);
+
+onUnmounted(() => {
+  if (timer) clearTimeout(timer);
+});
+</script>

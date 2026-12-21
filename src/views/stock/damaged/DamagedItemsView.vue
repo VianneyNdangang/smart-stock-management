@@ -1,0 +1,202 @@
+<template>
+  <div class="flex flex-col gap-4">
+    <PageHeader
+      title="Articles endommagés"
+      subtitle="Suivez les pertes, casses et produits périmés"
+      :refresh="() => loadItems(pagination.page)"
+      :new="newItemAction"
+      :loading="loading"
+    />
+
+    <div class="flex flex-wrap items-center justify-end gap-3">
+      <DataSommary
+        title="Total déclarations"
+        :value="pagination?.total ?? 0"
+        state="warning"
+        :icon="IconAlertTriangle"
+      />
+      <DataSommary
+        title="Unités affectées"
+        :value="totalDamagedQuantity"
+        state="danger"
+        :icon="IconPackages"
+      />
+    </div>
+
+    <FilterBar
+      searchEndPoint="inventory/damaged-items/"
+      searchProperty="description"
+      routeName="damaged_items"
+      @results="store.setSearchResults"
+      @clear="() => loadItems(1)"
+    >
+      <DamagedItemsFilter />
+    </FilterBar>
+
+    <DataTable
+      title="articles endommagés"
+      :records="items"
+      :headers="headers"
+      :total="pagination?.total"
+      :loading="loading"
+      :totalPages="pagination?.totalPages"
+      :page="pagination?.page"
+      :hasNext="pagination?.hasNext"
+      :hasPrev="pagination?.hasPrev"
+      :changePage="loadItems"
+    >
+      <UsersTableSkeleton />
+    </DataTable>
+  </div>
+
+  <CreateDamagedItem
+    :item="selectedItem"
+    :isOpen="isCreateOpen"
+    @close="closeModal"
+    @saved="() => loadItems(pagination.page)"
+  />
+
+  <DeleteData
+    :action="handleDelete"
+    :loading="loading"
+    :id="selectedItem?.id"
+    :name="selectedItem?.reason"
+    title="Supprimer la déclaration"
+    message="Voulez-vous supprimer définitivement cette déclaration d'article endommagé ?"
+    :isOpen="isDeleteOpen"
+    @close="closeDelete"
+  />
+</template>
+
+<script setup lang="ts">
+import { computed, h, onMounted, ref } from "vue";
+import { storeToRefs } from "pinia";
+import {
+  IconAlertTriangle,
+  IconEdit,
+  IconPackages,
+  IconPlus,
+  IconTrash,
+} from "@tabler/icons-vue";
+import Badge from "@/components/badge/Badge.vue";
+import DataSommary from "@/components/dataSommary/DataSommary.vue";
+import DataTable from "@/components/dataTable/DataTable.vue";
+import type { TTableheaders } from "@/components/dataTable/type";
+import FilterBar from "@/components/filterBar/FilterBar.vue";
+import FormateDate from "@/components/formateDate/FormateDate.vue";
+import PageHeader from "@/components/molecules/PageHeader.vue";
+import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
+import DeleteData from "@/views/delateData/DeleteData.vue";
+import CreateDamagedItem from "./CreateDamagedItem.vue";
+import DamagedItemsFilter from "./DamagedItemsFilter.vue";
+import { useDamagedItemsStore } from "@/store/damagedItemsStore";
+
+const store = useDamagedItemsStore();
+const { items, loading, pagination } = storeToRefs(store);
+
+const isCreateOpen = ref(false);
+const isDeleteOpen = ref(false);
+const selectedItem = ref<any>(null);
+
+const totalDamagedQuantity = computed(() =>
+  items.value.reduce((sum, item) => sum + Number(item?.quantity ?? 0), 0),
+);
+
+const reasonMap: Record<string, { label: string; type: string }> = {
+  DAMAGED: { label: "Avarié", type: "warning" },
+  EXPIRED: { label: "Périmé", type: "danger" },
+  BROKEN: { label: "Cassé", type: "danger" },
+  UNUSABLE: { label: "Hors d'usage", type: "danger" },
+  LOST: { label: "Perdu", type: "neutral" },
+  OTHER: { label: "Autre", type: "neutral" },
+};
+
+const newItemAction = {
+  label: "Déclarer une perte",
+  action: () => {
+    selectedItem.value = null;
+    isCreateOpen.value = true;
+    return {};
+  },
+  icon: IconPlus,
+};
+
+const loadItems = async (page = 1) => {
+  await store.fetchItems(page);
+};
+
+const closeModal = () => {
+  isCreateOpen.value = false;
+  selectedItem.value = null;
+};
+
+const closeDelete = () => {
+  isDeleteOpen.value = false;
+  selectedItem.value = null;
+};
+
+const handleDelete = async () => {
+  if (!selectedItem.value?.id) return;
+  await store.deleteItem(selectedItem.value.id);
+  closeDelete();
+  await loadItems(pagination.value.page);
+};
+
+const headers: TTableheaders[] = [
+  { textAlign: "left", accessor: "stock", name: "Stock ID", width: "20%" },
+  { textAlign: "left", accessor: "quantity", name: "Quantité", width: "12%" },
+  {
+    textAlign: "left",
+    accessor: "reason",
+    name: "Motif",
+    width: "15%",
+    render: (record: any) => {
+      const cfg = reasonMap[record?.reason] ?? {
+        label: record?.reason || "-",
+        type: "neutral",
+      };
+      return h(Badge, { type: cfg.type, message: cfg.label });
+    },
+  },
+  { textAlign: "left", accessor: "description", name: "Description", width: "25%" },
+  {
+    textAlign: "left",
+    accessor: "recorded_at",
+    name: "Enregistré le",
+    width: "15%",
+    render: (record: any) =>
+      record?.recorded_at ? h(FormateDate, { date: record.recorded_at }) : "-",
+  },
+  {
+    textAlign: "right",
+    accessor: "actions",
+    name: "Actions",
+    width: "auto",
+    render: (record: any) =>
+      h("div", { class: "flex justify-end gap-2" }, [
+        h(IconEdit, {
+          size: 18,
+          title: "Modifier",
+          class: "cursor-pointer text-(--text-primary) hover:text-blue-700",
+          onClick: () => {
+            selectedItem.value = record;
+            isCreateOpen.value = true;
+          },
+        }),
+        h(IconTrash, {
+          size: 18,
+          title: "Supprimer",
+          class: "cursor-pointer text-(--danger) hover:text-red-700",
+          onClick: () => {
+            selectedItem.value = record;
+            isDeleteOpen.value = true;
+          },
+        }),
+      ]),
+  },
+];
+
+onMounted(() => {
+  void loadItems(1);
+});
+</script>
