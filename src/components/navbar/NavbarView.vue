@@ -75,14 +75,17 @@
 
         <USeparator orientation="vertical" class="mx-1 hidden h-6 md:block" />
 
-        <!-- Profil desktop -->
-        <UTooltip :text="t('navbar.profile')">
+        <!-- Profil desktop & mobile via DropdownMenu -->
+        <UDropdownMenu
+          :items="userMenuItems"
+          :content="{ align: 'end' }"
+          :ui="{ content: 'w-72' }"
+        >
           <UButton
             color="neutral"
             variant="ghost"
             class="hidden max-w-56 items-center gap-2 px-2 md:inline-flex"
             :aria-label="t('navbar.profile')"
-            @click="isProfile = true"
           >
             <Profile
               :name="connectedUser?.username"
@@ -91,17 +94,125 @@
               size="md"
             />
           </UButton>
-        </UTooltip>
 
-        <!-- Actions mobiles -->
-        <UButton
-          class="md:hidden"
-          color="neutral"
-          variant="ghost"
-          icon="i-tabler-dots-vertical"
-          :aria-label="t('navbar.menu')"
-          @click="isProfile = true"
-        />
+          <template #user-info>
+            <div class="flex w-full flex-col gap-3 py-1 text-left">
+              <div class="flex items-center gap-3">
+                <UAvatar
+                  :src="connectedUser?.profileUrl"
+                  :alt="connectedUser?.username || t('navbar.profile')"
+                  :text="connectedUser?.username?.slice(0, 1)?.toUpperCase() || 'U'"
+                  size="lg"
+                />
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-(--text-primary)">
+                    {{ connectedUser?.username || '-' }}
+                  </p>
+                  <p class="truncate text-xs text-(--text-muted)">
+                    {{ [connectedUser?.first_name, connectedUser?.last_name].filter(Boolean).join(' ') || '-' }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-1 border-t border-(--border) pt-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.first_name') }}</span>
+                  <span class="font-medium text-(--text-primary)">
+                    {{ connectedUser?.first_name || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.last_name') }}</span>
+                  <span class="font-medium text-(--text-primary)">
+                    {{ connectedUser?.last_name || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.email') }}</span>
+                  <span class="truncate font-medium text-(--text-primary)">
+                    {{ connectedUser?.email || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.phone') }}</span>
+                  <span class="font-medium text-(--text-primary)">
+                    {{ connectedUser?.phone || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form_extra.role') }}</span>
+                  <Badge type="primary" :message="connectedUser?.role || '-'" />
+                </div>
+              </div>
+            </div>
+          </template>
+        </UDropdownMenu>
+
+        <UDropdownMenu
+          :items="userMenuItems"
+          :content="{ align: 'end' }"
+          :ui="{ content: 'w-72' }"
+        >
+          <UButton
+            class="md:hidden"
+            color="neutral"
+            variant="ghost"
+            icon="i-tabler-dots-vertical"
+            :aria-label="t('navbar.menu')"
+          />
+
+          <template #user-info>
+            <div class="flex w-full flex-col gap-3 py-1 text-left">
+              <div class="flex items-center gap-3">
+                <UAvatar
+                  :src="connectedUser?.profileUrl"
+                  :alt="connectedUser?.username || t('navbar.profile')"
+                  :text="connectedUser?.username?.slice(0, 1)?.toUpperCase() || 'U'"
+                  size="lg"
+                />
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-(--text-primary)">
+                    {{ connectedUser?.username || '-' }}
+                  </p>
+                  <p class="truncate text-xs text-(--text-muted)">
+                    {{ [connectedUser?.first_name, connectedUser?.last_name].filter(Boolean).join(' ') || '-' }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-1 border-t border-(--border) pt-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.first_name') }}</span>
+                  <span class="font-medium text-(--text-primary)">
+                    {{ connectedUser?.first_name || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.last_name') }}</span>
+                  <span class="font-medium text-(--text-primary)">
+                    {{ connectedUser?.last_name || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.email') }}</span>
+                  <span class="truncate font-medium text-(--text-primary)">
+                    {{ connectedUser?.email || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form.phone') }}</span>
+                  <span class="font-medium text-(--text-primary)">
+                    {{ connectedUser?.phone || '-' }}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-(--text-muted)">{{ t('form_extra.role') }}</span>
+                  <Badge type="primary" :message="connectedUser?.role || '-'" />
+                </div>
+              </div>
+            </div>
+          </template>
+        </UDropdownMenu>
       </div>
     </div>
   </header>
@@ -180,97 +291,16 @@
     </template>
   </USlideover>
 
-  <!-- Profil utilisateur -->
-  <USlideover
-    v-model:open="isProfile"
-    side="right"
-    :ui="{ content: 'w-[min(24rem,90vw)]' }"
-  >
-    <template #content>
-      <div class="flex h-full flex-col bg-(--surface) p-5">
-
-        <!-- En-tête du profil -->
-        <div class="mb-5 flex flex-col items-center justify-center">
-          <UAvatar
-            :src="connectedUser?.profileUrl"
-            :alt="connectedUser?.username || t('navbar.profile')"
-            :text="connectedUser?.username?.slice(0, 1)?.toUpperCase() || 'U'"
-            size="3xl"
-          />
-
-          <p class="mt-3 text-lg font-semibold text-(--text-primary)">
-            {{ connectedUser?.username }}
-          </p>
-
-          <p class="text-sm text-(--secondary)">
-            {{ connectedUser?.email }}
-          </p>
-        </div>
-
-        <!-- Informations -->
-        <div class="flex-1 border-t border-(--border) pt-4">
-          <dl class="grid grid-cols-2 gap-4 text-sm">
-            <dt class="text-(--secondary)">
-              {{ t('form.first_name') }}
-            </dt>
-            <dd class="text-right text-(--text-muted)">
-              {{ connectedUser?.first_name || '-' }}
-            </dd>
-
-            <dt class="text-(--secondary)">
-              {{ t('form.last_name') }}
-            </dt>
-            <dd class="text-right text-(--text-muted)">
-              {{ connectedUser?.last_name || '-' }}
-            </dd>
-
-            <dt class="text-(--secondary)">
-              {{ t('form.email') }}
-            </dt>
-            <dd class="break-all text-right text-(--text-muted)">
-              {{ connectedUser?.email || '-' }}
-            </dd>
-
-            <dt class="text-(--secondary)">
-              {{ t('form.phone') }}
-            </dt>
-            <dd class="text-right text-(--text-muted)">
-              {{ connectedUser?.phone || '-' }}
-            </dd>
-
-            <dt class="text-(--secondary)">
-              {{ t('form_extra.role') }}
-            </dt>
-            <dd class="text-right text-(--text-muted)">
-              {{ connectedUser?.role || '-' }}
-            </dd>
-          </dl>
-        </div>
-
-        <!-- Actions du profil -->
-        <div class="mt-4 flex flex-col gap-2">
-          <Button
-            name="updateProfile"
-            :label="t('navbar.updateProfile')"
-            type="button"
-            variant="primary"
-            w="full"
-            :click="handleUpdateProfile"
-          />
-
-          <Button
-            name="logout"
-            variant="secondary"
-            :click="store.logoutUser"
-            type="button"
-            :label="t('navbar.logout')"
-            w="full"
-            :icon="IconLogout2"
-          />
-        </div>
-      </div>
-    </template>
-  </USlideover>
+  <!-- Confirmation de déconnexion -->
+  <Modal
+    v-model="isLogoutConfirm"
+    :title="t('navbar.logoutConfirmTitle')"
+    :description="t('navbar.logoutConfirmMessage')"
+    icon="i-tabler-logout-2"
+    :confirm-label="t('navbar.logout')"
+    :ui="{ content: 'sm:max-w-md' }"
+    @confirm="handleConfirmLogout"
+  />
 
   <!-- Modification du profil -->
   <UpdateProfile
@@ -284,12 +314,11 @@ import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { IconLogout2 } from '@tabler/icons-vue'
-import type { NavigationMenuItem } from '@nuxt/ui'
-
+import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 import { useProfileStore } from '@/store/profilStore'
 
-import Button from '../button/Button.vue'
+import Badge from '../badge/Badge.vue'
+import Modal from '../molecules/Modal.vue'
 import DashboardSearch from '../search/DashboardSearch.vue'
 import MobileSearchBare from '../search/MobileSearchBare.vue'
 import ThemeButton from '../theme/ThemeButton.vue'
@@ -320,8 +349,41 @@ const store = useProfileStore()
 const { connectedUser } = storeToRefs(store)
 
 const isMenu = ref(false)
-const isProfile = ref(false)
 const isUpdate = ref(false)
+const isLogoutConfirm = ref(false)
+
+const userMenuItems = computed<DropdownMenuItem[][]>(() => [
+  [
+    {
+      slot: 'user-info',
+      type: 'label',
+    },
+  ],
+  [
+    {
+      label: t('navbar.updateProfile'),
+      icon: 'i-tabler-edit',
+      onSelect: () => {
+        isUpdate.value = true
+      },
+    },
+  ],
+  [
+    {
+      label: t('navbar.logout'),
+      icon: 'i-tabler-logout-2',
+      color: 'error',
+      onSelect: () => {
+        isLogoutConfirm.value = true
+      },
+    },
+  ],
+])
+
+const handleConfirmLogout = () => {
+  isLogoutConfirm.value = false
+  store.logoutUser()
+}
 
 const mobileNavigationUi = {
   root: 'w-full',
@@ -348,9 +410,4 @@ const greeting = computed(() =>
         : 'navbar.greeting.evening'
   )
 )
-
-const handleUpdateProfile = () => {
-  isProfile.value = false
-  isUpdate.value = true
-}
 </script>

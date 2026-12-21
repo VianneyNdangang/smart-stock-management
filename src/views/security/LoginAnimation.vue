@@ -3,7 +3,7 @@
     <img
       src="/Moving-Trolley-With-Man.svg"
       alt="Gestion de stock"
-      class="w-180"
+      class="h-full w-full max-w-lg object-contain"
     />
   </div>
 </template>

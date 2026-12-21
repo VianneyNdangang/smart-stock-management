@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier la catégorie' : 'Nouvelle catégorie'"
+    :title="isEdit ? t('categoryForm.modify') : t('categoryForm.new')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-folder-plus'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -20,7 +20,7 @@
         class="flex items-center justify-between py-1"
       >
         <span class="text-sm font-medium text-(--text-primary)">
-          Catégorie de niveau 2 (sous-catégorie)
+          {{ t('categoryForm.level2') }}
         </span>
         <Switch v-model="state.isLevel2" name="isLevel2" />
       </div>
@@ -32,23 +32,23 @@
         optionValue="id"
         v-model="state.parentId"
         name="parentId"
-        label="Catégorie parente"
-        placeholder="Sélectionnez une catégorie parente"
+        :label="t('categoryForm.parent')"
+        :placeholder="t('categoryForm.parentPlaceholder')"
       />
 
       <Input
         v-model="state.name"
         type="text"
         name="name"
-        label="Nom de la catégorie"
+        :label="t('categoryForm.name')"
         placeholder="Ex: Électronique"
       />
 
       <Textarea
         v-model="state.description"
         name="description"
-        label="Description"
-        placeholder="Décrivez brièvement cette catégorie"
+        :label="t('categoryForm.description')"
+        :placeholder="t('categoryForm.descriptionPlaceholder')"
       />
     </UForm>
   </Modal>

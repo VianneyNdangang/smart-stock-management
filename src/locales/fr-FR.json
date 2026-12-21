@@ -40,6 +40,8 @@
     "profile": "Profil",
     "updateProfile": "Mettre à jour le profil",
     "logout": "Se déconnecter",
+    "logoutConfirmTitle": "Confirmer la déconnexion",
+    "logoutConfirmMessage": "Êtes-vous sûr de vouloir vous déconnecter de votre session ?",
     "language": "Langue",
     "theme": "Changer le thème",
     "openMenu": "Ouvrir le menu",
@@ -248,8 +250,24 @@
       "active": "Actif",
       "inactive": "Inactif",
       "createButton": "Créer",
-      "modifyButton": "Modifier"
+      "modifyButton": "Modifier",
+      "region": "Région"
     }
+  },
+  "stockForm": {
+    "newBatch": "Nouveau lot de stock",
+    "modifyBatch": "Modifier le lot",
+    "warehousePlaceholder": "Sélectionnez un entrepôt"
+  },
+  "categoryForm": {
+    "new": "Nouvelle catégorie",
+    "modify": "Modifier la catégorie",
+    "level2": "Catégorie de niveau 2 (sous-catégorie)",
+    "parent": "Catégorie parente",
+    "parentPlaceholder": "Sélectionnez une catégorie parente",
+    "name": "Nom de la catégorie",
+    "description": "Description",
+    "descriptionPlaceholder": "Décrivez brièvement cette catégorie"
   },
   "tooltip": {
     "details": "Détails",

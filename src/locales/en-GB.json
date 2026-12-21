@@ -40,6 +40,8 @@
     "profile": "Profile",
     "updateProfile": "Update Profile",
     "logout": "Log Out",
+    "logoutConfirmTitle": "Confirm Logout",
+    "logoutConfirmMessage": "Are you sure you want to log out of your session?",
     "language": "Language",
     "theme": "Toggle theme",
     "openMenu": "Open navigation menu",
@@ -248,8 +250,24 @@
       "active": "Active",
       "inactive": "Inactive",
       "createButton": "Create",
-      "modifyButton": "Modify"
+      "modifyButton": "Modify",
+      "region": "Region"
     }
+  },
+  "stockForm": {
+    "newBatch": "New Stock Batch",
+    "modifyBatch": "Modify Batch",
+    "warehousePlaceholder": "Select a warehouse"
+  },
+  "categoryForm": {
+    "new": "New Category",
+    "modify": "Modify Category",
+    "level2": "Level 2 category (subcategory)",
+    "parent": "Parent Category",
+    "parentPlaceholder": "Select a parent category",
+    "name": "Category Name",
+    "description": "Description",
+    "descriptionPlaceholder": "Briefly describe this category"
   },
   "tooltip": {
     "details": "Details",

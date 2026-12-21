@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="open"
-    :title="isEdit ? 'Modifier le lot' : 'Nouveau lot de stock'"
+    :title="isEdit ? t('stockForm.modifyBatch') : t('stockForm.newBatch')"
     :icon="isEdit ? 'i-tabler-edit' : 'i-tabler-package-import'"
     :confirm-label="isEdit ? t('form.update') : t('form.create')"
     :confirm-loading="submitting"
@@ -31,7 +31,7 @@
         v-model="state.warehouse"
         name="warehouse"
         :label="t('menu.warehouse')"
-        placeholder="Sélectionnez un entrepôt"
+        :placeholder="t('stockForm.warehousePlaceholder')"
       />
     </UForm>
   </Modal>

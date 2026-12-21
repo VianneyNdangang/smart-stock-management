@@ -36,7 +36,7 @@
         v-model="state.region"
         type="text"
         name="region"
-        label="Région"
+        :label="t('warehouse.form.region')"
         :icon="IconMap"
         placeholder="Ex: CM-LT, CM-CE, CM-SW"
       />
