@@ -1,7 +1,12 @@
 import { defineStore } from "pinia";
 import { apiClient } from "@/store/api.ts";
 import { ref } from "vue";
-import { deleteToken, SaveToken } from "@/handler/securityHandler";
+import {
+  deleteToken,
+  getDefaultRouteForRole,
+  isSafeInternalRedirect,
+  SaveToken,
+} from "@/handler/securityHandler";
 import { useRouter } from "vue-router";
 import { useToast } from "@nuxt/ui/composables";
 // import type { AxiosResponse } from "axios";
@@ -38,7 +43,18 @@ export const useProfileStore = defineStore("profile", () => {
       }
 
       connectedUser.value = response?.data?.user ?? null;
-      await router.push("/");
+      if (!connectedUser.value) {
+        await fetchProfile();
+      }
+
+      const redirect = router.currentRoute.value.query.redirect;
+      if (isSafeInternalRedirect(redirect) && redirect !== "/login") {
+        await router.push(redirect);
+      } else {
+        await router.push({
+          name: getDefaultRouteForRole(connectedUser.value?.role),
+        });
+      }
       // connectSocket()
     } catch (error: any) {
       const message =

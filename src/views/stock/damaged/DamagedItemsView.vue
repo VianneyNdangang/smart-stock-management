@@ -8,7 +8,7 @@
       :loading="loading"
     />
 
-    <div class="flex flex-wrap items-center justify-end gap-3">
+    <div class="flex items-center justify-end gap-3">
       <DataSommary
         :title="t('damagedItems.summary.total')"
         :value="pagination?.total ?? 0"

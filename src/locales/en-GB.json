@@ -88,6 +88,14 @@
     "welcome": "Welcome Back!",
     "signin": "Sign in to continue managing your inventory."
   },
+  "security": {
+    "forbiddenTitle": "Access Denied",
+    "forbiddenMessage": "You do not have permission to access this page.",
+    "notFoundTitle": "Page Not Found",
+    "notFoundMessage": "The page you are looking for does not exist or has been moved.",
+    "back": "Go Back",
+    "home": "Home"
+  },
   "roles": {
     "admin": "Administrator",
     "categoryManager": "Category Manager",

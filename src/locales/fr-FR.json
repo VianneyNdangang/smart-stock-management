@@ -88,6 +88,14 @@
     "welcome": "Bienvenue",
     "signin": "Connectez-vous pour continuer à gérer votre inventaire."
   },
+  "security": {
+    "forbiddenTitle": "Accès refusé",
+    "forbiddenMessage": "Vous n'avez pas les droits nécessaires pour accéder à cette page.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundMessage": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "back": "Retour",
+    "home": "Accueil"
+  },
   "roles": {
     "admin": "Administrateur",
     "categoryManager": "Gestionnaire de catégories",
