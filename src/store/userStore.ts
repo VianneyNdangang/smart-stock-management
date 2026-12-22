@@ -68,16 +68,6 @@ export const useUserStore = defineStore("users", () => {
     }
   };
 
-  const deleteGroup = async (id: number) => {
-    accessLoading.value = true;
-    try {
-      await apiClient.delete(`/users/permissions-groups/${id}`);
-      await fetchGroups();
-    } finally {
-      accessLoading.value = false;
-    }
-  };
-
   const updateUserAccess = async (
     id: string,
     payload: {
@@ -114,15 +104,32 @@ export const useUserStore = defineStore("users", () => {
     if (id && !newUser.password) {
       delete data.password;
     }
+
+    if (newUser.avatar instanceof File) {
+      const formData = new FormData();
+      Object.entries(data).forEach(([key, val]) => {
+        if (val === undefined || val === null) return;
+        if (Array.isArray(val)) {
+          val.forEach((v) => formData.append(key, String(v)));
+        } else {
+          formData.append(key, String(val));
+        }
+      });
+      formData.append("avatar", newUser.avatar);
+      await apiClient({
+        method: id ? "PATCH" : "POST",
+        url: id ? `/users/${id}/` : `/users/`,
+        data: formData,
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      return;
+    }
+
     await apiClient({
       method: id ? "PATCH" : "POST",
       url: id ? `/users/${id}/` : `/users/`,
       data,
     });
-  };
-
-  const deleteUser = async (id: string) => {
-    return await apiClient.delete(`/users/${id}/`);
   };
 
   return {
@@ -135,11 +142,13 @@ export const useUserStore = defineStore("users", () => {
     fetchPermissions,
     fetchGroups,
     saveGroup,
-    deleteGroup,
     updateUserAccess,
     createUser,
-    deleteUser,
     pagination,
     summary,
   };
+}, {
+  persist: {
+    pick: ["permissions", "groups"],
+  },
 });

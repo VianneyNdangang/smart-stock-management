@@ -49,17 +49,6 @@
                 {{ group.permissions?.length ?? 0 }} permission(s)
               </p>
             </button>
-
-            <Button
-              type="button"
-              :name="`delete-group-${group.id}`"
-              variant="ghost"
-              color="error"
-              size="xs"
-              icon="i-tabler-trash"
-              aria-label="Supprimer le groupe"
-              @click="handleDeleteGroup(group.id)"
-            />
           </div>
 
           <p v-if="store.groups.length === 0" class="py-6 text-center text-xs text-(--text-muted)">
@@ -249,22 +238,4 @@ async function onSubmit() {
     });
   }
 }
-
-const handleDeleteGroup = async (id: number) => {
-  try {
-    await store.deleteGroup(id);
-    if (editingId.value === id) resetEditor();
-    toast.add({
-      title: "Groupe supprimé",
-      color: "success",
-      icon: "i-tabler-circle-check",
-    });
-  } catch {
-    toast.add({
-      title: "Impossible de supprimer ce groupe",
-      color: "error",
-      icon: "i-tabler-alert-circle",
-    });
-  }
-};
 </script>

@@ -30,7 +30,7 @@
     </UInput>
 
     <div v-else class="space-y-2">
-      <img v-if="preview" :src="preview" alt="Image preview" class="h-36 w-full rounded-md object-cover" />
+      <img v-if="displayedPreview" :src="displayedPreview" alt="Image preview" class="h-36 w-full rounded-md object-cover" />
       <UInput
         :id="props.name"
         :name="props.name"
@@ -68,6 +68,10 @@ const inputModel = computed({
     model.value = value;
   },
 });
+
+const displayedPreview = computed(() =>
+  preview.value || (typeof model.value === 'string' ? model.value : ''),
+);
 
 const handleFile = (event: Event) => {
   const file = (event.target as HTMLInputElement).files?.[0];

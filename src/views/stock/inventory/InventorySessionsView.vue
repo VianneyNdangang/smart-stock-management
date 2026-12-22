@@ -61,17 +61,6 @@
     @close="closeModal"
     @saved="() => loadSessions(pagination?.page ?? 1)"
   />
-
-  <DeleteData
-    :action="handleDelete"
-    :loading="loading"
-    :id="selectedSession?.id"
-    :name="selectedSession?.reference"
-    :title="t('inventorySessions.deleteTitle')"
-    :message="t('inventorySessions.deleteMessage')"
-    :isOpen="isDeleteOpen"
-    @close="closeDelete"
-  />
 </template>
 
 <script setup lang="ts">
@@ -87,7 +76,6 @@ import {
   IconEye,
   IconPlayerPlay,
   IconPlus,
-  IconTrash,
   IconX,
 } from "@tabler/icons-vue";
 import Badge from "@/components/badge/Badge.vue";
@@ -98,7 +86,6 @@ import FilterBar from "@/components/filterBar/FilterBar.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
 import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
-import DeleteData from "@/views/delateData/DeleteData.vue";
 import CreateInventorySession from "./CreateInventorySession.vue";
 import InventorySessionsFilter from "./InventorySessionsFilter.vue";
 import { useInventorySessionStore } from "@/store/inventorySessionStore";
@@ -110,7 +97,6 @@ const store = useInventorySessionStore();
 const { sessions, loading, pagination } = storeToRefs(store);
 
 const isCreateOpen = ref(false);
-const isDeleteOpen = ref(false);
 const selectedSession = ref<any>(null);
 
 const inProgressCount = computed(
@@ -144,18 +130,6 @@ const loadSessions = async (page = 1) => {
 const closeModal = () => {
   isCreateOpen.value = false;
   selectedSession.value = null;
-};
-
-const closeDelete = () => {
-  isDeleteOpen.value = false;
-  selectedSession.value = null;
-};
-
-const handleDelete = async () => {
-  if (!selectedSession.value?.id) return;
-  await store.deleteSession(selectedSession.value.id);
-  closeDelete();
-  await loadSessions(pagination.value.page);
 };
 
 const triggerStatusAction = async (
@@ -246,15 +220,6 @@ const headers: TTableheaders[] = [
           onClick: () => {
             selectedSession.value = record;
             isCreateOpen.value = true;
-          },
-        }),
-        h(IconTrash, {
-          size: 18,
-          title: "Supprimer",
-          class: "cursor-pointer text-(--danger) hover:text-red-700",
-          onClick: () => {
-            selectedSession.value = record;
-            isDeleteOpen.value = true;
           },
         }),
       ]),

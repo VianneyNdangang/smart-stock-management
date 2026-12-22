@@ -46,10 +46,6 @@ export const useInventorySessionStore = defineStore("inventorySessions", () => {
     return res.data;
   };
 
-  const deleteSession = async (id: string) => {
-    await apiClient.delete(`/inventory/sessions/${id}/`);
-  };
-
   const runSessionAction = async (
     id: string,
     action: "start" | "complete" | "cancel",
@@ -86,10 +82,6 @@ export const useInventorySessionStore = defineStore("inventorySessions", () => {
     return res.data;
   };
 
-  const deleteCount = async (inventoryId: string, id: string) => {
-    await apiClient.delete(`/inventory/sessions/${inventoryId}/counts/${id}/`);
-  };
-
   return {
     sessions,
     counts,
@@ -101,10 +93,8 @@ export const useInventorySessionStore = defineStore("inventorySessions", () => {
     setSearchResults: setData,
     fetchSession,
     saveSession,
-    deleteSession,
     runSessionAction,
     fetchCounts,
     saveCount,
-    deleteCount,
   };
 });

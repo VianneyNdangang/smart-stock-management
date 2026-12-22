@@ -59,22 +59,22 @@ export const usecategoriesStore = defineStore("categories", () => {
     return response;
   };
 
-  const deleteCategory = (id: string) => {
-    return apiClient.delete(`/categories/${id}`);
-  };
-
   return {
+    data,
     fetchCategories,
     setSearchResults: setData,
     categories,
     loading,
     summary,
     createCategory,
-    deleteCategory,
     pagination,
     filterCategories,
     filterSubCategories,
   };
+}, {
+  persist: {
+    pick: ["data", "summary"],
+  },
 });
 
 

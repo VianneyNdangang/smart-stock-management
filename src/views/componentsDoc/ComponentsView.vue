@@ -358,7 +358,7 @@ import Input from "@/components/input/Input.vue";
 import Switch from "@/components/switch/Switch.vue";
 import { IconCheck, IconX } from "@tabler/icons-vue";
 import { ref } from "vue";
-import { useToastStore } from "@/store/toastStore";
+import { useToast } from "@nuxt/ui/composables";
 import Textarea from "../../components/texterea/Textarea.vue";
 import Card from "@/components/card/Card.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
@@ -373,37 +373,45 @@ import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
 import ProgressBar from "@/components/progressbar/ProgressBar.vue";
 import MultiSelect from "@/components/multiSelect/MultiSelect.vue";
 
-const toast = useToastStore();
+const toast = useToast();
 const isDrawerTop = ref(false);
 const isDrawerBottom = ref(false);
 const isDrawerStart = ref(false);
 const isDrawerEnd = ref(false);
 const showSuccessToast = () => {
-  toast.show(
-    "Opération réussie",
-    "success",
-    "Les données ont été enregistrées avec succès.",
-  );
+  toast.add({
+    title: "Opération réussie",
+    description: "Les données ont été enregistrées avec succès.",
+    color: "success",
+    icon: "i-tabler-circle-check",
+  });
 };
 
 const showDangerToast = () => {
-  toast.show(
-    "Une erreur est survenue",
-    "danger",
-    "Impossible de traiter votre demande. Veuillez réessayer.",
-  );
+  toast.add({
+    title: "Une erreur est survenue",
+    description: "Impossible de traiter votre demande. Veuillez réessayer.",
+    color: "error",
+    icon: "i-tabler-alert-circle",
+  });
 };
 
 const showWarningToast = () => {
-  toast.show(
-    "Attention",
-    "warning",
-    "Certaines informations sont incomplètes. Vérifiez les champs requis.",
-  );
+  toast.add({
+    title: "Attention",
+    description: "Certaines informations sont incomplètes. Vérifiez les champs requis.",
+    color: "warning",
+    icon: "i-tabler-alert-triangle",
+  });
 };
 
 const showInfoToast = () => {
-  toast.show("Information", "info", "Une nouvelle mise à jour est disponible.");
+  toast.add({
+    title: "Information",
+    description: "Une nouvelle mise à jour est disponible.",
+    color: "info",
+    icon: "i-tabler-info-circle",
+  });
 };
 
 

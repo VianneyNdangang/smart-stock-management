@@ -62,21 +62,31 @@
     :isOpen="isGroupsOpen"
     @close="isGroupsOpen = false"
   />
-  <DeleteData
-    :action="handleDelete"
-    :id="selectedUser?.id"
-    :name="selectedUser?.username"
-    message="Cette action supprimera définitivement cet utilisateur ainsi que les données qui lui sont associées. Cette opération est irréversible. Voulez-vous continuer ?"
-    title="Supprimer l'utilisateur"
-    :isOpen="isDeleteData"
-    @close="()=>{isDeleteData = false; selectedUser = null}"
+  <Modal
+    v-model="isToggleActive"
+    :title="
+      selectedUser?.is_active !== false
+        ? 'Désactiver l\'utilisateur'
+        : 'Réactiver l\'utilisateur'
+    "
+    :description="
+      selectedUser?.is_active !== false
+        ? `Voulez-vous désactiver le compte de ${selectedUser?.username ?? ''} ?`
+        : `Voulez-vous réactiver le compte de ${selectedUser?.username ?? ''} ?`
+    "
+    :icon="selectedUser?.is_active !== false ? 'i-tabler-ban' : 'i-tabler-circle-check'"
+    :confirm-label="selectedUser?.is_active !== false ? 'Désactiver' : 'Réactiver'"
+    :confirm-loading="userStore.accessLoading"
+    :ui="{ content: 'sm:max-w-md' }"
+    @confirm="handleToggleActive"
+    @close="selectedUser = null"
   />
 </template>
 <script setup lang="ts">
 import { ref, onMounted, h } from "vue";
 import { useUserStore } from "@/store/userStore";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import { IconEdit, IconSettings, IconShieldLock, IconTrash, IconUserCog, IconUserPlus, IconUsers, IconWalk } from "@tabler/icons-vue";
+import { IconBan, IconCircleCheck, IconEdit, IconSettings, IconShieldLock, IconUserCog, IconUserPlus, IconUsers, IconWalk } from "@tabler/icons-vue";
 import DataTable from "@/components/dataTable/DataTable.vue";
 import CreateUser from "./CreateUser.vue";
 import UserAccessModal from "./UserAccessModal.vue";
@@ -84,15 +94,15 @@ import PermissionGroupsModal from "./PermissionGroupsModal.vue";
 import Badge from "@/components/badge/Badge.vue";
 import Button from "@/components/button/Button.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
+import Modal from "@/components/molecules/Modal.vue";
 import { storeToRefs } from "pinia";
-import DeleteData from "../delateData/DeleteData.vue";
 import Profile from "@/components/profile/Profile.vue";
 import type { TTableheaders } from "@/components/dataTable/type.ts";
 import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
 
 import { formatRole } from "@/helpers/formateData.ts";
 const isCreateUser = ref(false);
-const isDeleteData = ref(false);
+const isToggleActive = ref(false);
 const isUserAccess = ref(false);
 const isGroupsOpen = ref(false);
 import { useI18n } from 'vue-i18n'
@@ -112,7 +122,7 @@ const header: TTableheaders[] = [
     render: (record: any) => 
      
         h(Profile, {
-          src: record.profileUrl,
+          src: record.avatar ?? record.profileUrl,
           name: record?.username,
           email: record?.email,
           showName: true,
@@ -212,13 +222,17 @@ const header: TTableheaders[] = [
           }
          
         }),
-        h(IconTrash, {
+        h(record?.is_active !== false ? IconBan : IconCircleCheck, {
           size: 18,
-          class: "cursor-pointer text-(--danger) hover:text-red-700",
-          onClick: ()=>{
+          title: record?.is_active !== false ? "Désactiver" : "Réactiver",
+          class:
+            record?.is_active !== false
+              ? "cursor-pointer text-(--danger) hover:opacity-80"
+              : "cursor-pointer text-(--success) hover:opacity-80",
+          onClick: () => {
             selectedUser.value = record;
-            isDeleteData.value = true;
-          }
+            isToggleActive.value = true;
+          },
         }),
       ]),
     width: "auto",
@@ -231,9 +245,13 @@ const { users, pagination, summary } = storeToRefs(userStore);
 const handlePageChange = async (page: number) => {
   await userStore.fetchUsers(page);
 };
-const handleDelete = async () => {
+const handleToggleActive = async () => {
   if (!selectedUser.value?.id) return;
-  await userStore.deleteUser(selectedUser.value.id);
+  await userStore.updateUserAccess(selectedUser.value.id, {
+    is_active: !(selectedUser.value.is_active !== false),
+  });
+  isToggleActive.value = false;
+  selectedUser.value = null;
   await userStore.fetchUsers();
 };
 onMounted(async () => {

@@ -92,16 +92,6 @@
                 aria-label="Modifier"
                 @click="openEdit(row.original)"
               />
-              <Button
-                type="button"
-                :name="`delete-sp-${row.index}`"
-                variant="ghost"
-                color="error"
-                size="xs"
-                icon="i-tabler-trash"
-                aria-label="Supprimer"
-                @click="confirmDelete(row.original)"
-              />
             </div>
           </template>
         </SimpleTable>
@@ -115,17 +105,6 @@
     :is-open="isModalOpen"
     @close="isModalOpen = false"
     @saved="loadData"
-  />
-
-  <DeleteData
-    :action="handleDelete"
-    :loading="productsLoading"
-    :id="selectedItem?.id"
-    :name="selectedItem?.supplier_sku || selectedItem?.variant"
-    :title="t('suppliers.unlinkTitle')"
-    :message="t('suppliers.unlinkMessage')"
-    :isOpen="isDeleteOpen"
-    @close="isDeleteOpen = false"
   />
 </template>
 
@@ -143,7 +122,6 @@ import Card from "@/components/card/Card.vue";
 import SimpleTable from "@/components/dataTable/SimpleTable.vue";
 import FormatePrice from "@/components/formatePrice/FormatePrice.vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import DeleteData from "@/views/delateData/DeleteData.vue";
 import CreateSupplierProduct from "./CreateSupplierProduct.vue";
 import { useSupplierStore } from "@/store/supplierStore";
 
@@ -156,7 +134,6 @@ const supplierId = computed(() => String(route.params.id ?? ""));
 const supplier = ref<any>(null);
 const selectedItem = ref<any>(null);
 const isModalOpen = ref(false);
-const isDeleteOpen = ref(false);
 
 const columns = computed<TableColumn<any>[]>(() => [
   { accessorKey: "supplier_sku", header: t("suppliers.columns.supplierSku") },
@@ -182,11 +159,6 @@ const openEdit = (item: any) => {
   isModalOpen.value = true;
 };
 
-const confirmDelete = (item: any) => {
-  selectedItem.value = item;
-  isDeleteOpen.value = true;
-};
-
 const newProductAction = computed(() => ({
   label: t("suppliers.linkVariant"),
   action: () => {
@@ -203,13 +175,6 @@ const loadData = async () => {
     store.fetchSupplierProducts(supplierId.value),
   ]);
   supplier.value = sup;
-};
-
-const handleDelete = async () => {
-  if (!selectedItem.value?.id || !supplierId.value) return;
-  await store.deleteSupplierProduct(supplierId.value, selectedItem.value.id);
-  isDeleteOpen.value = false;
-  await loadData();
 };
 
 onMounted(() => {

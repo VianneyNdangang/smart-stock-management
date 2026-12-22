@@ -46,10 +46,6 @@ export const useSupplierStore = defineStore("suppliers", () => {
     return res.data;
   };
 
-  const deleteSupplier = async (id: string) => {
-    await apiClient.delete(`/suppliers/${id}/`);
-  };
-
   const fetchSupplierProducts = async (supplierId: string) => {
     productsLoading.value = true;
     try {
@@ -78,11 +74,8 @@ export const useSupplierStore = defineStore("suppliers", () => {
     return res.data;
   };
 
-  const deleteSupplierProduct = async (supplierId: string, id: string) => {
-    await apiClient.delete(`/suppliers/${supplierId}/products/${id}/`);
-  };
-
   return {
+    data,
     suppliers,
     supplierProducts,
     loading,
@@ -93,9 +86,11 @@ export const useSupplierStore = defineStore("suppliers", () => {
     setSearchResults: setData,
     fetchSupplier,
     saveSupplier,
-    deleteSupplier,
     fetchSupplierProducts,
     saveSupplierProduct,
-    deleteSupplierProduct,
   };
+}, {
+  persist: {
+    pick: ["data"],
+  },
 });

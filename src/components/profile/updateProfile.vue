@@ -145,7 +145,7 @@ import { useI18n } from 'vue-i18n'
 import UpdatePwd from "./UpdatePwd.vue";
 import { storeToRefs } from "pinia";
 import { apiClient } from "@/store/api.ts";
-import { useToastStore } from "@/store/toastStore.ts";
+import { useToast } from "@nuxt/ui/composables";
 
 const props = defineProps<{
   isOpen: boolean;
@@ -184,7 +184,7 @@ const [email] = defineField("email");
 const [phone] = defineField("phone");
 // const [image] = defineField("image");
 
-const toast = useToastStore();
+const toast = useToast();
 const loading = ref(false);
 const onSubmit = handleSubmit(async (values) => {
   loading.value = true;
@@ -192,17 +192,19 @@ const onSubmit = handleSubmit(async (values) => {
     const response = await apiClient.patch(`/users/me/`, values);
     connectedUser.value = response.data;
     emit("close");
-    toast.show(
-      "Operation Effectuée",
-      "success",
-      "Votre Profile a ete mis a jours",
-    );
+    toast.add({
+      title: "Opération effectuée",
+      description: "Votre profil a été mis à jour",
+      color: "success",
+      icon: "i-tabler-circle-check",
+    });
   } catch (error) {
-    toast.show(
-      "Echec de l'operation",
-      "danger",
-      "Votre Profile n'a pas ete mis a jours",
-    );
+    toast.add({
+      title: "Échec de l'opération",
+      description: "Votre profil n'a pas été mis à jour",
+      color: "error",
+      icon: "i-tabler-alert-circle",
+    });
   } finally {
     loading.value = false;
   }

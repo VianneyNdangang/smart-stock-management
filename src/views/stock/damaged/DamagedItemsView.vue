@@ -55,17 +55,6 @@
     @close="closeModal"
     @saved="() => loadItems(pagination?.page ?? 1)"
   />
-
-  <DeleteData
-    :action="handleDelete"
-    :loading="loading"
-    :id="selectedItem?.id"
-    :name="selectedItem?.reason"
-    :title="t('damagedItems.deleteTitle')"
-    :message="t('damagedItems.deleteMessage')"
-    :isOpen="isDeleteOpen"
-    @close="closeDelete"
-  />
 </template>
 
 <script setup lang="ts">
@@ -77,7 +66,6 @@ import {
   IconEdit,
   IconPackages,
   IconPlus,
-  IconTrash,
 } from "@tabler/icons-vue";
 import Badge from "@/components/badge/Badge.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
@@ -87,7 +75,6 @@ import FilterBar from "@/components/filterBar/FilterBar.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
 import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
-import DeleteData from "@/views/delateData/DeleteData.vue";
 import CreateDamagedItem from "./CreateDamagedItem.vue";
 import DamagedItemsFilter from "./DamagedItemsFilter.vue";
 import { useDamagedItemsStore } from "@/store/damagedItemsStore";
@@ -97,7 +84,6 @@ const store = useDamagedItemsStore();
 const { items, loading, pagination } = storeToRefs(store);
 
 const isCreateOpen = ref(false);
-const isDeleteOpen = ref(false);
 const selectedItem = ref<any>(null);
 
 const totalDamagedQuantity = computed(() =>
@@ -130,18 +116,6 @@ const loadItems = async (page = 1) => {
 const closeModal = () => {
   isCreateOpen.value = false;
   selectedItem.value = null;
-};
-
-const closeDelete = () => {
-  isDeleteOpen.value = false;
-  selectedItem.value = null;
-};
-
-const handleDelete = async () => {
-  if (!selectedItem.value?.id) return;
-  await store.deleteItem(selectedItem.value.id);
-  closeDelete();
-  await loadItems(pagination.value.page);
 };
 
 const headers: TTableheaders[] = [
@@ -181,15 +155,6 @@ const headers: TTableheaders[] = [
           onClick: () => {
             selectedItem.value = record;
             isCreateOpen.value = true;
-          },
-        }),
-        h(IconTrash, {
-          size: 18,
-          title: "Supprimer",
-          class: "cursor-pointer text-(--danger) hover:text-red-700",
-          onClick: () => {
-            selectedItem.value = record;
-            isDeleteOpen.value = true;
           },
         }),
       ]),

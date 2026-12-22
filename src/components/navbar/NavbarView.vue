@@ -88,6 +88,7 @@
             :aria-label="t('navbar.profile')"
           >
             <Profile
+              :src="connectedUser?.avatar ?? connectedUser?.profileUrl"
               :name="connectedUser?.username"
               :email="connectedUser?.email"
               showName
@@ -99,7 +100,7 @@
             <div class="flex w-full flex-col gap-3 py-1 text-left">
               <div class="flex items-center gap-3">
                 <UAvatar
-                  :src="connectedUser?.profileUrl"
+                  :src="connectedUser?.avatar ?? connectedUser?.profileUrl"
                   :alt="connectedUser?.username || t('navbar.profile')"
                   :text="connectedUser?.username?.slice(0, 1)?.toUpperCase() || 'U'"
                   size="lg"
@@ -165,7 +166,7 @@
             <div class="flex w-full flex-col gap-3 py-1 text-left">
               <div class="flex items-center gap-3">
                 <UAvatar
-                  :src="connectedUser?.profileUrl"
+                  :src="connectedUser?.avatar ?? connectedUser?.profileUrl"
                   :alt="connectedUser?.username || t('navbar.profile')"
                   :text="connectedUser?.username?.slice(0, 1)?.toUpperCase() || 'U'"
                   size="lg"

@@ -80,7 +80,7 @@ import Modal from "@/components/molecules/Modal.vue";
 import { updatePasswordSchema } from "@/handler/profileHanler";
 import { ref } from "vue";
 import { apiClient } from "@/store/api";
-import { useToastStore } from "@/store/toastStore";
+import { useToast } from "@nuxt/ui/composables";
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
@@ -94,7 +94,7 @@ const emit = defineEmits<{
 const { defineField, errors, handleSubmit, resetForm } = useForm({
   validationSchema: toTypedSchema(updatePasswordSchema),
 });
-const toast = useToastStore();
+const toast = useToast();
 
 const [confirmPassword] = defineField("confirmPassword");
 const [password] = defineField("password");
@@ -106,11 +106,12 @@ const onSubmit = handleSubmit(async (values) => {
   try {
     const response = await apiClient.patch(`/profile`, values);
     message.value = response.data?.message || "";
-    toast.show(
-      "Operation Effectuée",
-      "success",
-      message.value,
-    );
+    toast.add({
+      title: "Opération effectuée",
+      description: message.value,
+      color: "success",
+      icon: "i-tabler-circle-check",
+    });
     emit("close");
     resetForm();
   } catch (error: any) {
@@ -118,11 +119,12 @@ const onSubmit = handleSubmit(async (values) => {
       error?.response?.data?.detail ||
       error?.response?.data?.message ||
       "Une erreur est survenue";
-    toast.show(
-      "Echec de l'operation",
-      "danger",
-      errorMessage,
-    );
+    toast.add({
+      title: "Échec de l'opération",
+      description: errorMessage,
+      color: "error",
+      icon: "i-tabler-alert-circle",
+    });
   } finally {
     loading.value = false;
   }

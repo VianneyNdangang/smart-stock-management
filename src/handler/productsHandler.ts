@@ -11,13 +11,16 @@ export const createProductSchema = z.object({
   categoryId: z.string().min(1,'La categorie est requise'),
   brandId: z.string().min(1),
   imageUrl: z
-    .instanceof(File, { message: "Veuillez sélectionner une image." })
-    .refine((file) => file.size <= MAX_FILE_SIZE, {
-      message: "L'image est trop grande (maximum 5 Mo).",
-    })
-    .refine((file) => ACCEPTED_IMAGE_TYPES.includes(file.type), {
-      message: "Format accepté : .jpg, .jpeg, .png ou .webp.",
-    }),
+    .union([z.instanceof(File), z.string()])
+    .optional()
+    .refine(
+      (val) => !(val instanceof File) || val.size <= MAX_FILE_SIZE,
+      { message: "L'image est trop grande (maximum 5 Mo)." },
+    )
+    .refine(
+      (val) => !(val instanceof File) || ACCEPTED_IMAGE_TYPES.includes(val.type),
+      { message: "Format accepté : .jpg, .jpeg, .png ou .webp." },
+    ),
 //   perishableDate: z.string().optional(),
 //   brandId: z.string().min(1,""),
 //   imageUrl: z.string().min(1,"L'image du produit est requis")

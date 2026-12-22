@@ -246,13 +246,13 @@
               />
               <Button
                 type="button"
-                :name="`delete-variant-${row.index}`"
+                :name="`toggle-variant-${row.index}`"
                 variant="ghost"
-                color="error"
+                :color="row.original.is_active !== false ? 'error' : 'success'"
                 size="xs"
-                icon="i-tabler-trash"
-                aria-label="Supprimer le variant"
-                @click="confirmDeleteVariant(row.original)"
+                :icon="row.original.is_active !== false ? 'i-tabler-ban' : 'i-tabler-circle-check'"
+                :aria-label="row.original.is_active !== false ? 'Désactiver le variant' : 'Réactiver le variant'"
+                @click="confirmToggleVariant(row.original)"
               />
             </div>
           </template>
@@ -357,14 +357,23 @@
     @saved="() => loadProduct(String(route.params.id))"
   />
 
-  <DeleteData
-    :action="handleDeleteVariant"
-    :id="deletingVariant?.id"
-    :name="deletingVariant?.name"
-    title="Supprimer le variant"
-    message="Cette action supprimera définitivement ce variant. Voulez-vous continuer ?"
-    :is-open="isDeleteVariantOpen"
-    @close="() => { isDeleteVariantOpen = false; deletingVariant = null; }"
+  <Modal
+    v-model="isToggleVariantOpen"
+    :title="
+      togglingVariant?.is_active !== false
+        ? 'Désactiver le variant'
+        : 'Réactiver le variant'
+    "
+    :description="
+      togglingVariant?.is_active !== false
+        ? `Voulez-vous désactiver le variant ${togglingVariant?.name ?? ''} ?`
+        : `Voulez-vous réactiver le variant ${togglingVariant?.name ?? ''} ?`
+    "
+    :icon="togglingVariant?.is_active !== false ? 'i-tabler-ban' : 'i-tabler-circle-check'"
+    :confirm-label="togglingVariant?.is_active !== false ? 'Désactiver' : 'Réactiver'"
+    :ui="{ content: 'sm:max-w-md' }"
+    @confirm="handleToggleVariant"
+    @close="togglingVariant = null"
   />
 </template>
 
@@ -380,13 +389,13 @@ import LineChart from "@/components/charts/LineChart.vue";
 import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
 import FormatePrice from "@/components/formatePrice/FormatePrice.vue";
+import Modal from "@/components/molecules/Modal.vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
 import Select from "@/components/select/Select.vue";
 import Separator from "@/components/separator/Separator.vue";
 import Spiner from "@/components/spiner/Spiner.vue";
 import SimpleTable from "@/components/dataTable/SimpleTable.vue";
 import type { TableColumn } from "@nuxt/ui";
-import DeleteData from "@/views/delateData/DeleteData.vue";
 import CreateVariantModal from "./CreateVariantModal.vue";
 import {
   formatAlertMessage,
@@ -421,8 +430,8 @@ const salesLoading = ref(false);
 
 const isVariantModalOpen = ref(false);
 const editingVariant = ref<any>(null);
-const isDeleteVariantOpen = ref(false);
-const deletingVariant = ref<any>(null);
+const isToggleVariantOpen = ref(false);
+const togglingVariant = ref<any>(null);
 
 const variants = computed<any[]>(() => product.value?.variants ?? []);
 const selectedVariant = computed(() => variants.value[index.value]);
@@ -482,26 +491,31 @@ const openEditVariant = (variant: any) => {
   isVariantModalOpen.value = true;
 };
 
-const confirmDeleteVariant = (variant: any) => {
-  deletingVariant.value = variant;
-  isDeleteVariantOpen.value = true;
+const confirmToggleVariant = (variant: any) => {
+  togglingVariant.value = variant;
+  isToggleVariantOpen.value = true;
 };
 
-const handleDeleteVariant = async () => {
+const handleToggleVariant = async () => {
   const productId = String(route.params.id);
-  const variantId = deletingVariant.value?.id;
+  const variantId = togglingVariant.value?.id;
   if (!productId || !variantId) return;
+  const nextActive = !(togglingVariant.value?.is_active !== false);
   try {
-    await apiClient.delete(`/products/${productId}/variants/${variantId}/`);
+    await apiClient.patch(`/products/${productId}/variants/${variantId}/`, {
+      is_active: nextActive,
+    });
     toast.add({
-      title: "Variant supprimé",
+      title: nextActive ? "Variant réactivé" : "Variant désactivé",
       color: "success",
       icon: "i-tabler-circle-check",
     });
+    isToggleVariantOpen.value = false;
+    togglingVariant.value = null;
     await loadProduct(productId);
   } catch {
     toast.add({
-      title: "Impossible de supprimer ce variant",
+      title: "Impossible de modifier le statut de ce variant",
       color: "error",
       icon: "i-tabler-alert-circle",
     });

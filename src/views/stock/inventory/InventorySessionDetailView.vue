@@ -157,16 +157,6 @@
                 aria-label="Modifier"
                 @click="openEdit(row.original)"
               />
-              <Button
-                type="button"
-                :name="`delete-count-${row.index}`"
-                variant="ghost"
-                color="error"
-                size="xs"
-                icon="i-tabler-trash"
-                aria-label="Supprimer"
-                @click="confirmDelete(row.original)"
-              />
             </div>
           </template>
         </SimpleTable>
@@ -180,17 +170,6 @@
     :is-open="isModalOpen"
     @close="isModalOpen = false"
     @saved="loadData"
-  />
-
-  <DeleteData
-    :action="handleDelete"
-    :loading="countsLoading"
-    :id="selectedCount?.id"
-    :name="selectedCount?.stock"
-    :title="t('inventorySessions.deleteCountTitle')"
-    :message="t('inventorySessions.deleteCountMessage')"
-    :isOpen="isDeleteOpen"
-    @close="isDeleteOpen = false"
   />
 </template>
 
@@ -210,7 +189,6 @@ import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import SimpleTable from "@/components/dataTable/SimpleTable.vue";
 import FormateDate from "@/components/formateDate/FormateDate.vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
-import DeleteData from "@/views/delateData/DeleteData.vue";
 import CreateInventoryCount from "./CreateInventoryCount.vue";
 import { useInventorySessionStore } from "@/store/inventorySessionStore";
 
@@ -224,7 +202,6 @@ const sessionId = computed(() => String(route.params.id ?? ""));
 const session = ref<any>(null);
 const selectedCount = ref<any>(null);
 const isModalOpen = ref(false);
-const isDeleteOpen = ref(false);
 
 const statusMap: Record<string, string> = {
   DRAFT: "neutral",
@@ -274,11 +251,6 @@ const openEdit = (item: any) => {
   isModalOpen.value = true;
 };
 
-const confirmDelete = (item: any) => {
-  selectedCount.value = item;
-  isDeleteOpen.value = true;
-};
-
 const newCountAction = computed(() => ({
   label: t("inventorySessions.addCount"),
   action: () => {
@@ -317,13 +289,6 @@ const runAction = async (
       icon: "i-tabler-alert-circle",
     });
   }
-};
-
-const handleDelete = async () => {
-  if (!selectedCount.value?.id || !sessionId.value) return;
-  await store.deleteCount(sessionId.value, selectedCount.value.id);
-  isDeleteOpen.value = false;
-  await loadData();
 };
 
 onMounted(() => {

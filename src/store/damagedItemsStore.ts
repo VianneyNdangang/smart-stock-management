@@ -39,10 +39,6 @@ export const useDamagedItemsStore = defineStore("damagedItems", () => {
     return res.data;
   };
 
-  const deleteItem = async (id: string) => {
-    await apiClient.delete(`/inventory/damaged-items/${id}/`);
-  };
-
   return {
     items,
     loading,
@@ -51,6 +47,5 @@ export const useDamagedItemsStore = defineStore("damagedItems", () => {
     applyFilters,
     setSearchResults: setData,
     saveItem,
-    deleteItem,
   };
 });

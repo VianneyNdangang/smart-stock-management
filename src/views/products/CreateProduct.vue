@@ -128,7 +128,7 @@ const emptyState = () => ({
   description: "",
   specification: "",
   perishable: false,
-  imageUrl: undefined as File | undefined,
+  imageUrl: undefined as File | string | undefined,
   categoryId: "",
   brandId: "",
 });
@@ -144,7 +144,7 @@ watch(
       description: props.product?.description ?? "",
       specification: props.product?.specification ?? "",
       perishable: props.product?.is_perishable ?? props.product?.perishable ?? false,
-      imageUrl: props.product?.imageUrl instanceof File ? props.product.imageUrl : undefined,
+      imageUrl: props.product?.image ?? props.product?.imageUrl ?? undefined,
       categoryId: props.product?.categoryId ?? props.product?.category?.id ?? "",
       brandId: props.product?.brandId ?? props.product?.brand?.id ?? "",
     });

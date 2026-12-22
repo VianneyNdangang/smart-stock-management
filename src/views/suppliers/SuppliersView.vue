@@ -56,15 +56,24 @@
     @saved="() => loadSuppliers(pagination?.page ?? 1)"
   />
 
-  <DeleteData
-    :action="handleDelete"
-    :loading="loading"
-    :id="selectedSupplier?.id"
-    :name="selectedSupplier?.name"
-    :title="t('suppliers.deleteTitle')"
-    :message="t('suppliers.deleteMessage')"
-    :isOpen="isDeleteOpen"
-    @close="closeDelete"
+  <Modal
+    v-model="isToggleActiveOpen"
+    :title="
+      selectedSupplier?.is_active !== false
+        ? 'Désactiver le fournisseur'
+        : 'Réactiver le fournisseur'
+    "
+    :description="
+      selectedSupplier?.is_active !== false
+        ? `Voulez-vous désactiver ${selectedSupplier?.name ?? ''} ?`
+        : `Voulez-vous réactiver ${selectedSupplier?.name ?? ''} ?`
+    "
+    :icon="selectedSupplier?.is_active !== false ? 'i-tabler-ban' : 'i-tabler-circle-check'"
+    :confirm-label="selectedSupplier?.is_active !== false ? 'Désactiver' : 'Réactiver'"
+    :confirm-loading="loading"
+    :ui="{ content: 'sm:max-w-md' }"
+    @confirm="handleToggleActive"
+    @close="closeToggleModal"
   />
 </template>
 
@@ -74,11 +83,11 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import {
+  IconBan,
   IconCircleCheck,
   IconEdit,
   IconEye,
   IconPlus,
-  IconTrash,
   IconTruckDelivery,
 } from "@tabler/icons-vue";
 import Badge from "@/components/badge/Badge.vue";
@@ -86,9 +95,9 @@ import DataSommary from "@/components/dataSommary/DataSommary.vue";
 import DataTable from "@/components/dataTable/DataTable.vue";
 import type { TTableheaders } from "@/components/dataTable/type";
 import FilterBar from "@/components/filterBar/FilterBar.vue";
+import Modal from "@/components/molecules/Modal.vue";
 import PageHeader from "@/components/molecules/PageHeader.vue";
 import UsersTableSkeleton from "@/components/skeleton/UsersTableSkeleton.vue";
-import DeleteData from "@/views/delateData/DeleteData.vue";
 import CreateSupplier from "./CreateSupplier.vue";
 import SuppliersFilter from "./SuppliersFilter.vue";
 import { useSupplierStore } from "@/store/supplierStore";
@@ -99,7 +108,7 @@ const store = useSupplierStore();
 const { suppliers, loading, pagination } = storeToRefs(store);
 
 const isCreateOpen = ref(false);
-const isDeleteOpen = ref(false);
+const isToggleActiveOpen = ref(false);
 const selectedSupplier = ref<any>(null);
 
 const activeCount = computed(
@@ -125,16 +134,19 @@ const closeModal = () => {
   selectedSupplier.value = null;
 };
 
-const closeDelete = () => {
-  isDeleteOpen.value = false;
+const closeToggleModal = () => {
+  isToggleActiveOpen.value = false;
   selectedSupplier.value = null;
 };
 
-const handleDelete = async () => {
+const handleToggleActive = async () => {
   if (!selectedSupplier.value?.id) return;
-  await store.deleteSupplier(selectedSupplier.value.id);
-  closeDelete();
-  await loadSuppliers(pagination.value.page);
+  await store.saveSupplier(
+    { is_active: !(selectedSupplier.value.is_active !== false) },
+    selectedSupplier.value.id,
+  );
+  closeToggleModal();
+  await loadSuppliers(pagination.value?.page ?? 1);
 };
 
 const headers: TTableheaders[] = [
@@ -176,13 +188,16 @@ const headers: TTableheaders[] = [
             isCreateOpen.value = true;
           },
         }),
-        h(IconTrash, {
+        h(record?.is_active !== false ? IconBan : IconCircleCheck, {
           size: 18,
-          title: "Supprimer",
-          class: "cursor-pointer text-(--danger) hover:text-red-700",
+          title: record?.is_active !== false ? "Désactiver" : "Réactiver",
+          class:
+            record?.is_active !== false
+              ? "cursor-pointer text-(--danger) hover:opacity-80"
+              : "cursor-pointer text-(--success) hover:opacity-80",
           onClick: () => {
             selectedSupplier.value = record;
-            isDeleteOpen.value = true;
+            isToggleActiveOpen.value = true;
           },
         }),
       ]),

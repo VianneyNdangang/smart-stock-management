@@ -3,14 +3,14 @@ import { apiClient } from "@/store/api.ts";
 import { ref } from "vue";
 import { deleteToken, SaveToken } from "@/handler/securityHandler";
 import { useRouter } from "vue-router";
-import { useToastStore } from "./toastStore";
+import { useToast } from "@nuxt/ui/composables";
 // import type { AxiosResponse } from "axios";
 // import { connectSocket } from "@/helpers/socket";
 
 export const useProfileStore = defineStore("profile", () => {
   const connectedUser = ref<any>(null);
   const router = useRouter();
-  const toast = useToastStore();
+  const toast = useToast();
   const loading = ref(false);
 
   const fetchProfile = async () => {
@@ -46,7 +46,12 @@ export const useProfileStore = defineStore("profile", () => {
         error?.response?.data?.message ||
         "Une erreur s'est produite lors de la connexion";
 
-      toast.show("Connexion Echouée", "danger", message);
+      toast.add({
+        title: "Connexion Echouée",
+        description: message,
+        color: "error",
+        icon: "i-tabler-alert-circle",
+      });
     } finally {
       loading.value = false;
     }
@@ -54,6 +59,7 @@ export const useProfileStore = defineStore("profile", () => {
 
   const logoutUser = () => {
     deleteToken();
+    connectedUser.value = null;
     router.push("/login");
   };
 
@@ -64,4 +70,8 @@ export const useProfileStore = defineStore("profile", () => {
     fetchProfile,
     loading,
   };
+}, {
+  persist: {
+    pick: ["connectedUser"],
+  },
 });

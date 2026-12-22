@@ -128,7 +128,7 @@ import ProductProfile from "@/components/profile/ProductProfile.vue";
 import CategoryCardSkeleton from "@/components/skeleton/CategoryCardSkeleton.vue";
 import useFetchData from "@/hooks/request";
 import { apiClient } from "@/store/api";
-import { useToastStore } from "@/store/toastStore";
+import { useToast } from "@nuxt/ui/composables";
 import { IconEye } from "@tabler/icons-vue";
 import { computed, h, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -146,7 +146,7 @@ const router = useRouter();
 const store = useCategoriyProductsStore();
 
 const category = ref();
-const toast = useToastStore();
+const toast = useToast();
 const refreshLoading = ref(false);
 const subcategories = computed(() => data.value);
 const { products } = storeToRefs(store);
@@ -170,11 +170,12 @@ const handleChangecategory = async (id: string) => {
       await router.push({ name: "category_detail", params: { id } });
     }
   } catch (error) {
-    toast.show(
-      "Operation echouee",
-      "danger",
-      "Impossible de recuperer les details de la categorie",
-    );
+    toast.add({
+      title: "Opération échouée",
+      description: "Impossible de récupérer les détails de la catégorie",
+      color: "error",
+      icon: "i-tabler-alert-circle",
+    });
   } finally {
     refreshLoading.value = false;
   }

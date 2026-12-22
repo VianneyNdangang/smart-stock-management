@@ -58,6 +58,7 @@ export const useCampaignsStore = defineStore("campaigns", () => {
   // };
 
   return {
+    data,
     fetchCampaigns,
     setSearchResults: setData,
     campaigns,
@@ -67,4 +68,8 @@ export const useCampaignsStore = defineStore("campaigns", () => {
     // deleteCampaigns,
     pagination
   };
+}, {
+  persist: {
+    pick: ["data"],
+  },
 });

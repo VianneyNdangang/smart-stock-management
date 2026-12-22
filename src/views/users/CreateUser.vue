@@ -87,6 +87,12 @@
           :options="roleItems"
           :placeholder="t('form_extra.role')"
         />
+        <Input
+          v-model="state.avatar"
+          type="image"
+          name="avatar"
+          :label="t('form_extra.photo')"
+        />
       </section>
 
       <!-- Sécurité -->
@@ -169,6 +175,7 @@ const emptyState = () => ({
   email: "",
   phone: "",
   role: undefined as UserRole | undefined,
+  avatar: undefined as File | string | undefined,
   password: "",
   confirmPassword: "",
 });
@@ -187,6 +194,7 @@ watch(
       email: props.user?.email ?? "",
       phone: props.user?.phone ?? "",
       role: props.user?.role,
+      avatar: props.user?.avatar ?? props.user?.profileUrl ?? undefined,
     });
     showPassword.value = false;
   },
@@ -196,7 +204,10 @@ watch(
 const close = () => emit("close");
 
 async function onSubmit(event: FormSubmitEvent<any>) {
-  const payload = { ...event.data };
+  const payload = {
+    ...event.data,
+    avatar: state.avatar,
+  };
 
   // En modification, un mot de passe vide signifie « ne pas le changer »
   if (isEdit.value && !payload.password) {

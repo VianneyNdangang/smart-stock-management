@@ -60,30 +60,50 @@ export const useproductStore = defineStore("products", () => {
   };
 
   const createProducts = async (newproducts: any, id?: string) => {
+    const file =
+      newproducts?.image instanceof File
+        ? newproducts.image
+        : newproducts?.imageUrl instanceof File
+          ? newproducts.imageUrl
+          : null;
+
+    if (file) {
+      const formData = new FormData();
+      Object.entries(newproducts).forEach(([key, val]) => {
+        if (key === "imageUrl" || key === "image" || val === undefined || val === null) {
+          return;
+        }
+        formData.append(key, String(val));
+      });
+      formData.append("image", file);
+      return await apiClient({
+        method: id ? "PATCH" : "POST",
+        url: id ? `/products/${id}/` : `/products/`,
+        data: formData,
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+    }
+
     return await apiClient({
       method: id ? "PATCH" : "POST",
-      url: id ? `/products/${id}` : `/products`,
+      url: id ? `/products/${id}/` : `/products/`,
       data: newproducts,
     });
   };
 
-  const deleteProducts = (ids: string[]) => {
-    return apiClient.delete(`/products/`, {
-      params: {
-        id: ids,
-      },
-    });
-  };
-
   return {
+    data,
     fetchProducts,
     filterProducts,
     setSearchResults: setData,
     products,
     loading,
     createProducts,
-    deleteProducts,
     pagination,
     summary,
   };
+}, {
+  persist: {
+    pick: ["data", "summary"],
+  },
 });

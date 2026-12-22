@@ -38,6 +38,10 @@ export const useWarehousesStore = defineStore("warehouses", () => {
     loading,
     createWarehouse,
   };
+}, {
+  persist: {
+    pick: ["warehouses"],
+  },
 });
 
 export const useWarehouseStockStore = defineStore("warehousesStock", () => {
